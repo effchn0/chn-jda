@@ -22,7 +22,7 @@ ptt_length,7.8,km,PTT pipe length,Pipeline,Reference image: MR to CHN 7.8 km; us
 jda_rough_mm,0.045,mm,JDA absolute roughness,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
 ptt_rough_mm,0.045,mm,PTT absolute roughness,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
 gas_mu,0.000011,Pa·s,Gas dynamic viscosity,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
-jda_other_flow,200,MMSCFD,TTM / other offshore withdrawal,Pipeline,"Reference image: TTM 200 MMSCFD; adjustable, not measured"
+jda_other_flow,0,MMSCFD,TTM demand at GRF Outlet,Pipeline,User instruction: default 0 MMSCFD; adjustable. Reference example 200 MMSCFD
 ptt_other_flow,0,MMSCFD,Additional downstream demand,Pipeline,Reference case zero; additional flow through all three downstream segments if entered
 grf_x_bar,,bar,GRF station pressure drop X,Pipeline,Unknown in supplied diagram. Blank = symbolic + X; enter only as verified / explicit scenario assumption
 reserve_hours,2,h,Fuel changeover duration,Pipeline,Rev.03
