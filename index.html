@@ -1,0 +1,524 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JDA Gas Insight • CHN</title><style>
+:root{--bg:#f4f6fa;--ink:#182d43;--muted:#64768b;--line:#dde5ef;--blue:#267baa;--green:#25836d;--red:#c2524b;--nav:#203c5c}*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button,.btn{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:8px 13px;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#edf3fa}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dbad33}header{background:white;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}header strong{font-size:21px}header small{display:block;color:var(--muted);font-size:12px;letter-spacing:1px}.actions{display:flex;gap:8px;flex-wrap:wrap}.layout{max-width:1800px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{padding:22px 13px;background:#fbfcfe;border-right:1px solid var(--line)}nav{position:sticky;top:20px;display:grid;gap:8px}nav small{font-size:12px;color:var(--muted);padding:8px 10px}nav button{text-align:left;border:0;background:transparent;padding:12px}nav button.active{background:var(--nav);color:white}nav span{display:block;font-size:12px;opacity:.75}main{padding:24px;min-width:0}.status{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:16px;flex-wrap:wrap}h1{font-size:28px;line-height:1.3;margin:0 0 6px}h2{font-size:18px;margin:0}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0}.intro{color:var(--muted);margin-bottom:20px}.panel,.filters{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:18px;min-width:0}.filters{padding:16px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}.field input,.field select,.settings input{border:1px solid #c9d5e3;border-radius:7px;padding:8px 10px;background:white;min-height:40px;color:var(--ink);max-width:100%}.field input{width:140px}.field.grow{flex:1}.field.grow input{width:100%}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}.card{background:white;border:1px solid var(--line);border-top:4px solid var(--accent,#267baa);border-radius:10px;padding:14px 16px;min-width:0}.card strong{display:block;font-size:clamp(22px,2.4vw,33px);line-height:1.2;font-variant-numeric:tabular-nums;margin:5px 0}.card small,.muted{font-size:13px;color:var(--muted)}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.body{padding:16px 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tablewrap{overflow:auto}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th{background:#edf2f7;text-align:left;padding:10px 12px;font-size:13px;color:#52677d;border-bottom:1px solid #cad6e4;white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid #e8edf4;vertical-align:middle}tr:hover td{background:#f5f8fc}.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.tag{padding:3px 7px;border-radius:5px;font-size:12px;font-weight:650;display:inline-block;white-space:nowrap}.yes{background:#e1f2eb;color:#17634e}.no{background:#fce9e6;color:#a63d35}.partial{background:#fff3da;color:#87611a}.neutral{background:#edf2f8;color:#345e86}.warn{border-left:4px solid #c99b32;background:#fff7e6;padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:14px}.note{padding:10px 18px;color:var(--muted);font-size:13px}.gtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gt{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fcfdfe}.gt.c1{border-top:4px solid #267baa}.gt.c2{border-top:4px solid #25836d}.gt label{font-size:12px;display:block;color:var(--muted)}.gt select,.gt input{width:100%;padding:6px;border:1px solid #ccd7e4;border-radius:6px;margin:3px 0 8px}.diagram{overflow-x:auto}.diagram svg{display:block;min-width:1050px;width:100%;font-family:'Segoe UI',Tahoma,sans-serif}.chart svg{width:100%;display:block}.study-nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.study-nav button{font-size:13px;padding:6px 9px}.study-nav button.active{background:var(--nav);color:white}.study-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.study-tile{padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#fafcfe;white-space:pre-line}.study-tile p{margin:0}.study-section{scroll-margin-top:12px}.study-section details summary{cursor:pointer;font-weight:650;padding:12px 16px}.study-section table{min-width:640px}.settings input{width:125px}.settings td:nth-child(1){min-width:180px}.settings td:last-child{min-width:220px}.settings table{min-width:720px}.primary{background:#203c5c;color:#fff;border-color:#203c5c}.primary:hover{background:#345a83}.settings-title{background:#e8eff6!important;font-weight:700}.message{white-space:pre-line;font-size:13px;color:#405c70}.smallbtn{font-size:13px}footer{padding:14px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}@media(max-width:1100px){.layout{grid-template-columns:165px minmax(0,1fr)}main{padding:18px}.grid{grid-template-columns:1fr}.cards,.gtgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){header{padding:10px 14px;flex-wrap:wrap}.layout{grid-template-columns:1fr}aside{padding:8px;border:0;border-bottom:1px solid var(--line)}nav{position:static;display:flex;overflow:auto}nav small,nav span{display:none}nav button{white-space:nowrap;flex-shrink:0;padding:9px 12px}main{padding:14px 10px}h1{font-size:24px}.cards{gap:8px}.card{padding:12px}.card strong{font-size:23px}.filters .field{flex:1}.field input,.field select{width:100%}.body{padding:12px}.heading{padding:12px}.tablewrap table{min-width:600px}}@media print{aside,header .actions,.filters,.settings .actions{display:none}.layout{display:block}main{padding:0}body{background:white}.panel{break-inside:avoid}}
+</style></head><body><header><div><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout"><aside><nav aria-label="เมนู"><small>PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></button><button data-tab="study">Engineering Study<span>Rev.03 · 24 slides</span></button><button data-tab="settings">Settings<span>Parameters &amp; Google Sheets</span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
+<section id="dashboard"><h1>Gas Pipeline Dashboard</h1><p class="intro">จำลองค่าความดัน ณ จุดต่าง ๆ และตรวจสอบขีดความสามารถด้านการไหลของ CHN-C1 / CHN-C2</p><div class="warn"><b>Engineering simulation เท่านั้น</b> · ไม่ใช่ SCADA และไม่ใช่การอนุมัติเดินเครื่อง ผลจะคำนวณทันทีจาก input; ค่าที่ไม่ทราบจะไม่ถูกแสดงเป็นค่าที่วัดจริง</div>
+<div class="filters"><div class="field"><label for="point">จุดวัด / จุดที่กำหนดความดัน</label><select id="point"><option value="JDA">JDA–TTM ต้นท่อ</option><option value="RG1">RG1 Inlet</option><option value="MR">CHANA MR (หลัง RG1)</option><option value="RS" selected>CHANA RS (ก่อน SSV/RG2)</option><option value="TP1">CHN-C1 TP Client</option><option value="TP2">CHN-C2 TP-M1</option><option value="RG_C1">C1 Regulator Inlet</option><option value="RG_C2">C2 Regulator Inlet</option></select></div><div class="field"><label for="pressure">ความดันที่กำหนด</label><input id="pressure" type="number" min="0" step="0.1" value="800"></div><div class="field"><label for="unit">หน่วย</label><select id="unit"><option>barg</option><option selected>psig</option></select></div><div class="field"><label>ตัวอย่าง</label><button id="p50">50 barg</button> <button id="p800">800 psig</button></div><div class="field"><label>เลือกข้อมูลที่บันทึกไว้</label><button id="useReading">ใช้ค่าที่วัดล่าสุด</button></div></div>
+<div class="panel"><div class="heading"><h2>GT Operating Configuration</h2><div class="actions"><button class="smallbtn" data-preset="min">ทุก GT MinGen</button><button class="smallbtn" data-preset="base">ทุก GT Base Load</button><button class="smallbtn" data-preset="off">ปิดทุก GT</button></div></div><div class="body gtgrid" id="gtControls"></div></div>
+<div class="cards" id="kpis"></div><div class="panel"><div class="heading"><h2>Pressure Profile · Gas pipeline</h2><small class="muted">psig / barg · ค่าจำลอง</small></div><div id="diagram" class="diagram"></div><div class="note">MR และ RS เป็นคนละจุด; กรณีกรอกค่าปลายทาง ค่าต้นทางเป็นค่าที่อนุมานตามสมมติฐาน ไม่ใช่ค่าที่วัดจริง · RG1 ΔP คงที่ตามแบบจำลอง</div></div>
+<div class="panel"><div class="heading"><h2>Gas Turbine Pressure &amp; Capacity</h2><span class="muted">แยก Capacity / OEM / GT Pressure</span></div><div class="tablewrap"><table><thead><tr><th>GT</th><th>Mode / Flow</th><th>TP inlet</th><th>RG inlet / Required</th><th>RG outlet*</th><th>GT flange*</th><th>Flow capacity</th><th>Design minimum @ TP</th></tr></thead><tbody id="gtResults"></tbody></table></div><div class="note">* Outlet เมื่อรักษา Setpoint ได้ตามแบบจำลอง; เมื่อไม่พอ จะรายงานว่ารักษา Setpoint ไม่ได้ โดยไม่สมมติ Outlet ที่มีเสถียรภาพ. GT flange คำนวณจาก loss ที่กรอกไว้เท่านั้น. C2 ค่าเริ่มต้น 4.6 bar เป็นผลต่าง Design ไม่ใช่ Pressure Drop ที่วัดจริง. ข้อจำกัด C1 SSV, Pilot, TP, UPCO และความสูญเสียอื่นยังต้องตรวจสอบ</div></div>
+<div class="grid"><div class="panel"><div class="heading"><h2>Minimum pressure vs flow</h2><small class="muted">CHN-C1 / CHN-C2</small></div><div id="curve" class="body chart"></div><div class="note">กราฟขีดจำกัดที่ inlet ของอุปกรณ์ตามสมการ Cg/KG ไม่ใช่ Operating Limit</div></div><div class="panel"><div class="heading"><h2>Linepack · Fuel Changeover</h2><small class="muted">คง Flow ตลอดช่วงเวลาจำลอง</small></div><div id="reserve" class="body"></div><div class="note">แบบจำลอง lumped gas inventory (T,Z คงที่), ไม่รวม friction/transient หรือผู้ใช้ก๊าซรายอื่น; ใช้ ΔP RG1 คงที่ ไม่มีการรับรองเวลาเดินเครื่อง</div></div></div>
+<div class="panel"><div class="heading"><h2>Operating Cases · MinGen – Base Load</h2><small class="muted">8 รูปแบบตาม Rev.03</small></div><div class="tablewrap"><table><thead><tr><th>Case</th><th>C1 GT</th><th>C2 GT</th><th>Flow (MMSCFD)</th><th>C1 RG inlet (barg)</th><th>C2 RG inlet (barg)</th><th>Max required RS (barg)*</th></tr></thead><tbody id="cases"></tbody></table></div><div class="note">* คำนวณจาก losses ที่ตั้งค่าและ SSV C2; C1 losses ที่ไม่ทราบยังไม่รวม</div></div>
+<div class="panel"><div class="heading"><h2>Measured Data · Google Sheets</h2><small class="muted">รายงานจากผู้กรอกข้อมูล ไม่ใช่ SCADA</small></div><div id="measured" class="body muted">ยังไม่มีข้อมูลวัดจริงที่เชื่อมต่อ</div></div></section>
+<section id="study" hidden><h1>Engineering Study · Rev.03</h1><p class="intro">เนื้อหาจาก PowerPoint ต้นฉบับ 24 สไลด์ · 21 ธันวาคม 2569 (ค่าคงที่ตามเอกสาร ไม่เปลี่ยนตาม Simulation)</p><div id="studyNav" class="study-nav"></div><div id="studyContent"></div></section>
+<section id="settings" hidden><h1>Settings &amp; Data Source</h1><p class="intro">ค่าเริ่มต้นจาก Rev.03 แยกข้อมูลยืนยัน / สมมติฐาน / ค่าที่ยังไม่ทราบ</p><div class="panel"><div class="heading"><h2>Google Sheets · eff.chn0@gmail.com</h2></div><div class="body"><p class="muted">Google Sheets แบบ Private ใช้ OAuth ในเบราว์เซอร์ ไม่ฝังรหัสผ่านหรือ access token ใน repository. ต้องตั้ง OAuth client สำหรับ origin ของเว็บ และเชื่อมบัญชี eff.chn0@gmail.com</p><div class="filters" style="margin:12px 0"><div class="field grow"><label>Spreadsheet ID หรือ URL</label><input id="sheetId" placeholder="https://docs.google.com/spreadsheets/d/…"></div><div class="field grow"><label>Google OAuth Web Client ID</label><input id="clientId" placeholder="…apps.googleusercontent.com"></div></div><div class="actions"><button id="saveConnection">บันทึกการเชื่อมต่อ</button><button class="primary" id="googleLogin">Google Sign-in / Connect</button><button id="openSheet">เปิด Google Sheet</button><button id="pullSheet">อ่าน Settings + Readings</button><button id="pushSheet">บันทึก Settings ไป Sheets</button><button id="disconnect">Disconnect</button></div><p class="message" id="sheetMsg">ยังไม่ได้เชื่อมต่อ Google Sheets</p><p class="muted">เมื่อเชื่อมต่อสำเร็จ ระบบจะอ่านค่าจากแท็บ Settings และ Readings ตามรอบที่กำหนด; การแก้ Settings ในเว็บจะอยู่เฉพาะเครื่องจนกดบันทึกไป Sheets โดยตรง</p></div></div><div class="panel settings"><div class="heading"><h2>Calculation parameters</h2><div class="actions"><button id="applyLocal">Apply / Save local</button><button id="resetSettings">Reset Rev.03</button><button id="exportSettings">Export CSV</button><label class="btn">Import CSV<input type="file" id="importSettings" accept=".csv" hidden></label></div></div><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Source / status</th></tr></thead><tbody id="settingRows"></tbody></table></div><div class="note">ค่า blank หมายถึงไม่ทราบ · ค่า 0 ในช่อง loss ที่ยังไม่ยืนยัน หมายถึงไม่รวมความสูญเสียนั้น ไม่ใช่ยืนยันว่าไม่มี loss</div></div></section><footer>Efficiency Section • Chana Power Plant · CHN-JDA prototype v0.1 · Preliminary engineering assessment, not an operating authorization</footer></main></div>
+<script id="defaults" type="application/json">[
+  {
+    "key": "psi_per_bar",
+    "label": "Pressure conversion",
+    "unit": "psi/bar",
+    "value": 14.503773773,
+    "group": "General",
+    "source": "Physical constant"
+  },
+  {
+    "key": "atm_bar",
+    "label": "Atmospheric reference",
+    "unit": "bara",
+    "value": 1.01325,
+    "group": "General",
+    "source": "Rev.03 p.7"
+  },
+  {
+    "key": "scf_m3",
+    "label": "Standard cubic foot",
+    "unit": "m³/scf",
+    "value": 0.028316846592,
+    "group": "General",
+    "source": "Physical constant"
+  },
+  {
+    "key": "std_t",
+    "label": "SCF reference temperature",
+    "unit": "K",
+    "value": 288.705556,
+    "group": "General",
+    "source": "60°F"
+  },
+  {
+    "key": "norm_t",
+    "label": "Nm³ reference temperature",
+    "unit": "K",
+    "value": 273.15,
+    "group": "General",
+    "source": "0°C"
+  },
+  {
+    "key": "pipe_t",
+    "label": "Gas temperature",
+    "unit": "°C",
+    "value": 20,
+    "group": "General",
+    "source": "Assumption; Rev.03"
+  },
+  {
+    "key": "z",
+    "label": "Compressibility factor",
+    "unit": "–",
+    "value": 0.9,
+    "group": "General",
+    "source": "Assumption; constant Z"
+  },
+  {
+    "key": "rho",
+    "label": "Normal gas density",
+    "unit": "kg/Nm³",
+    "value": 1.0528,
+    "group": "General",
+    "source": "Design Gas 2; C1 assumed same"
+  },
+  {
+    "key": "kg_ref_rho",
+    "label": "KG reference density",
+    "unit": "kg/Nm³",
+    "value": 0.83,
+    "group": "General",
+    "source": "RMG reference gas"
+  },
+  {
+    "key": "air_rho",
+    "label": "Air reference density",
+    "unit": "kg/Nm³",
+    "value": 1.29,
+    "group": "General",
+    "source": "Gorter relative density"
+  },
+  {
+    "key": "contract_mr",
+    "label": "Contract minimum at MR",
+    "unit": "psig",
+    "value": 900,
+    "group": "Pipeline",
+    "source": "Contract criterion, MR only"
+  },
+  {
+    "key": "rs_study",
+    "label": "Proposed RS study floor",
+    "unit": "psig",
+    "value": 800,
+    "group": "Pipeline",
+    "source": "Rev.03: not operating approval"
+  },
+  {
+    "key": "rg1_dp",
+    "label": "RG1 differential (model)",
+    "unit": "psi",
+    "value": 50,
+    "group": "Pipeline",
+    "source": "Assumption, not verified"
+  },
+  {
+    "key": "rg1_set",
+    "label": "RG1 normal outlet cap",
+    "unit": "psig",
+    "value": 950,
+    "group": "Pipeline",
+    "source": "Prior assumption; cap only, not measured"
+  },
+  {
+    "key": "jda_loss",
+    "label": "JDA line friction loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "Pipeline",
+    "source": "Unknown; 0 = excluded"
+  },
+  {
+    "key": "ptt_loss",
+    "label": "PTT line friction loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "Pipeline",
+    "source": "Unknown; 0 = excluded"
+  },
+  {
+    "key": "jda_id",
+    "label": "JDA pipe internal diameter",
+    "unit": "inch",
+    "value": 32,
+    "group": "Pipeline",
+    "source": "Assumed ID, nominal 34 inch"
+  },
+  {
+    "key": "jda_length",
+    "label": "JDA pipe length",
+    "unit": "km",
+    "value": 270,
+    "group": "Pipeline",
+    "source": "Rev.03"
+  },
+  {
+    "key": "ptt_id",
+    "label": "PTT pipe internal diameter",
+    "unit": "inch",
+    "value": 18,
+    "group": "Pipeline",
+    "source": "Assumed ID, nominal 20 inch"
+  },
+  {
+    "key": "ptt_length",
+    "label": "PTT pipe length",
+    "unit": "km",
+    "value": 7,
+    "group": "Pipeline",
+    "source": "Rev.03"
+  },
+  {
+    "key": "reserve_hours",
+    "label": "Fuel changeover duration",
+    "unit": "h",
+    "value": 2,
+    "group": "Pipeline",
+    "source": "Rev.03"
+  },
+  {
+    "key": "c1_cg",
+    "label": "CHN-C1 R100S Cg",
+    "unit": "–",
+    "value": 10100,
+    "group": "CHN-C1",
+    "source": "Gorter R100 p.5; verify actual installation"
+  },
+  {
+    "key": "c1_k",
+    "label": "Gorter formula constant",
+    "unit": "–",
+    "value": 13.94,
+    "group": "CHN-C1",
+    "source": "Rev.03 p.13"
+  },
+  {
+    "key": "c1_set",
+    "label": "RG outlet setpoint",
+    "unit": "barg",
+    "value": 30,
+    "group": "CHN-C1",
+    "source": "Rev.03; verify OEM"
+  },
+  {
+    "key": "c1_min_dp",
+    "label": "Minimum RG differential",
+    "unit": "bar",
+    "value": 0.5,
+    "group": "CHN-C1",
+    "source": "Rev.03; verify pilot"
+  },
+  {
+    "key": "c1_design",
+    "label": "Design minimum TP Client",
+    "unit": "barg",
+    "value": 60.32,
+    "group": "CHN-C1",
+    "source": "Rev.03; verify original"
+  },
+  {
+    "key": "c1_branch",
+    "label": "RS → TP Client loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "CHN-C1",
+    "source": "Unknown; 0 = excluded"
+  },
+  {
+    "key": "c1_ssv",
+    "label": "TP → RG inlet / SSV loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "CHN-C1",
+    "source": "Unknown; 0 = excluded; C1 SSV not verified"
+  },
+  {
+    "key": "c1_min",
+    "label": "MinGen flow per GT",
+    "unit": "MMSCFD",
+    "value": 43,
+    "group": "CHN-C1",
+    "source": "Rev.03"
+  },
+  {
+    "key": "c1_bl",
+    "label": "Base Load flow per GT",
+    "unit": "MMSCFD",
+    "value": 65.42,
+    "group": "CHN-C1",
+    "source": "Rev.03"
+  },
+  {
+    "key": "c1_gt_design",
+    "label": "GT flange design pressure",
+    "unit": "barg",
+    "value": null,
+    "group": "CHN-C1",
+    "source": "Not supplied; leave blank until verified"
+  },
+  {
+    "key": "c11_loss",
+    "label": "RG → GT11 estimated loss",
+    "unit": "bar",
+    "value": null,
+    "group": "CHN-C1",
+    "source": "Unknown; enter verified value"
+  },
+  {
+    "key": "c12_loss",
+    "label": "RG → GT12 estimated loss",
+    "unit": "bar",
+    "value": null,
+    "group": "CHN-C1",
+    "source": "Unknown; enter verified value"
+  },
+  {
+    "key": "c2_kg",
+    "label": "CHN-C2 RMG512 KG",
+    "unit": "m³/(h·bar)",
+    "value": 7810,
+    "group": "CHN-C2",
+    "source": "Siemens p.43"
+  },
+  {
+    "key": "c2_set",
+    "label": "RG operating outlet setpoint",
+    "unit": "barg",
+    "value": 40,
+    "group": "CHN-C2",
+    "source": "Siemens p.43"
+  },
+  {
+    "key": "c2_standby",
+    "label": "RG standby outlet setpoint",
+    "unit": "barg",
+    "value": 38.5,
+    "group": "CHN-C2",
+    "source": "Siemens p.43"
+  },
+  {
+    "key": "c2_min_dp",
+    "label": "Minimum RG differential",
+    "unit": "bar",
+    "value": 0.5,
+    "group": "CHN-C2",
+    "source": "Rev.03; verify actual pilot"
+  },
+  {
+    "key": "c2_ssv_kg",
+    "label": "RMG711 SSV KG",
+    "unit": "m³/(h·bar)",
+    "value": 43000,
+    "group": "CHN-C2",
+    "source": "Siemens p.43"
+  },
+  {
+    "key": "c2_ssv_n",
+    "label": "SSV count in series",
+    "unit": "count",
+    "value": 2,
+    "group": "CHN-C2",
+    "source": "Rev.03 assumption; verify P&ID"
+  },
+  {
+    "key": "c2_design",
+    "label": "Design minimum TP-M1",
+    "unit": "barg",
+    "value": 62,
+    "group": "CHN-C2",
+    "source": "Rev.03; verify original"
+  },
+  {
+    "key": "c2_branch",
+    "label": "RS → TP-M1 loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "CHN-C2",
+    "source": "Unknown; 0 = excluded"
+  },
+  {
+    "key": "c2_other",
+    "label": "TP → SSV extra loss",
+    "unit": "bar",
+    "value": 0,
+    "group": "CHN-C2",
+    "source": "Unknown; 0 = excluded"
+  },
+  {
+    "key": "c2_min",
+    "label": "MinGen flow per GT",
+    "unit": "MMSCFD",
+    "value": 46,
+    "group": "CHN-C2",
+    "source": "Rev.03"
+  },
+  {
+    "key": "c2_bl",
+    "label": "Base Load flow per GT",
+    "unit": "MMSCFD",
+    "value": 74.74,
+    "group": "CHN-C2",
+    "source": "Rev.03"
+  },
+  {
+    "key": "c2_gt_design",
+    "label": "GT flange design pressure",
+    "unit": "barg",
+    "value": 35.4,
+    "group": "CHN-C2",
+    "source": "Siemens p.40; not minimum trip"
+  },
+  {
+    "key": "c2_gt_target",
+    "label": "GT flange study target",
+    "unit": "barg",
+    "value": 36,
+    "group": "CHN-C2",
+    "source": "Study target; not certified minimum"
+  },
+  {
+    "key": "c21_loss",
+    "label": "RG → GT21 estimated loss",
+    "unit": "bar",
+    "value": 4.6,
+    "group": "CHN-C2",
+    "source": "40−35.4 design difference; assumption, not measured"
+  },
+  {
+    "key": "c22_loss",
+    "label": "RG → GT22 estimated loss",
+    "unit": "bar",
+    "value": 4.6,
+    "group": "CHN-C2",
+    "source": "40−35.4 design difference; assumption, not measured"
+  },
+  {
+    "key": "c2_opco",
+    "label": "SSV operating OPCO",
+    "unit": "barg",
+    "value": 44,
+    "group": "Protection",
+    "source": "Siemens p.43; sensing point verify"
+  },
+  {
+    "key": "c2_stby_opco",
+    "label": "SSV standby OPCO",
+    "unit": "barg",
+    "value": 46,
+    "group": "Protection",
+    "source": "O&M p.48"
+  },
+  {
+    "key": "c2_upco",
+    "label": "SSV operating UPCO",
+    "unit": "barg",
+    "value": null,
+    "group": "Protection",
+    "source": "Unknown; do not infer"
+  },
+  {
+    "key": "c2_stby_upco",
+    "label": "SSV standby UPCO",
+    "unit": "barg",
+    "value": 10,
+    "group": "Protection",
+    "source": "O&M p.48, standby only"
+  },
+  {
+    "key": "c2_relief",
+    "label": "LGRV setpoint",
+    "unit": "barg",
+    "value": 41.5,
+    "group": "Protection",
+    "source": "Siemens p.43"
+  },
+  {
+    "key": "c2_gt_trip",
+    "label": "GT low gas pressure trip",
+    "unit": "barg",
+    "value": null,
+    "group": "Protection",
+    "source": "Unknown; verify DCS/OEM"
+  },
+  {
+    "key": "kg_reserve",
+    "label": "Coefficient reduction for sensitivity",
+    "unit": "%",
+    "value": 0,
+    "group": "General",
+    "source": "0% base case; 10% optional sensitivity"
+  },
+  {
+    "key": "custom_flow",
+    "label": "Default custom GT flow",
+    "unit": "MMSCFD",
+    "value": 60,
+    "group": "General",
+    "source": "Rev.03 linepack reference"
+  },
+  {
+    "key": "refresh_sec",
+    "label": "Sheet read interval",
+    "unit": "s",
+    "value": 60,
+    "group": "General",
+    "source": "Polling interval, not SCADA"
+  }
+]</script><script id="studyData" type="application/json">[{"number": 1, "items": [{"text": "PRELIMINARY ENGINEERING STUDY  |  REV.03"}, {"text": "การประเมินความดันก๊าซขั้นต่ำ\nที่โรงไฟฟ้าจะนะสามารถรับได้"}, {"text": "Minimum Gas Supply Pressure at CHANA RS"}, {"text": "การศึกษาทางวิศวกรรม"}, {"text": "CHN-C1 และ CHN-C2"}, {"text": "การประเมินขีดความสามารถ\nและข้อจำกัดการรับก๊าซความดันต่ำ"}, {"text": "21 ธันวาคม 2569  |  Rev.03  |  CHANA POWER PLANT"}]}, {"number": 2, "items": [{"text": "หลักการและขอบเขตการศึกษา"}, {"text": "ที่มาและวัตถุประสงค์"}, {"text": "ประเมินความเป็นไปได้ในการรับก๊าซที่ความดันต่ำกว่าเงื่อนไขสัญญา เพื่อรองรับการเดินเครื่องในภาวะฉุกเฉิน"}, {"text": "ความดันขั้นต่ำตามสัญญา"}, {"text": "900 psig"}, {"text": "62.05 barg"}, {"text": "อัตราการใช้ก๊าซอ้างอิง"}, {"text": "120 MMSCFD"}, {"text": "2 GT × 60 MMSCFD"}, {"text": "เวลารองรับ Fuel Changeover"}, {"text": "2 ชั่วโมง"}, {"text": "กรณี JDA-A18 หยุดจ่ายก๊าซ"}, {"text": "ประเมินขีดความสามารถของอุปกรณ์"}, {"text": "พิจารณาขีดความสามารถของ Regulator และ SSV รวมถึงข้อกำหนดการเดินเครื่องของ GT"}, {"text": "กำหนดจุดประเมินความดัน"}, {"text": "ประเมินความดัน ณ CHANA RS ก่อนเข้าสู่ระบบปรับลดความดันของโรงไฟฟ้า"}, {"text": "ขอบเขต: การประเมินทางวิศวกรรมเบื้องต้น ไม่ถือเป็นการอนุมัติเปลี่ยนแปลงค่าควบคุมหรือเงื่อนไขสัญญา"}]}, {"number": 3, "items": [{"text": "ระบบจ่ายก๊าซธรรมชาติ"}, {"text": "แผนผังระบบจ่ายก๊าซธรรมชาติและ CHN-C2"}, {"text": "จุดประเมินความดัน ณ CHANA RS ก่อนเข้าสู่ระบบปรับลดความดันก๊าซของโรงไฟฟ้า"}, {"text": "JDA-A18"}, {"text": "Gas supply"}, {"text": "หยุดจ่ายก๊าซ"}, {"text": "JDA–TTM"}, {"text": "34” × 270 km"}, {"text": "877 → 850 psig\n60.46 → 58.61 barg"}, {"text": "RG No.1"}, {"text": "สมมติ ΔP = 50 psi"}, {"text": "3.45 bar"}, {"text": "CHANA MR"}, {"text": "หลัง RG No.1"}, {"text": "827 → 800 psig\n57.01 → 55.16 barg"}, {"text": "ท่อ PTT"}, {"text": "20” × 7 km"}, {"text": "827 → 800 psig\n57.01 → 55.16 barg"}, {"text": "CHANA RS"}, {"text": "ก่อน SSV / RG2"}, {"text": "827 → 800 psig\n57.01 → 55.16 barg"}, {"text": "CHN-C2  |  ระบบปรับลดความดันก๊าซ (Operating Line หนึ่งชุด)"}, {"text": "CHANA RS"}, {"text": "เกณฑ์ ณ ชั่วโมงที่ 2"}, {"text": "≥ 800 psig\n55.16 barg"}, {"text": "SSV × 2"}, {"text": "RMG 711-150"}, {"text": "ΔP ≈ 7 psi*"}, {"text": "RG No.2"}, {"text": "RMG 512 · ΔP ที่ 120 MMSCFD"}, {"text": "Outlet 580.15 psig\n40.00 barg"}, {"text": "Fuel gas system"}, {"text": "Filter / Preheater"}, {"text": "รอยืนยัน Pressure Drop"}, {"text": "GT Flange 14A"}, {"text": "Design pressure"}, {"text": "513.43 psig\n35.40 barg"}, {"text": "กรณีศึกษา 120 MMSCFD: ความดันเริ่มต้น → หลัง 2 ชั่วโมง | MR ≈ RS เมื่อไม่รวมแรงเสียดทาน\n* ΔP ของ RG = 132 psi และ SSV ≈ 7 psi ตามแบบจำลอง; ต้องยืนยัน P&ID, ความสูญเสียจริง และ Transient Flow"}]}, {"number": 4, "items": [{"text": "ระบบปรับลดความดันก๊าซธรรมชาติ"}, {"text": "เปรียบเทียบแผนผัง CHN-C1 และ CHN-C2"}, {"text": "แสดงค่าตามการออกแบบและช่วงความดันขาเข้า Regulator จากการประเมิน MinGen ถึง Base Load"}, {"text": "อ้างอิง: Gorter R100 p.5; RMG 512 pp.2–3; Siemens CHN-C2 pp.40,43 · Rev.03"}, {"text": "CHN-C1  |  ช่วง RG Inlet 448–555 psig (30.90–38.30 barg)*"}, {"text": "TP Client"}, {"text": "Design Minimum*"}, {"text": "875 psig\n60.32 barg"}, {"text": "SSV / Isolation*"}, {"text": "รอยืนยันรุ่นและจำนวน"}, {"text": "รอยืนยัน ΔP"}, {"text": "Regulator"}, {"text": "BAAI R100S · DN150"}, {"text": "Outlet 435.11 psig\n30.00 barg"}, {"text": "Fuel gas system*"}, {"text": "อุปกรณ์ภายในระบบ"}, {"text": "รอยืนยัน Pressure Drop"}, {"text": "GT Gas Inlet*"}, {"text": "Design pressure"}, {"text": "รอยืนยันข้อมูล\nจากเอกสารออกแบบ"}, {"text": "CHN-C2  |  ช่วง RG Inlet 600–785 psig (41.34–54.12 barg)"}, {"text": "TP-M1"}, {"text": "Design Minimum*"}, {"text": "899 psig\n62.00 barg"}, {"text": "SSV × 2"}, {"text": "RMG 711-150 · DN150"}, {"text": "KG = 43,000"}, {"text": "Regulator"}, {"text": "RMG 512 · DN100/300"}, {"text": "Outlet 580.15 psig\n40.00 barg"}, {"text": "Fuel gas system"}, {"text": "Filter / Preheater"}, {"text": "รอยืนยัน Pressure Drop"}, {"text": "GT Flange 14A"}, {"text": "Design pressure"}, {"text": "513.43 psig\n35.40 barg"}, {"text": "* CHN-C1: BAAI R100S, Cg = 10,100; CHN-C2: RMG 512, KG = 7,810. จุด TP และการติดตั้ง CHN-C1 ต้องยืนยันต้นฉบับ\nแผนภาพเชิงหน้าที่ ไม่ใช่ P&ID; Design Minimum ณ TP ไม่ใช่ขีดจำกัดด้าน Regulator Capacity"}]}, {"number": 5, "items": [{"text": "ข้อมูลการออกแบบและอุปกรณ์"}, {"text": "ข้อมูลจากเอกสารออกแบบ CHN-C2"}, {"text": "Siemens System Description: Supply of Gaseous Fuels, Rev. R0 (19 May 2014)"}, {"text": "Siemens M-CNCC2-02EK-MDB030-500015, pp. 40, 43"}, {"text": "รายการ"}, {"text": "ข้อมูลจากเอกสาร"}, {"text": "Regulator / configuration"}, {"text": "RMG 512 DN100/DN300 · 2 × 100%"}, {"text": "Regulator KG"}, {"text": "7,810 m³/(h·bar)"}, {"text": "SSV / configuration"}, {"text": "RMG 711-150 DN150 · 2 ตัวต่อ line"}, {"text": "SSV KG"}, {"text": "43,000 m³/(h·bar)"}, {"text": "Design gas density"}, {"text": "1.0528 kg/Nm³ @ 0°C, 1 atm"}, {"text": "GT design flow / GT"}, {"text": "83,435 Nm³/h"}, {"text": "GT design operating pressure"}, {"text": "35.4 barg / 513.43 psig"}, {"text": "อัตราการใช้ก๊าซ 60 MMSCFD/GT เป็นสมมติฐานของกรณีศึกษา ไม่ใช่อัตราการใช้ก๊าซสูงสุดตามการออกแบบ"}]}, {"number": 6, "items": [{"text": "ระบบป้องกันความดันก๊าซ"}, {"text": "Setpoint ของระบบปรับลดความดัน"}, {"text": "SSV ทำงานตามความดันที่จุดตรวจจับ (Sensing Point) ซึ่งต้องยืนยันตำแหน่งจาก P&ID"}, {"text": "Siemens System Description p.43; O&M M-CNCC2 02EK MDC020 502201, Rev.01, p.48/213"}, {"text": "รายการ"}, {"text": "barg"}, {"text": "psig"}, {"text": "SSV OPCO — Standby"}, {"text": "667.17"}, {"text": "SSV OPCO — Operating"}, {"text": "638.17"}, {"text": "Leak Gas Relief Valve"}, {"text": "41.5"}, {"text": "601.91"}, {"text": "Regulator — Operating"}, {"text": "580.15"}, {"text": "Regulator — Standby"}, {"text": "38.5"}, {"text": "558.40"}, {"text": "GT design at flange 14A"}, {"text": "35.4"}, {"text": "513.43"}, {"text": "SSV UPCO — Standby"}, {"text": "145.04"}, {"text": "UPCO ของ Standby Line"}, {"text": "เอกสาร O&M หน้า 48 ระบุ 10 barg สำหรับ 02EKD12"}, {"text": "ข้อมูลที่ต้องยืนยันเพิ่มเติม"}, {"text": "• UPCO ของ Operating Line\n• ตำแหน่ง Sensing Point และ Trip Setpoint\n• GT Low Fuel Gas Pressure"}, {"text": "ค่า 44 และ 46 barg เป็น Overpressure Cut-off ไม่ใช่ค่าความดันขาเข้าขั้นต่ำของสถานี"}]}, {"number": 7, "items": [{"text": "หลักเกณฑ์และวิธีการคำนวณ"}, {"text": "วิธีคำนวณ Regulator Capacity — CHN-C2"}, {"text": "กรณีอัตราการใช้ก๊าซ 120 MMSCFD ผ่าน Operating Line หนึ่งชุด โดยไม่เพิ่มส่วนเผื่อความปลอดภัย"}, {"text": "RMG 512 Product Information p.3: intraem.com/userfiles/files/RMG_512_EN.pdf"}, {"text": "1  การแปลงอัตราการไหลและปรับแก้ KG"}, {"text": "Qₙ = 133,956 Nm³/h"}, {"text": "Kcorr = 7,810 × √(0.83 / 1.0528)"}, {"text": "Kcorr = 6,934.53"}, {"text": "SCF: 60°F / 1 atm; Nm³: 0°C / 1 atm"}, {"text": "2  การคำนวณความดันขาเข้า"}, {"text": "Qₙ = Kcorr √[Pd(Pu − Pd)]"}, {"text": "Pu = Pd + (Qₙ / Kcorr)² / Pd"}, {"text": "Pd = 41.013 bara → ΔP = 9.10 bar"}, {"text": "Pu = 712.11 psig (49.10 barg)"}, {"text": "สมการ Subcritical Flow: Pd/Pu ≈ 0.82 > 0.5; ใช้ความดันสัมบูรณ์; ΔP ขั้นต่ำตาม Datasheet ฉบับอ้างอิง 0.5 bar"}]}, {"number": 8, "items": [{"text": "ผลการประเมินความดันขั้นต่ำ"}, {"text": "ผลการประเมินความดันขั้นต่ำ ณ ทางเข้า SSV"}, {"text": "คำนวณย้อนกลับจาก Regulator Outlet Setpoint ที่ 580.15 psig (40 barg)"}, {"text": "Siemens pp.40,43; RMG 512 capacity equation; SSV loss: preliminary KG approximation"}, {"text": "RG2 Outlet"}, {"text": "580.15 psig"}, {"text": "40.00 barg"}, {"text": "RG2 Inlet"}, {"text": "712.11 psig"}, {"text": "49.10 barg"}, {"text": "SSV Inlet"}, {"text": "719.19 psig"}, {"text": "49.59 barg"}, {"text": "CHANA RS"}, {"text": "800.00 psig"}, {"text": "55.16 barg"}, {"text": "Regulator ΔP"}, {"text": "131.96 psi  (9.10 bar)"}, {"text": "SSV × 2 ΔP"}, {"text": "≈ 7.08 psi  (0.49 bar)"}, {"text": "ส่วนเผื่อเหนือ Capacity"}, {"text": "80.81 psi  (5.57 bar)"}, {"text": "SSV: Kcorr ≈ 38,180; ประมาณ ΔP ≈ Qₙ²/(Kcorr² × Pu) ต่อวาล์ว (Pu เป็น bara) แล้วคำนวณย้อน 2 ตัว"}, {"text": "719 psig เป็นขีดจำกัดด้านการไหลตามแบบจำลอง; 800 psig เป็นเกณฑ์ที่เสนอเพื่อพิจารณา มิใช่ค่ารับรองการเดินเครื่อง"}]}, {"number": 9, "items": [{"text": "แบบจำลองปริมาณก๊าซสำรองในท่อ"}, {"text": "แบบจำลอง Linepack สำหรับ Fuel Changeover"}, {"text": "สมมติให้ไม่มีการจ่ายก๊าซเพิ่มเติมหลัง JDA-A18 Trip และมีการใช้ก๊าซเต็มอัตราตลอดระยะเวลา 2 ชั่วโมง"}, {"text": "ข้อมูลท่อ"}, {"text": "JDA–TTM"}, {"text": "PTT"}, {"text": "Nominal size / length"}, {"text": "34” × 270 km"}, {"text": "20” × 7 km"}, {"text": "Inside diameter (สมมติ)"}, {"text": "32”"}, {"text": "18”"}, {"text": "ปริมาตรภายใน (m³)"}, {"text": "140,094"}, {"text": "1,149"}, {"text": "Linepack (MMSCF/psi)"}, {"text": "0.36838"}, {"text": "0.00302"}, {"text": "V = πD²L/4   |   C = V × Tstd/(Z × T × Pstd)"}, {"text": "ΔP = Vrequired/(C₁ + C₂) = 10/0.3714 ≈ 26.93 psi"}, {"text": "สมมติ T = 20°C, Z = 0.90 และ ID ตามตาราง; แบบจำลองความดันเฉลี่ยไม่รวมแรงเสียดทานและ Transient Flow"}]}, {"number": 10, "items": [{"text": "การวิเคราะห์ความไวตามอัตราการใช้ก๊าซ"}, {"text": "ความดันเริ่มต้นสำหรับ 1–4 GT"}, {"text": "กำหนด CHANA RS ณ ชั่วโมงที่ 2 เท่ากับ 800 psig เพื่อเปรียบเทียบ Linepack โดยไม่รับรองขีดความสามารถของแต่ละ Block"}, {"text": "จำนวน GT"}, {"text": "ใช้ก๊าซ\nMMSCFD"}, {"text": "สำรอง 2 ชม.\nMMSCF"}, {"text": "ΔP\npsi (bar)"}, {"text": "JDA–TTM เริ่มต้น\npsig (barg)"}, {"text": "MR / RS เริ่มต้น*\npsig (barg)"}, {"text": "1 GT"}, {"text": "13.46 (0.93)"}, {"text": "863.46 (59.53)"}, {"text": "813.46 (56.09)"}, {"text": "2 GT"}, {"text": "26.93 (1.86)"}, {"text": "876.93 (60.46)"}, {"text": "826.93 (57.01)"}, {"text": "3 GT"}, {"text": "40.39 (2.78)"}, {"text": "890.39 (61.39)"}, {"text": "840.39 (57.94)"}, {"text": "4 GT"}, {"text": "53.85 (3.71)"}, {"text": "903.85 (62.32)"}, {"text": "853.85 (58.87)"}, {"text": "หลัง 2 ชม. (ทุกกรณี): JDA–TTM 850 psig (58.61 barg)  |  CHANA MR / RS* 800 psig (55.16 barg)"}, {"text": "* MR ≈ RS เมื่อไม่รวมแรงเสียดทาน; RG1 ΔP = 50 psi สมมติคงที่; กรณี 4 GT ที่ Design BL ใช้ 280.32 MMSCFD หรือ 23.36 MMSCF ใน 2 ชม. ไม่ใช่ 20 MMSCF"}]}, {"number": 11, "items": [{"text": "เกณฑ์ความดันที่เสนอเพื่อพิจารณา"}, {"text": "ข้อเสนอเกณฑ์ความดันก๊าซ ณ CHANA RS"}, {"text": "ผลการประเมินสำหรับอัตราการใช้ก๊าซ 120 MMSCFD ณ จุดก่อนเข้า SSV"}, {"text": "Contract minimum @ CHANA MR"}, {"text": "900 psig\n62.05 barg"}, {"text": "Proposed study criterion"}, {"text": "800 psig\n55.16 barg"}, {"text": "Calculated capacity threshold"}, {"text": "719.19 psig\n49.59 barg"}, {"text": "ผลต่างเชิงตัวเลขจาก Contract Minimum"}, {"text": "100 psi"}, {"text": "6.89 bar (คนละจุดวัด)"}, {"text": "ส่วนเผื่อเหนือขีดจำกัดด้านการไหล"}, {"text": "80.81 psi"}, {"text": "5.57 bar หรือ 11.24%"}]}, {"number": 12, "items": [{"text": "ข้อมูลการออกแบบและขีดความสามารถของอุปกรณ์"}, {"text": "เปรียบเทียบขีดจำกัดของ CHN-C1 และ CHN-C2"}, {"text": "ข้อมูลอุปกรณ์และความดันอ้างอิงสำหรับการประเมินทั้ง 8 รูปแบบ ตั้งแต่ MinGen ถึง Base Load"}, {"text": "อ้างอิง: Gorter R100 p.5; RMG 512 pp.2–3; ตารางสรุป CHN-C1/C2; Siemens CHN-C2 pp.40,43"}, {"text": "ข้อมูลอุปกรณ์ / จุดวัด"}, {"text": "CHN-C1"}, {"text": "CHN-C2"}, {"text": "Regulator"}, {"text": "BAAI R100S · DN150"}, {"text": "RMG 512 · DN100/300"}, {"text": "Flow coefficient (ต่างนิยาม)"}, {"text": "Cg = 10,100"}, {"text": "KG = 7,810"}, {"text": "Outlet Setpoint"}, {"text": "30 barg (435.11 psig)*"}, {"text": "40 barg (580.15 psig)"}, {"text": "Gas Flow / GT (MMSCFD)"}, {"text": "43 – 65.42*"}, {"text": "46 – 74.74*"}, {"text": "Design Minimum ณ จุดรับก๊าซ*"}, {"text": "60.32 barg / 875 psig\nTP Client"}, {"text": "62.00 barg / 899 psig\nTP-M1"}, {"text": "* ข้อมูล Design Minimum และการติดตั้งจริง CHN-C1 ต้องยืนยันจากเอกสารต้นฉบับ; Cg และ KG ไม่ใช่สัมประสิทธิ์ชนิดเดียวกัน"}]}, {"number": 13, "items": [{"text": "หลักเกณฑ์และวิธีการคำนวณ"}, {"text": "วิธีคำนวณ Regulator Capacity — CHN-C1"}, {"text": "BAAI R100S DN150 · ใช้สมการ Cg ของผู้ผลิต ไม่ใช้ KG ของ RMG 512"}, {"text": "Gorter Controls R100 Series, Technical Specifications p.5 · Rev.03"}, {"text": "1  การแปลงหน่วยและสมมติฐาน"}, {"text": "Qₙ = 146,056 Nm³/h (Full BL)"}, {"text": "d = ρₙ / 1.29 = 1.0528 / 1.29"}, {"text": "Cg = 10,100  |  T = 20°C"}, {"text": "Pa = 31.01325 bara; Qₙ = 1,116.3 × Q (MMSCFD)"}, {"text": "2  สมการและผลการคำนวณ"}, {"text": "Qₙ = 13.94 Cg √[(Pe − Pa)Pa / (d(T+273))]"}, {"text": "ΔP = Qₙ² d(T+273) / (13.94² Cg² Pa)"}, {"text": "ΔP = 8.30 bar = 120.35 psi"}, {"text": "Pe = 38.30 barg = 555.46 psig"}, {"text": "ใช้สมการ Subcritical และความดันสัมบูรณ์; Pa/Pe ≈ 0.79; สมมติ RG หนึ่งตัวรับ Flow ทั้ง Block และยังไม่รวม Monitor / SSV / Piping"}]}, {"number": 14, "items": [{"text": "ผลการประเมินแรงดันตกคร่อม Regulator"}, {"text": "เปรียบเทียบ Required ΔP ที่ Base Load"}, {"text": "ความดันตกคร่อมตาม Capacity แตกต่างจาก Minimum Differential Pressure ตาม Datasheet"}, {"text": "Gorter R100 p.5; RMG 512 pp.2–3; สมมติความหนาแน่น CHN-C1 เท่ากับ CHN-C2 · Rev.03"}, {"text": "รายการ / หน่วย"}, {"text": "CHN-C1 · BAAI R100S"}, {"text": "CHN-C2 · RMG 512"}, {"text": "Minimum ΔP ตาม Datasheet*"}, {"text": "0.50 bar (7.25 psi)"}, {"text": "0.50 bar (7.25 psi)"}, {"text": "Half Block · Flow / ΔP"}, {"text": "65.42 MMSCFD · 2.07 bar\n30.09 psi"}, {"text": "74.74 MMSCFD · 3.53 bar\n51.19 psi"}, {"text": "Half Block · RG Inlet"}, {"text": "32.07 barg (465.20 psig)"}, {"text": "43.53 barg (631.34 psig)"}, {"text": "Full Block · Flow / ΔP"}, {"text": "130.84 MMSCFD · 8.30 bar\n120.35 psi"}, {"text": "149.48 MMSCFD · 14.12 bar\n204.76 psi"}, {"text": "Full Block · RG Inlet"}, {"text": "38.30 barg\n555.46 psig"}, {"text": "54.12 barg\n784.91 psig"}, {"text": "* RMG 512 Datasheet ฉบับอ้างอิงระบุ 0.5 bar; เว็บไซต์ผลิตภัณฑ์ระบุ 1.5 bar สำหรับบางรุ่น/เงื่อนไข จึงต้องยืนยัน Pilot และรุ่นจริง; ไม่รวมความสูญเสียอื่น"}]}, {"number": 15, "items": [{"text": "ผลการประเมินตามรูปแบบการเดินเครื่อง"}, {"text": "ความดันขั้นต่ำด้าน Regulator Capacity"}, {"text": "ช่วง MinGen ถึง Base Load ของแต่ละ Block โดยไม่รวมความดันตกคร่อม SSV และอุปกรณ์อื่น"}, {"text": "อ้างอิง: ตารางสรุปความดันขั้นต่ำ CHN-C1/C2; คำนวณจากสมการ Cg / KG ของผู้ผลิต"}, {"text": "Case"}, {"text": "C1 GT"}, {"text": "C2 GT"}, {"text": "Total flow\nMMSCFD"}, {"text": "C1 RG inlet\n(barg)*"}, {"text": "C2 RG inlet\n(barg)"}, {"text": "Max. RG inlet\n(barg)"}, {"text": "–"}, {"text": "43–65.42"}, {"text": "30.90–32.07"}, {"text": "–"}, {"text": "30.90–32.07"}, {"text": "–"}, {"text": "86–130.84"}, {"text": "33.58–38.30"}, {"text": "–"}, {"text": "33.58–38.30"}, {"text": "–"}, {"text": "46–74.74"}, {"text": "–"}, {"text": "41.34–43.53"}, {"text": "41.34–43.53"}, {"text": "–"}, {"text": "92–149.48"}, {"text": "–"}, {"text": "45.35–54.12"}, {"text": "45.35–54.12"}, {"text": "89–140.16"}, {"text": "30.90–32.07"}, {"text": "41.34–43.53"}, {"text": "41.34–43.53"}, {"text": "132–205.58"}, {"text": "33.58–38.30"}, {"text": "41.34–43.53"}, {"text": "41.34–43.53"}, {"text": "135–214.90"}, {"text": "30.90–32.07"}, {"text": "45.35–54.12"}, {"text": "45.35–54.12"}, {"text": "178–280.32"}, {"text": "33.58–38.30"}, {"text": "45.35–54.12"}, {"text": "45.35–54.12"}, {"text": "กรณีที่มีความต้องการความดันสูงสุดด้าน Regulator Capacity: CHN-C2 เดิน 2 GT ที่ Base Load (54.12 barg)"}]}, {"number": 16, "items": [{"text": "ความดันขั้นต่ำสำหรับทุกรูปแบบการเดินเครื่อง"}, {"text": "เปรียบเทียบขีดจำกัดและข้อกำหนดความดัน"}, {"text": "แยกขีดจำกัดด้านการไหลออกจากข้อกำหนดความดันขั้นต่ำตามการออกแบบ"}, {"text": "Source: RMG 512/711 Product Information; RMG Catalogue 2010, p.25 (KG reserve); Siemens / ตารางสรุปอ้างอิง"}, {"text": "54.12 barg"}, {"text": "≈ 785 psig"}, {"text": "CHN-C2 Regulator inlet"}, {"text": "Base Load 149.48 MMSCFD; ไม่รวม SSV"}, {"text": "54.80 barg"}, {"text": "≈ 795 psig"}, {"text": "CHN-C2 SSV inlet"}, {"text": "รวม SSV 2 ตัว; ไม่รวมความดันสูญเสียอื่น"}, {"text": "57.73 barg"}, {"text": "≈ 837 psig"}, {"text": "การวิเคราะห์ส่วนเผื่อ KG 10%"}, {"text": "ตามแนวทางการเลือกขนาด RMG; ไม่ใช่ค่ารับรอง"}, {"text": "62.00 barg"}, {"text": "≈ 899 psig"}, {"text": "Design Minimum สูงสุดที่ระบุ"}, {"text": "CHN-C2 ณ TP-M1; รอยืนยันต้นฉบับ"}, {"text": "54.80 barg เป็นขีดจำกัดเฉพาะ CHN-C2 รวม SSV; ยังไม่รวมความสูญเสียร่วมและ CHN-C1 จึงไม่ใช่ค่ารับรอง ณ CHANA RS"}]}, {"number": 17, "items": [{"text": "ผลการประเมินกรณีเดินเครื่อง Base Load"}, {"text": "แผนผังการจ่ายก๊าซสำหรับการเดินเครื่อง Base Load"}, {"text": "CHANA RS → CHN-C1 / CHN-C2 → C11, C12, C21, C22 | Design Gas Flow รวม 280.32 MMSCFD"}, {"text": "อ้างอิง: Gorter R100 p.5; Siemens CHN-C2 pp.40,43; RMG 512/711 · Rev.03"}, {"text": "CHANA RS"}, {"text": "จุดรับก๊าซร่วม"}, {"text": "ขีดจำกัดเฉพาะ C2*"}, {"text": "≈ 795 psig"}, {"text": "54.80 barg"}, {"text": "รวม 280.32 MMSCFD"}, {"text": "CHN-C1  |  Full Base Load"}, {"text": "Gas Flow รวม 130.84 MMSCFD"}, {"text": "SSV Inlet*"}, {"text": "SSV / isolation\nΔP ยังไม่ยืนยัน"}, {"text": "RG Inlet"}, {"text": "555.46 psig\n38.30 barg"}, {"text": "RG · ΔP 120.35 psi"}, {"text": "BAAI R100S · DN150\nCg = 10,100"}, {"text": "RG Outlet"}, {"text": "435.11 psig\n30.00 barg"}, {"text": "C11"}, {"text": "65.42 MMSCFD"}, {"text": "C12"}, {"text": "65.42 MMSCFD"}, {"text": "ความดันขั้นต่ำตามข้อมูลการออกแบบ ณ TP Client: 875 psig (60.32 barg)*"}, {"text": "CHN-C2  |  Full Base Load"}, {"text": "Gas Flow รวม 149.48 MMSCFD"}, {"text": "SSV Inlet*"}, {"text": "794.87 psig\n54.80 barg"}, {"text": "RG Inlet"}, {"text": "784.91 psig\n54.12 barg"}, {"text": "RG · ΔP 204.76 psi"}, {"text": "RMG 512 · DN100/300\nKG = 7,810"}, {"text": "RG Outlet"}, {"text": "580.15 psig\n40.00 barg"}, {"text": "C21"}, {"text": "74.74 MMSCFD"}, {"text": "C22"}, {"text": "74.74 MMSCFD"}, {"text": "ความดันขั้นต่ำตามข้อมูลการออกแบบ ณ TP-M1: 899 psig (62.00 barg)*"}, {"text": "* 795 psig เป็นขีดจำกัดเฉพาะ CHN-C2 รวม SSV; ไม่รวมความสูญเสียร่วมและ CHN-C1. ΔP RG ที่ Full BL: C1 = 120.35 psi; C2 = 204.76 psi. ไม่ใช่ Minimum Safe Operating Pressure ณ RS"}]}, {"number": 18, "items": [{"text": "การวิเคราะห์ความไวต่ออัตราการใช้ก๊าซ CHN-C2"}, {"text": "เปรียบเทียบอัตราการใช้ก๊าซที่ภาระการผลิตสูงสุด"}, {"text": "คง Outlet Setpoint 40 barg, ค่า KG และความหนาแน่นตาม Design Gas เดิม เพื่อเปรียบเทียบผลที่จุดวัดเดียวกัน"}, {"text": "อ้างอิง: Siemens pp.40,43; RMG 512/711 Product Information; แบบจำลองเดียวกับผลการศึกษาเดิม · Rev.03"}, {"text": "กรณีศึกษา"}, {"text": "Gas Flow\n(MMSCFD)"}, {"text": "RG ΔP\n(psi)"}, {"text": "RG Inlet\n(psig)"}, {"text": "SSV Inlet\n(psig)"}, {"text": "SSV Inlet\n(barg)"}, {"text": "กรณีศึกษาเดิม"}, {"text": "120.00"}, {"text": "131.96"}, {"text": "712.11"}, {"text": "719.19"}, {"text": "49.59"}, {"text": "กรณีเปรียบเทียบ*"}, {"text": "130.00"}, {"text": "154.87"}, {"text": "735.02"}, {"text": "743.06"}, {"text": "51.23"}, {"text": "กรณีเปรียบเทียบ*"}, {"text": "135.00"}, {"text": "167.01"}, {"text": "747.16"}, {"text": "755.70"}, {"text": "52.10"}, {"text": "กรณีเปรียบเทียบ*"}, {"text": "139.00"}, {"text": "177.06"}, {"text": "757.21"}, {"text": "766.13"}, {"text": "52.82"}, {"text": "Sensitivity"}, {"text": "140.00"}, {"text": "179.61"}, {"text": "759.76"}, {"text": "768.79"}, {"text": "53.01"}, {"text": "Design Base Load"}, {"text": "149.48"}, {"text": "204.76"}, {"text": "784.91"}, {"text": "794.87"}, {"text": "54.80"}, {"text": "130–139 MMSCFD*"}, {"text": "SSV Inlet ≈ 743–766 psig (51.23–52.82 barg)"}, {"text": "149.48 MMSCFD · Design Base Load"}, {"text": "SSV Inlet ≈ 795 psig (54.80 barg)"}, {"text": "* ช่วง 130–139 MMSCFD เป็นกรณีวิเคราะห์ความไวตามข้อมูลที่แจ้ง ยังไม่ใช่ข้อมูลมิเตอร์ที่ผ่านการยืนยัน; ไม่รวมการสูญเสียอื่น"}]}, {"number": 19, "items": [{"text": "ความสัมพันธ์ระหว่าง Gas Flow และความดันขาเข้า"}, {"text": "ผลของอัตราการใช้ก๊าซต่อ Minimum Inlet Pressure"}, {"text": "CHN-C2 · RMG 512 และ SSV 2 ตัวต่ออนุกรม · ไม่เพิ่มส่วนเผื่อความปลอดภัย"}, {"text": "อ้างอิง: Siemens pp.40,43; RMG 512/711 Product Information; แบบจำลองเดียวกับผลการศึกษาเดิม · Rev.03"}, {"text": "Minimum Inlet Pressure (psig)"}, {"text": "Gas Flow (MMSCFD)"}, {"text": "RG Inlet"}, {"text": "SSV Inlet"}, {"text": "RG ΔP ∝ Q²"}, {"text": "เมื่อ Outlet Pressure, KG และความหนาแน่นก๊าซคงที่"}, {"text": "120 → 135 MMSCFD"}, {"text": "Gas Flow เพิ่ม 12.5%\nRG ΔP เพิ่ม 26.6%"}, {"text": "50 barg = 725.19 psig"}, {"text": "RG + SSV Capacity ≈ 122.6 MMSCFD; ต่ำกว่าช่วง 130–139 MMSCFD"}, {"text": "เส้นประ: 725.19 psig (50 barg) และ 800 psig (เกณฑ์ศึกษาที่ CHANA RS) · เป็นขีดจำกัด Capacity ไม่ใช่ Operating Limit ที่รับรอง"}]}, {"number": 20, "items": [{"text": "ผลการประเมินกรณีความดันขาเข้า 50 barg"}, {"text": "ผลการประเมินเมื่อความดันขาเข้าเท่ากับ 50 barg"}, {"text": "50 barg (725.19 psig) ณ Regulator Inlet ของแต่ละ Block; ผลประเมินเฉพาะด้านการไหล"}, {"text": "อ้างอิง: Gorter R100 p.5; RMG 512 pp.2–3; ไม่รวม SSV และความดันสูญเสียอื่น"}, {"text": "Case"}, {"text": "C1 GT"}, {"text": "C2 GT"}, {"text": "Total flow\nMMSCFD"}, {"text": "Base Load\nRG min barg"}, {"text": "Margin\nbar"}, {"text": "ผลประเมิน"}, {"text": "–"}, {"text": "43–65.42"}, {"text": "32.07"}, {"text": "+17.93"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "–"}, {"text": "86–130.84"}, {"text": "38.30"}, {"text": "+11.70"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "–"}, {"text": "46–74.74"}, {"text": "43.53"}, {"text": "+6.47"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "–"}, {"text": "92–149.48"}, {"text": "54.12"}, {"text": "-4.12"}, {"text": "จำกัดภาระการผลิต"}, {"text": "89–140.16"}, {"text": "43.53"}, {"text": "+6.47"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "132–205.58"}, {"text": "43.53"}, {"text": "+6.47"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "135–214.90"}, {"text": "54.12"}, {"text": "-4.12"}, {"text": "จำกัดภาระการผลิต"}, {"text": "178–280.32"}, {"text": "54.12"}, {"text": "-4.12"}, {"text": "จำกัดภาระการผลิต"}, {"text": "* ทุกกรณีต่ำกว่า Design Minimum ที่ระบุเมื่อเทียบเชิงตัวเลข; กรณี 4, 7 และ 8 ไม่เพียงพอต่อ Base Load ของ CHN-C2"}]}, {"number": 21, "items": [{"text": "ข้อจำกัดด้านอัตราการจ่ายก๊าซ CHN-C2"}, {"text": "ขีดความสามารถ CHN-C2 ณ ทางเข้า SSV ที่ 50 barg"}, {"text": "ประเมิน SSV 2 ตัวต่ออนุกรมก่อน Regulator RMG 512 โดยกำหนด Outlet Setpoint 40 barg"}, {"text": "Source: Siemens pp.40,43; RMG 512 p.3; RMG 711 p.2; constant design density 1.0528 kg/Nm³"}, {"text": "Operating case"}, {"text": "Flow\nMMSCFD"}, {"text": "RG inlet\nbarg"}, {"text": "SSV inlet\nbarg"}, {"text": "Margin\nbar"}, {"text": "ผลประเมิน"}, {"text": "1 GT MinGen"}, {"text": "46.00"}, {"text": "41.34"}, {"text": "41.42"}, {"text": "+8.58"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "1 GT Base Load"}, {"text": "74.74"}, {"text": "43.53"}, {"text": "43.74"}, {"text": "+6.26"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "2 GT MinGen"}, {"text": "92.00"}, {"text": "45.35"}, {"text": "45.66"}, {"text": "+4.34"}, {"text": "เพียงพอด้านการไหล*"}, {"text": "2 GT × 60"}, {"text": "120.00"}, {"text": "49.10"}, {"text": "49.59"}, {"text": "+0.41"}, {"text": "ส่วนเผื่อจำกัด"}, {"text": "2 GT Base Load"}, {"text": "149.48"}, {"text": "54.12"}, {"text": "54.80"}, {"text": "−4.80"}, {"text": "จำกัดภาระการผลิต"}, {"text": "Maximum flow (RG only)"}, {"text": "125.8"}, {"text": "MMSCFD"}, {"text": "Maximum flow (RG + SSV)"}, {"text": "122.6"}, {"text": "MMSCFD · ≈82% of BL flow"}, {"text": "With 10% KG reserve*"}, {"text": "111.9"}, {"text": "MMSCFD · sensitivity"}, {"text": "* การวิเคราะห์ส่วนเผื่อ KG 10%; ทุกค่าไม่รวมความดันสูญเสียจาก Filter, Meter, Heater, Piping, Pilot และ Transient Flow"}]}, {"number": 22, "items": [{"text": "ข้อจำกัดและเงื่อนไขการพิจารณาเดินเครื่อง"}, {"text": "ข้อจำกัดและเงื่อนไขก่อนพิจารณารับก๊าซที่ 50 barg"}, {"text": "ต้องพิจารณาความดันสูญเสียระหว่างจุดตรวจวัดและทางเข้าอุปกรณ์ของแต่ละ Block"}, {"text": "Preliminary engineering assessment · 50 barg is below reported OEM design minima; no operating authorization"}, {"text": "CHN-C1"}, {"text": "มีส่วนเผื่อด้านการไหล"}, {"text": "Full Block Base Load ต้องการ 38.30 barg ณ Regulator Inlet (ΔP 8.30 bar); ยังต้องยืนยันการติดตั้งและความสูญเสียจริง"}, {"text": "CHN-C2"}, {"text": "Full Block BL: ไม่เพียงพอ"}, {"text": "2 GT MinGen มีความเป็นไปได้ด้านการไหล; ที่ 120 MMSCFD เหลือส่วนเผื่อเพียง 0.41 bar ณ ทางเข้า SSV"}, {"text": "01  ตำแหน่งตรวจวัดความดัน"}, {"text": "CHANA MR, RS, TP Client, TP-M1, SSV Inlet และ Regulator Inlet เป็นคนละจุด"}, {"text": "02  การออกแบบและการป้องกัน"}, {"text": "ยืนยัน OEM Minimum, Pilot, UPCO ทั้งสอง Line, GT Trip และคุณภาพก๊าซ"}, {"text": "03  สภาวะการไหลจริง"}, {"text": "ประเมิน Pressure Drop, Flow Sharing, Transient Flow และความพร้อม Fuel Changeover"}, {"text": "ไม่เสนอให้ใช้ 50 barg เป็น Operating Setpoint จนกว่าจะมีการตรวจสอบและอนุมัติจากผู้เกี่ยวข้อง"}]}, {"number": 23, "items": [{"text": "บทสรุปผลการศึกษา"}, {"text": "สรุปผลการศึกษาและข้อเสนอแนะ"}, {"text": "ประเด็นสำหรับหารือร่วมกับ ปตท. และหน่วยงานที่เกี่ยวข้อง"}, {"text": "เกณฑ์ความดันเสนอ ณ CHANA RS"}, {"text": "800 psig (55.16 barg)"}, {"text": "กรณีศึกษา 120 MMSCFD; เป็นเกณฑ์สำหรับพิจารณา ไม่ใช่ค่ารับรองการเดินเครื่อง"}, {"text": "ขีดจำกัดด้านการไหลเฉพาะ CHN-C2"}, {"text": "54.80 barg (≈795 psig)"}, {"text": "Full BL 149.48 MMSCFD; หน้า SSV ≈ 795 psig; ที่ 800 psig เหลือเพียง 5.13 psi ก่อนรวมความสูญเสียอื่น"}, {"text": "ข้อจำกัดที่ความดันขาเข้า 50 barg"}, {"text": "725.19 psig"}, {"text": "CHN-C1 Full BL: RG Inlet 38.30 barg; CHN-C2 Full BL ไม่เพียงพอที่ 50 barg (RG + SSV ≈ 122.6 MMSCFD)"}, {"text": "คงความดันขั้นต่ำตามสัญญา 900 psig (62.05 barg) ณ CHANA MR จนกว่าจะมีผลยืนยันและอนุมัติ"}]}, {"number": 24, "items": [{"text": "เอกสารอ้างอิงและสมมติฐาน"}, {"text": "เอกสารอ้างอิงและสมมติฐานสำคัญ"}, {"text": "เอกสารอ้างอิงและข้อมูลประกอบที่ใช้ในการประเมินทางวิศวกรรม"}, {"text": "Siemens System Description"}, {"text": "M-CNCC2-02EK-MDB030-500015, Rev. R0, 19 May 2014, pp. 40, 43."}, {"text": "Operation & Maintenance Instruction"}, {"text": "M-CNCC2 02EK MDC020 502201, Rev.01, 01 Feb 2013, p.48/213; SSV standby UPCO 10 barg."}, {"text": "RMG 512 / RMG 711 Product Information"}, {"text": "RMG_512_EN.pdf pp.2–3; RMG_711_EN.pdf p.2 (intraem.com); RMG Catalogue 2010 p.25 (acs-group.sk)"}, {"text": "Gorter R100 Series / สมมติฐานการศึกษา"}, {"text": "Gorter R100 Technical Specifications p.5 (gortercontrols.com/wp-content/uploads/2021/08/gorter-r100.pdf); C1: T = 20°C, ρn = 1.0528 kg/Nm³ (สมมติ). Linepack: ID 32”/18”, Z = 0.90, RG1 ΔP 50 psi; ต้องยืนยัน P&ID และ OEM Minimum"}]}]</script>
+<script>
+'use strict';const $=id=>document.getElementById(id),defs=JSON.parse($('defaults').textContent),study=JSON.parse($('studyData').textContent),base=Object.fromEntries(defs.map(r=>[r.key,r.value]));let S={...base},token=null,googleEmail='',readings=[],dirty=false,conn={};const units=['GT11','GT12','GT21','GT22'];const states=units.map((id,i)=>({id,mode:i<2?'off':'custom',custom:60}));const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):'—';const pressureText=v=>Number.isFinite(v)?`${fmt(v*S.psi_per_bar,1)} psig / ${fmt(v)} barg`:'—';const tag=(text,cls='neutral')=>`<span class="tag ${cls}">${esc(text)}</span>`;const safe=v=>Number.isFinite(v)?v:null;const num=v=>v===''||v===null||v===undefined?null:Number(v);const sum=a=>a.reduce((x,y)=>x+y,0);const block=i=>i<2?1:2;
+function validate(x){for(const d of defs){const v=x[d.key];if(v===null){if(d.value!==null)throw Error(d.key+' ห้ามเว้นว่าง');continue}if(!Number.isFinite(v))throw Error(d.key+' invalid');if(v<0&&d.key!=='pipe_t')throw Error(d.key+' must be nonnegative');if(d.key==='pipe_t'&&v<=-273.15)throw Error('Invalid temperature');if(['psi_per_bar','atm_bar','scf_m3','std_t','norm_t','z','rho','kg_ref_rho','air_rho','jda_id','jda_length','ptt_id','ptt_length','c1_cg','c1_k','c2_kg','c2_ssv_kg'].includes(d.key)&&v<=0)throw Error(d.key+' must be >0');}if(x.kg_reserve>=100||x.c2_ssv_n%1||x.c2_ssv_n>20||x.refresh_sec<15||x.reserve_hours<=0||x.c1_min>x.c1_bl||x.c2_min>x.c2_bl)throw Error('ตรวจสอบ reserve, SSV count, refresh, flow range หรือ duration');return x}
+try{const stored=JSON.parse(localStorage.getItem('chn-jda-settings')||'null');if(stored)S=validate({...base,...stored});conn=JSON.parse(localStorage.getItem('chn-jda-connection')||'{}')}catch(e){S={...base};conn={}}
+function flowNorm(q){return q*1e6*S.scf_m3/24*S.norm_t/S.std_t}
+function reqDP(b,q){if(q<=0)return 0;const set=S[`c${b}_set`]+S.atm_bar,k=flowNorm(q);const reserve=1-S.kg_reserve/100;const dp=b===1?(k*k*(S.rho/S.air_rho)*(S.pipe_t+273.15))/(Math.pow(S.c1_k*S.c1_cg*reserve,2)*set):Math.pow(k/(S.c2_kg*Math.sqrt(S.kg_ref_rho/S.rho)*reserve),2)/set;return Math.max(dp,S[`c${b}_min_dp`])}
+function ssvA(q){return Math.pow(flowNorm(q)/(S.c2_ssv_kg*Math.sqrt(S.kg_ref_rho/S.rho)),2)}
+function ssvBack(d,q){let p=d+S.atm_bar;for(let i=0;i<S.c2_ssv_n;i++)p=(p+Math.sqrt(p*p+4*ssvA(q)))/2;return p-S.atm_bar}
+function ssvForward(d,q){if(d===null)return null;let p=d+S.atm_bar;for(let i=0;i<S.c2_ssv_n;i++){if(p<=0)return null;p-=ssvA(q)/p;if(p<=S.atm_bar)return null}return p-S.atm_bar}
+function required(b,q){if(q<=0)return {rg:null,tp:null,rs:null};const rg=S[`c${b}_set`]+reqDP(b,q),tp=b===1?rg+S.c1_ssv:ssvBack(rg,q)+S.c2_other;return {rg,tp,rs:tp+S[`c${b}_branch`],valid:(S[`c${b}_set`]+S.atm_bar)/(rg+S.atm_bar)>.5}}
+function flowFor(x,i){const b=block(i);return x.mode==='off'?0:x.mode==='min'?S[`c${b}_min`]:x.mode==='base'?S[`c${b}_bl`]:x.custom}
+function volume(id,len){return Math.PI/4*(id*.0254)**2*len*1000}
+function coef(id,len){return volume(id,len)/S.scf_m3/1e6*S.std_t/((S.pipe_t+273.15)*S.z*S.atm_bar*S.psi_per_bar)}
+function getInputs(){let p=num($('pressure').value);if(p===null||!Number.isFinite(p)||p<0)throw Error('กรุณากรอกความดันไม่ติดลบ');if($('unit').value==='psig')p/=S.psi_per_bar;const flows=states.map(flowFor);if(flows.some(x=>!Number.isFinite(x)||x<0))throw Error('Flow ต้องเป็นตัวเลขไม่ติดลบ');return {p,point:$('point').value,flows}}
+function solve(p,point,flows){const q1=flows[0]+flows[1],q2=flows[2]+flows[3],q=q1+q2,dp=S.rg1_dp/S.psi_per_bar,cap=S.rg1_set/S.psi_per_bar;let rs,mr,rg1,jda,back=false;
+ if(point==='JDA'){jda=p;rg1=Math.max(0,p-S.jda_loss);mr=Math.max(0,Math.min(cap,rg1-dp));rs=Math.max(0,mr-S.ptt_loss)}else if(point==='RG1'){rg1=p;jda=p+S.jda_loss;mr=Math.max(0,Math.min(cap,p-dp));rs=Math.max(0,mr-S.ptt_loss)}else if(point==='MR'){mr=p;rs=Math.max(0,p-S.ptt_loss);rg1=mr+dp;jda=rg1+S.jda_loss;back=true}else{back=true;if(point==='RS')rs=p;else if(point==='TP1')rs=p+S.c1_branch;else if(point==='TP2')rs=p+S.c2_branch;else if(point==='RG_C1')rs=p+S.c1_ssv+S.c1_branch;else rs=ssvBack(p,q2)+S.c2_other+S.c2_branch;mr=rs+S.ptt_loss;rg1=mr+dp;jda=rg1+S.jda_loss}
+ const bdata=[q1,q2].map((f,i)=>{let b=i+1,tp=Math.max(0,rs-S[`c${b}_branch`]),rg=b===1?Math.max(0,tp-S.c1_ssv):ssvForward(Math.max(0,tp-S.c2_other),f);const need=required(b,f),ok=f>0&&need.valid&&Number.isFinite(rg)&&rg+1e-8>=need.rg,out=ok?S[`c${b}_set`]:null;return {b,f,tp,rg,need,ok,out,design:f>0&&tp>=S[`c${b}_design`]}});
+ const reqs=bdata.filter(b=>b.f>0).map(b=>b.need.rs),needRS=reqs.length?Math.max(...reqs):null;return {q,q1,q2,rs,mr,rg1,jda,back,bdata,needRS,capConflict:mr>cap+1e-8,capBinding:!back&&rg1-dp>cap+1e-8}}
+function calcReserve(d){const c1=coef(S.jda_id,S.jda_length),c2=coef(S.ptt_id,S.ptt_length),gas=d.q*S.reserve_hours/24,drop=gas/(c1+c2),floor=S.rs_study/S.psi_per_bar,rsEnd=d.rs-drop/S.psi_per_bar;const rsStart=floor+drop/S.psi_per_bar,mrStart=rsStart+S.ptt_loss,jdaStart=mrStart+(S.rg1_dp/S.psi_per_bar)+S.jda_loss;const h=d.q>0?Math.max(0,(d.rs-floor)*S.psi_per_bar*(c1+c2)*24/d.q):null;return {c1,c2,gas,drop,rsEnd,rsStart,mrStart,jdaStart,h,g1:c1*(d.jda+S.atm_bar)*S.psi_per_bar,g2:c2*((d.mr+d.rs)/2+S.atm_bar)*S.psi_per_bar}}
+function card(label,value,sub,color){return `<div class="card" style="--accent:${color||'#267baa'}"><small>${esc(label)}</small><strong>${esc(value)}</strong><small>${esc(sub)}</small></div>`}
+function renderControls(){ $('gtControls').innerHTML=states.map((g,i)=>`<div class="gt c${block(i)}"><h3>CHN-C${block(i)} · ${g.id}</h3><label>Operating mode</label><select data-mode="${i}">${[['off','Off / Reserve'],['min','MinGen'],['base','Base Load'],['custom','Custom Flow']].map(([v,l])=>`<option value="${v}" ${g.mode===v?'selected':''}>${l}</option>`).join('')}</select><label>Flow (MMSCFD)</label><input type="number" min="0" step="0.01" data-flow="${i}" value="${fmt(flowFor(g,i))}" ${g.mode==='custom'?'':'disabled'}></div>`).join('');$('gtControls').querySelectorAll('[data-mode]').forEach(el=>el.onchange=()=>{states[+el.dataset.mode].mode=el.value;renderControls();render()});$('gtControls').querySelectorAll('[data-flow]').forEach(el=>el.oninput=()=>{states[+el.dataset.flow].custom=el.value===''?NaN:Number(el.value);render()})}
+function diagram(d,flows){const svg=[],W=1240;const line=(x1,y1,x2,y2,color='#8098b1')=>svg.push(`<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${color}" stroke-width="3" marker-end="url(#arr)"/>`);const box=(x,y,w,h,title,p,sub,color='#267baa')=>{svg.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${color}" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${w}" height="24" rx="7" fill="${color}"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" fill="white" font-size="12" font-weight="700">${esc(title)}</text><text x="${x+w/2}" y="${y+46}" text-anchor="middle" fill="#18334a" font-size="17" font-weight="700">${Number.isFinite(p)?fmt(p*S.psi_per_bar,1)+' psig':'—'}</text><text x="${x+w/2}" y="${y+64}" text-anchor="middle" fill="#52677d" font-size="12">${Number.isFinite(p)?fmt(p)+' barg':''}</text><text x="${x+w/2}" y="${y+82}" text-anchor="middle" fill="#52677d" font-size="11">${esc(sub)}</text>`)};const valve=(x,y,title,sub)=>svg.push(`<rect x="${x}" y="${y}" width="92" height="90" rx="8" fill="#fff4dc" stroke="#d7a94a"/><text x="${x+46}" y="${y+17}" text-anchor="middle" font-size="12" font-weight="700">${title}</text><path d="M${x+19} ${y+36} l27 15 -27 15 Z M${x+73} ${y+36} l-27 15 27 15 Z" fill="#f3b744" stroke="#946617"/><text x="${x+46}" y="${y+83}" text-anchor="middle" font-size="11">${esc(sub)}</text>`);
+ const y=25;box(16,y,152,94,'JDA–TTM',d.jda,'34” × '+S.jda_length+' km');line(168,72,186,72);box(190,y,138,94,'RG1 Inlet',d.rg1,'model');line(328,72,344,72);valve(348,y,'RG No.1','ΔP '+fmt(S.rg1_dp,0)+' psi');line(440,72,458,72);box(462,y,142,94,'CHANA MR',d.mr,'Contract '+S.contract_mr+' psi');line(604,72,622,72);box(626,y,154,94,'PTT · mean',(d.mr+d.rs)/2,'20” × '+S.ptt_length+' km');line(780,72,798,72);box(802,y,148,94,'CHANA RS',d.rs,'Study ≥ '+S.rs_study+' psi');line(950,72,982,72);svg.push('<path d="M982 72 V144 H90 V169" fill="none" stroke="#8098b1" stroke-width="3"/><path d="M982 144 V306 H90 V332" fill="none" stroke="#8098b1" stroke-width="3"/>');
+ for(let i=0;i<2;i++){const b=d.bdata[i],yy=i?332:169,col=i?'#25836d':'#267baa';box(16,yy,150,94,i?'TP-M1 · C2':'TP Client · C1',b.tp,'OEM '+fmt(S[`c${i+1}_design`])+' barg',col);line(166,yy+47,187,yy+47,col);valve(190,yy,'SSV / isolation',i?'RMG 711 × '+S.c2_ssv_n:'unverified');line(282,yy+47,300,yy+47,col);box(304,yy,150,94,'RG Inlet',b.rg,'Flow '+fmt(b.f,1)+' MMSCFD',col);line(454,yy+47,472,yy+47,col);valve(476,yy,i?'RMG 512':'R100S','ΔP req '+fmt(reqDP(i+1,b.f))+' bar');line(568,yy+47,586,yy+47,col);box(590,yy,148,94,'RG Outlet',b.out,b.f===0?'Off / no flow':b.ok?'Setpoint model':'Setpoint unverified',col);line(738,yy+47,758,yy+47,col);svg.push(`<path d="M758 ${yy+47} V${yy+15} H795 M758 ${yy+47} V${yy+79} H1007" fill="none" stroke="${col}" stroke-width="3"/>`);for(let j=0;j<2;j++){let k=2*i+j,loss=S[`c${units[k].slice(2)}_loss`],g=flows[k]>0&&b.out!==null&&loss!==null&&b.out>=loss?b.out-loss:null;box(800+212*j,yy,195,94,units[k]+' · '+(flows[k]>0?'ON':'OFF'),g,flows[k]>0?'Flow '+fmt(flows[k],1)+' MMSCFD':'No flow',col)}}return `<svg viewBox="0 0 ${W} 450" role="img" aria-label="Pipeline pressure model"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#8098b1"/></marker></defs>${svg.join('')}</svg>`}
+function renderCurve(d){const w=630,h=270,lo=0,hi=Math.max(70,S.c1_design+5,S.c2_design+5,d.rs+5,required(1,160).rs+5,required(2,160).rs+5),x=q=>55+q/160*540,y=p=>220-(p-lo)/(hi-lo)*180;const c=[1,2].map(b=>Array.from({length:81},(_,i)=>{let q=i*2,r=required(b,q);return [x(q),y(Math.max(lo,r.rs??S[`c${b}_set`]))]}));let grid='';for(let v=0;v<=hi;v+=10){grid+=`<line x1="55" x2="595" y1="${y(v)}" y2="${y(v)}" stroke="#dce5ef"/><text x="46" y="${y(v)+4}" text-anchor="end" font-size="11">${v}</text>`}for(let q=0;q<=160;q+=40){grid+=`<text x="${x(q)}" y="240" text-anchor="middle" font-size="11">${q}</text>`}const guide=d.rs>=lo&&d.rs<=hi?`<line x1="55" x2="595" y1="${y(d.rs)}" y2="${y(d.rs)}" stroke="#c99b32" stroke-dasharray="6 4" stroke-width="2"/>`:'';return `<svg viewBox="0 0 ${w} ${h}"><text x="55" y="18" font-size="11">Required RS (barg) · model</text>${grid}${guide}${c.map((p,i)=>`<polyline points="${p.map(z=>z.join(',')).join(' ')}" fill="none" stroke="${i?'#25836d':'#267baa'}" stroke-width="3"/>`).join('')}<text x="325" y="259" text-anchor="middle" font-size="11">Block gas flow (MMSCFD)</text></svg><div class="muted">● C1 (blue) · ● C2 incl. SSV (green) · RS input (dashed)</div>`}
+function render(){try{const {p,point,flows}=getInputs(),d=solve(p,point,flows),r=calcReserve(d),active=d.bdata.filter(b=>b.f>0),capacity=active.length?active.every(b=>b.ok):null; $('kpis').innerHTML=[card('CHANA RS · model',fmt(d.rs*S.psi_per_bar,1)+' psig',fmt(d.rs)+' barg','#267baa'),card('Total gas flow',fmt(d.q,2),'MMSCFD · C1 '+fmt(d.q1,1)+' / C2 '+fmt(d.q2,1),'#25836d'),card('Capacity margin @ RS',d.needRS===null?'—':fmt(d.rs-d.needRS)+' bar',capacity===null?'No active GT':capacity?'ผ่านเฉพาะ Capacity model':'Capacity ไม่พอ',capacity?'#25836d':'#c2524b'),card('Linepack required',fmt(r.gas,2)+' MMSCF','ใน '+S.reserve_hours+' ชั่วโมง','#7552ab')].join('');$('diagram').innerHTML=diagram(d,flows);$('gtResults').innerHTML=units.map((u,i)=>{const b=d.bdata[block(i)-1],f=flows[i],loss=S[`c${u.slice(2)}_loss`],gt=f>0&&b.out!==null&&loss!==null&&b.out>=loss?b.out-loss:null;return `<tr><td><b>${u}</b><br><span class="muted">CHN-C${block(i)}</span></td><td>${esc(states[i].mode)}<br>${fmt(f,2)} MMSCFD</td><td>${pressureText(b.tp)}</td><td>${pressureText(b.rg)}<br><small>Req. ${pressureText(b.need.rg)}</small></td><td>${f>0?pressureText(b.out):'Off'}</td><td>${f===0?'Off':gt===null?'ยังไม่มีค่าที่เชื่อถือได้':pressureText(gt)}${f>0&&gt!==null&&block(i)===2?`<br><small>Design ${fmt(S.c2_gt_design)} · target ${fmt(S.c2_gt_target)} barg (ไม่ใช่ Trip)</small>`:''}</td><td>${f===0?tag('Off'):!b.need.valid?tag('Outside model','partial'):b.ok?tag('Capacity only','yes'):tag('Setpoint ไม่พอ','no')}</td><td>${f===0?'—':b.design?tag('ถึงเกณฑ์ตัวเลข','yes'):tag('ต่ำกว่า Design','partial')}</td></tr>`}).join('');$('curve').innerHTML=renderCurve(d);$('reserve').innerHTML=`<div class="cards" style="grid-template-columns:1fr 1fr;margin:0 0 10px">${card('Pressure depletion',fmt(r.drop)+' psi',fmt(r.drop/S.psi_per_bar)+' bar','#7552ab')}${card('RS after '+S.reserve_hours+' h',fmt(r.rsEnd*S.psi_per_bar,1)+' psig',fmt(r.rsEnd)+' barg','#267baa')}</div><table><tbody><tr><td>Gas volume JDA (approx.)</td><td class="num">${fmt(r.g1)} MMSCF</td></tr><tr><td>Gas volume PTT (approx.)</td><td class="num">${fmt(r.g2)} MMSCF</td></tr><tr><td>Minimum initial RS (study floor)</td><td class="num">${pressureText(r.rsStart)}</td></tr><tr><td>Minimum initial MR</td><td class="num">${pressureText(r.mrStart)}</td></tr><tr><td>Minimum initial JDA average</td><td class="num"><b>${pressureText(r.jdaStart)}</b></td></tr><tr><td>Time to RS study floor</td><td class="num">${r.h===null?'—':fmt(r.h)+' h'}</td></tr><tr><td>MR contract comparison</td><td>${d.mr*S.psi_per_bar>=S.contract_mr?tag('ถึงเกณฑ์ตัวเลข','yes'):tag('ต่ำกว่า 900 / เกณฑ์ตั้งค่า','partial')}</td></tr></tbody></table>${d.capConflict||d.capBinding?'<p class="warn">RG1 outlet cap มีผล: fixed-ΔP linepack approximation อาจใช้ไม่ได้ ต้องตรวจสอบ transient model</p>':''}${r.rsEnd<0?'<p class="warn">ผลความดันปลายช่วงติดลบ: แบบจำลองนี้ใช้ไม่ได้ในช่วงดังกล่าว</p>':''}`;const cases=[[1,0],[2,0],[0,1],[0,2],[1,1],[2,1],[1,2],[2,2]];const range=(a,b)=>a===null?'—':fmt(a)+'–'+fmt(b);$('cases').innerHTML=cases.map(([a,b],i)=>{const qmin=a*S.c1_min+b*S.c2_min,qmax=a*S.c1_bl+b*S.c2_bl,r1a=required(1,a*S.c1_min),r1b=required(1,a*S.c1_bl),r2a=required(2,b*S.c2_min),r2b=required(2,b*S.c2_bl);return `<tr><td>${i+1}</td><td>${a||'—'}</td><td>${b||'—'}</td><td>${range(qmin,qmax)}</td><td>${range(r1a.rg,r1b.rg)}</td><td>${range(r2a.rg,r2b.rg)}</td><td><b>${range(Math.max(r1a.rs??0,r2a.rs??0),Math.max(r1b.rs??0,r2b.rs??0))}</b></td></tr>`}).join('');$('stamp').textContent='Calculated '+new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}); }catch(e){$('kpis').innerHTML=`<div class="warn">${esc(e.message)}</div>`;$('diagram').innerHTML='';$('gtResults').innerHTML='';$('curve').innerHTML='';$('reserve').innerHTML=''}}
+function switchTab(t){for(const id of ['dashboard','study','settings'])$(id).hidden=id!==t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));window.scrollTo(0,0)}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function renderStudy(){const groups=[[1,4,'01 · ที่มาและผังระบบ'],[5,8,'02 · CHN-C2 / Protection'],[9,11,'03 · Linepack / เกณฑ์เสนอ'],[12,17,'04 · CHN-C1/C2 / 8 Cases'],[18,22,'05 · Sensitivity / 50 barg'],[23,24,'06 · สรุป / อ้างอิง']];$('studyNav').innerHTML=groups.map(([a,b,l])=>`<button data-scroll="${a}">${esc(l)}</button>`).join('');$('studyContent').innerHTML=study.map(slide=>{let items=slide.items.slice(),text=items.filter(i=>i.text),title=text[1]?.text||text[0]?.text||'Slide '+slide.number;let skip=0;const data=items.map(i=>{if(i.table)return `<div class="tablewrap" style="margin:12px 0"><table><thead><tr>${i.table[0].map(x=>`<th>${esc(x).replace(/\n/g,'<br>')}</th>`).join('')}</tr></thead><tbody>${i.table.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;skip++;if(skip===2)return '';return `<div class="study-tile">${esc(i.text)}</div>`});let body='',tiles=[];for(const x of data){if(x.startsWith('<div class="tablewrap"')){if(tiles.length)body+=`<div class="study-tiles">${tiles.join('')}</div>`;body+=x;tiles=[]}else if(x)tiles.push(x)}if(tiles.length)body+=`<div class="study-tiles">${tiles.join('')}</div>`;return `<article class="panel study-section" id="s${slide.number}"><div class="heading"><h2>${String(slide.number).padStart(2,'0')} · ${esc(title)}</h2><small class="muted">PPT Rev.03</small></div><div class="body">${body}</div></article>`}).join('');document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>$("s"+b.dataset.scroll).scrollIntoView({behavior:'smooth'}))}
+function renderSettings(){let last='';$('settingRows').innerHTML=defs.map(d=>{let group=d.group!==last?`<tr><td class="settings-title" colspan="4">${esc(d.group)}</td></tr>`:'';last=d.group;return group+`<tr><td><b>${esc(d.label)}</b><br><small class="muted">${esc(d.key)}</small></td><td><input data-setting="${d.key}" type="number" step="any" value="${S[d.key]??''}" placeholder="Unknown"></td><td>${esc(d.unit)}</td><td class="muted">${esc(d.source)}</td></tr>`}).join('');document.querySelectorAll('[data-setting]').forEach(e=>e.oninput=()=>dirty=true)}
+function applyLocal(){const v={...S};document.querySelectorAll('[data-setting]').forEach(e=>v[e.dataset.setting]=num(e.value));S=validate(v);localStorage.setItem('chn-jda-settings',JSON.stringify(S));dirty=true;renderControls();render();$('connection').textContent='Simulation · local settings (not saved to Sheet)'}
+function message(t){$('sheetMsg').textContent=t}function fail(e){message('ไม่สำเร็จ: '+e.message)}
+$('applyLocal').onclick=()=>{try{applyLocal();message('บันทึกในเบราว์เซอร์แล้ว ยังไม่ได้บันทึกไป Google Sheets')}catch(e){fail(e)}};$('resetSettings').onclick=()=>{if(!confirm('คืนค่าเริ่มต้น Rev.03? ยังไม่เปลี่ยน Google Sheet'))return;S={...base};localStorage.setItem('chn-jda-settings',JSON.stringify(S));dirty=true;renderSettings();renderControls();render();message('คืนค่าเริ่มต้นแล้ว (local)')};
+function csvLine(a){return a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')}
+$('exportSettings').onclick=()=>{try{applyLocal();const rows=[['Key','Value','Unit','Description','Group','Source / status'],...defs.map(d=>[d.key,S[d.key],d.unit,d.label,d.group,d.source])];const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(csvLine).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='Settings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){fail(e)}};
+function parseCSV(s){s=s.replace(/^\ufeff/,'');const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&c===','){row.push(v);v=''}else if(!q&&(c==='\n'||c==='\r')){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=c}if(row.length||v)rows.push([...row,v]);return rows}
+function fromRows(rows){const v={...base};const found=new Set;for(const row of rows.slice(1)){const k=String(row[0]??'').trim();if(Object.hasOwn(base,k)){if(found.has(k))throw Error('Duplicate key: '+k);v[k]=num(row[1]);found.add(k)}}const missing=defs.filter(d=>!found.has(d.key));if(missing.length)throw Error('Settings ไม่ครบ '+missing.map(d=>d.key).join(', '));return validate(v)}
+$('importSettings').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;S=fromRows(parseCSV(await f.text()));localStorage.setItem('chn-jda-settings',JSON.stringify(S));dirty=true;renderSettings();renderControls();render();message('นำเข้า CSV สำเร็จ · ยังไม่บันทึกไป Google Sheets')}catch(e){fail(e)}finally{e.target.value=''}};
+function saveConn(){const raw=$('sheetId').value.trim(),m=raw.match(/\/spreadsheets\/d\/([\w-]+)/),id=m?m[1]:raw;if(id&&!/^[\w-]+$/.test(id))throw Error('Spreadsheet ID ไม่ถูกต้อง');const client=$('clientId').value.trim();if(client&&!client.endsWith('.apps.googleusercontent.com'))throw Error('OAuth Web Client ID ไม่ถูกต้อง');conn={id,client};localStorage.setItem('chn-jda-connection',JSON.stringify(conn));$('sheetId').value=id;return conn}
+$('sheetId').value=conn.id||'';$('clientId').value=conn.client||'';$('saveConnection').onclick=()=>{try{saveConn();message('บันทึก Spreadsheet ID / OAuth client ในเบราว์เซอร์แล้ว')}catch(e){fail(e)}};
+function openSheet(){try{const {id}=saveConn();if(!id){switchTab('settings');throw Error('ระบุ Spreadsheet ID ก่อน')}window.open('https://docs.google.com/spreadsheets/d/'+id+'/edit','_blank','noopener')}catch(e){fail(e)}}$('openSheet').onclick=openSheet;$('sourceBtn').onclick=()=>{switchTab('settings');if(conn.id)openSheet()};
+function googleSDK(){return new Promise((resolve,reject)=>{if(window.google?.accounts?.oauth2)return resolve();const old=document.querySelector('script[data-google-sdk]');if(old){old.addEventListener('load',resolve,{once:true});old.addEventListener('error',reject,{once:true});return}const e=document.createElement('script');e.src='https://accounts.google.com/gsi/client';e.dataset.googleSdk='1';e.onload=resolve;e.onerror=()=>reject(Error('โหลด Google Identity Services ไม่สำเร็จ'));document.head.append(e)})}
+async function authorizedFetch(url,opt={}){if(!token)throw Error('ยังไม่เชื่อม Google Account');const r=await fetch(url,{...opt,headers:{...opt.headers,Authorization:'Bearer '+token}});if(r.status===401){token=null;googleEmail='';$('connection').textContent='Google session expired · local simulation';throw Error('Google session หมดอายุ กรุณา Connect อีกครั้ง')}if(!r.ok)throw Error('Google API '+r.status+' · '+(await r.text()).slice(0,160));return await r.json()}
+$('googleLogin').onclick=async()=>{try{const c=saveConn();if(!c.id||!c.client)throw Error('ระบุ Spreadsheet ID และ OAuth Client ID ก่อน');if(!['https:','http:'].includes(location.protocol))throw Error('เปิดผ่าน HTTPS หรือ localhost ก่อนใช้ Google Sign-in');await googleSDK();const client=google.accounts.oauth2.initTokenClient({client_id:c.client,scope:'openid email https://www.googleapis.com/auth/spreadsheets',hint:'eff.chn0@gmail.com',callback:async res=>{try{if(res.error)throw Error(res.error);token=res.access_token;const u=await authorizedFetch('https://openidconnect.googleapis.com/v1/userinfo');if(String(u.email).toLowerCase()!=='eff.chn0@gmail.com'){google.accounts.oauth2.revoke(token,()=>{});token=null;throw Error('บัญชีไม่ถูกต้อง: ต้องใช้ eff.chn0@gmail.com')}googleEmail=u.email;message('เชื่อมต่อ '+googleEmail);await pull(true)}catch(e){fail(e)}}});client.requestAccessToken({prompt:'select_account'})}catch(e){fail(e)}};
+function renderMeasured(){const valid=readings.filter(r=>r[0]&&r[1]&&r[2]!==''&&r[2]!=null&&Number.isFinite(Number(r[2]))&&Number.isFinite(Date.parse(r[0]))&&['barg','psig'].includes(String(r[3]).toLowerCase()));const latest=new Map;for(const r of valid.sort((a,b)=>Date.parse(b[0])-Date.parse(a[0])))if(!latest.has(r[1]))latest.set(r[1],r);$('measured').innerHTML=latest.size?'<div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Point</th><th>Pressure</th><th>Source / Note</th></tr></thead><tbody>'+[...latest.values()].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])} ${esc(r[3])}</td><td>${esc(r[4])} · ${esc(r[5])}</td></tr>`).join('')+'</tbody></table></div>':'ยังไม่มีแถวข้อมูลที่วัดจริงใน Readings (ไม่ใช่ SCADA)'}
+async function pull(force=false){if(!conn.id||!token)throw Error('Connect Google Sheets ก่อน');const result=await authorizedFetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(conn.id)+'/values:batchGet?ranges=Settings!A1:F200&ranges=Readings!A1:F500&valueRenderOption=UNFORMATTED_VALUE');const all=result.valueRanges||[];if(all.length<2)throw Error('ต้องมีแท็บ Settings และ Readings');if(!dirty||force){S=fromRows(all[0].values||[]);localStorage.setItem('chn-jda-settings',JSON.stringify(S));dirty=false;renderSettings();renderControls();render()}readings=(all[1].values||[]).slice(1);renderMeasured();$('connection').textContent='Google Sheets · '+(dirty?'Local changes unsaved':'Settings synced')+' · '+googleEmail;message('อ่านข้อมูลสำเร็จ · '+new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+(dirty?' · ไม่เขียนทับ Settings ที่แก้ในเว็บ':''))}
+$('pullSheet').onclick=async()=>{try{if(dirty&&!confirm('อ่าน Settings จาก Sheets และทิ้งค่าที่แก้เฉพาะเครื่อง?'))return;await pull(true)}catch(e){fail(e)}};$('syncBtn').onclick=async()=>{try{if(token)await pull(false);else{render();switchTab('settings');message('ยังไม่ได้เชื่อม Google Sheets; Simulation ใช้ค่า local')}}catch(e){fail(e)}};
+$('pushSheet').onclick=async()=>{try{if(!conn.id||!token||googleEmail!=='eff.chn0@gmail.com')throw Error('เชื่อมบัญชี eff.chn0@gmail.com ก่อน');applyLocal();if(!confirm('บันทึก Settings ทั้งหมดใน Google Sheet นี้หรือไม่? ไม่แก้แท็บ Readings'))return;const cur=await authorizedFetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(conn.id)+'/values/Settings!A1:F200?valueRenderOption=UNFORMATTED_VALUE');const data=(cur.values||[]);fromRows(data);const updates=[];for(let i=1;i<data.length;i++){const k=String(data[i][0]||'').trim();if(Object.hasOwn(base,k))updates.push({range:'Settings!B'+(i+1),values:[[S[k]??'']]})}await authorizedFetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(conn.id)+'/values:batchUpdate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({valueInputOption:'RAW',data:updates})});dirty=false;await pull(true);message('บันทึก Settings และอ่านกลับจาก Google Sheets สำเร็จ')}catch(e){fail(e)}};
+$('disconnect').onclick=()=>{if(token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(token,()=>{});token=null;googleEmail='';$('connection').textContent='Simulation · local settings';message('ยกเลิกการเชื่อมต่อแล้ว')};let lastPoll=Date.now(),busy=false;setInterval(async()=>{if(token&&!busy&&Date.now()-lastPoll>=S.refresh_sec*1000){busy=true;lastPoll=Date.now();try{await pull(false)}catch(e){fail(e)}finally{busy=false}}},5000);
+$('useReading').onclick=()=>{const point=$('point').value;const r=readings.filter(r=>String(r[1]).toUpperCase()===point.toUpperCase()&&Number.isFinite(Date.parse(r[0]))&&r[2]!==''&&r[2]!=null&&Number.isFinite(Number(r[2]))&&['barg','psig'].includes(String(r[3]).toLowerCase())).sort((a,b)=>Date.parse(b[0])-Date.parse(a[0]))[0];if(!r){alert('ไม่มีข้อมูลวัดจริงสำหรับจุดนี้');return}$('unit').value=String(r[3]).toLowerCase();$('pressure').value=r[2];lastUnit=$('unit').value;render();$('stamp').textContent='Input จาก Readings: '+r[0]+' · simulation downstream'};
+let lastUnit=$('unit').value;$('unit').onchange=()=>{let v=Number($('pressure').value);if(Number.isFinite(v)&&$('pressure').value!=='')$('pressure').value=fmt(lastUnit==='barg'?v*S.psi_per_bar:v/S.psi_per_bar,3);lastUnit=$('unit').value;render()};$('pressure').oninput=render;$('point').onchange=render;$('p50').onclick=()=>{$('unit').value='barg';lastUnit='barg';$('pressure').value=50;render()};$('p800').onclick=()=>{$('unit').value='psig';lastUnit='psig';$('pressure').value=800;render()};document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{states.forEach(s=>s.mode=b.dataset.preset);renderControls();render()});renderSettings();renderStudy();renderControls();render();
+// Test hook: pure functions only, no secrets or write actions.
+window.CHNModel={required,solve,calcReserve,flowNorm,coef,getSettings:()=>({...S})};
+</script></body></html>
