@@ -1,0 +1,58 @@
+Key,Value,Unit,Description,Group,Source / status
+psi_per_bar,14.503773773,psi/bar,Pressure conversion,General,Physical constant
+atm_bar,1.01325,bara,Atmospheric reference,General,Rev.03 p.7
+scf_m3,0.028316846592,m³/scf,Standard cubic foot,General,Physical constant
+std_t,288.705556,K,SCF reference temperature,General,60°F
+norm_t,273.15,K,Nm³ reference temperature,General,0°C
+pipe_t,20,°C,Gas temperature,General,Assumption; Rev.03
+z,0.9,–,Compressibility factor,General,Assumption; constant Z
+rho,1.0528,kg/Nm³,Normal gas density,General,Design Gas 2; C1 assumed same
+kg_ref_rho,0.83,kg/Nm³,KG reference density,General,RMG reference gas
+air_rho,1.29,kg/Nm³,Air reference density,General,Gorter relative density
+contract_mr,900,psig,Contract minimum at MR,Pipeline,"Contract criterion, MR only"
+rs_study,800,psig,Proposed RS study floor,Pipeline,Rev.03: not operating approval
+rg1_dp,50,psi,RG1 differential (model),Pipeline,"Assumption, not verified"
+rg1_set,950,psig,RG1 normal outlet cap,Pipeline,"Prior assumption; cap only, not measured"
+jda_loss,0,bar,JDA line friction loss,Pipeline,Unknown; 0 = excluded
+ptt_loss,0,bar,PTT line friction loss,Pipeline,Unknown; 0 = excluded
+jda_id,32,inch,JDA pipe internal diameter,Pipeline,"Assumed ID, nominal 34 inch"
+jda_length,270,km,JDA pipe length,Pipeline,Rev.03
+ptt_id,18,inch,PTT pipe internal diameter,Pipeline,"Assumed ID, nominal 20 inch"
+ptt_length,7,km,PTT pipe length,Pipeline,Rev.03
+reserve_hours,2,h,Fuel changeover duration,Pipeline,Rev.03
+c1_cg,10100,–,CHN-C1 R100S Cg,CHN-C1,Gorter R100 p.5; verify actual installation
+c1_k,13.94,–,Gorter formula constant,CHN-C1,Rev.03 p.13
+c1_set,30,barg,RG outlet setpoint,CHN-C1,Rev.03; verify OEM
+c1_min_dp,0.5,bar,Minimum RG differential,CHN-C1,Rev.03; verify pilot
+c1_design,60.32,barg,Design minimum TP Client,CHN-C1,Rev.03; verify original
+c1_branch,0,bar,RS → TP Client loss,CHN-C1,Unknown; 0 = excluded
+c1_ssv,0,bar,TP → RG inlet / SSV loss,CHN-C1,Unknown; 0 = excluded; C1 SSV not verified
+c1_min,43,MMSCFD,MinGen flow per GT,CHN-C1,Rev.03
+c1_bl,65.42,MMSCFD,Base Load flow per GT,CHN-C1,Rev.03
+c1_gt_design,,barg,GT flange design pressure,CHN-C1,Not supplied; leave blank until verified
+c11_loss,,bar,RG → GT11 estimated loss,CHN-C1,Unknown; enter verified value
+c12_loss,,bar,RG → GT12 estimated loss,CHN-C1,Unknown; enter verified value
+c2_kg,7810,m³/(h·bar),CHN-C2 RMG512 KG,CHN-C2,Siemens p.43
+c2_set,40,barg,RG operating outlet setpoint,CHN-C2,Siemens p.43
+c2_standby,38.5,barg,RG standby outlet setpoint,CHN-C2,Siemens p.43
+c2_min_dp,0.5,bar,Minimum RG differential,CHN-C2,Rev.03; verify actual pilot
+c2_ssv_kg,43000,m³/(h·bar),RMG711 SSV KG,CHN-C2,Siemens p.43
+c2_ssv_n,2,count,SSV count in series,CHN-C2,Rev.03 assumption; verify P&ID
+c2_design,62,barg,Design minimum TP-M1,CHN-C2,Rev.03; verify original
+c2_branch,0,bar,RS → TP-M1 loss,CHN-C2,Unknown; 0 = excluded
+c2_other,0,bar,TP → SSV extra loss,CHN-C2,Unknown; 0 = excluded
+c2_min,46,MMSCFD,MinGen flow per GT,CHN-C2,Rev.03
+c2_bl,74.74,MMSCFD,Base Load flow per GT,CHN-C2,Rev.03
+c2_gt_design,35.4,barg,GT flange design pressure,CHN-C2,Siemens p.40; not minimum trip
+c2_gt_target,36,barg,GT flange study target,CHN-C2,Study target; not certified minimum
+c21_loss,4.6,bar,RG → GT21 estimated loss,CHN-C2,"40−35.4 design difference; assumption, not measured"
+c22_loss,4.6,bar,RG → GT22 estimated loss,CHN-C2,"40−35.4 design difference; assumption, not measured"
+c2_opco,44,barg,SSV operating OPCO,Protection,Siemens p.43; sensing point verify
+c2_stby_opco,46,barg,SSV standby OPCO,Protection,O&M p.48
+c2_upco,,barg,SSV operating UPCO,Protection,Unknown; do not infer
+c2_stby_upco,10,barg,SSV standby UPCO,Protection,"O&M p.48, standby only"
+c2_relief,41.5,barg,LGRV setpoint,Protection,Siemens p.43
+c2_gt_trip,,barg,GT low gas pressure trip,Protection,Unknown; verify DCS/OEM
+kg_reserve,0,%,Coefficient reduction for sensitivity,General,0% base case; 10% optional sensitivity
+custom_flow,60,MMSCFD,Default custom GT flow,General,Rev.03 linepack reference
+refresh_sec,60,s,Sheet read interval,General,"Polling interval, not SCADA"
