@@ -11,19 +11,20 @@ kg_ref_rho,0.83,kg/Nm³,KG reference density,General,RMG reference gas
 air_rho,1.29,kg/Nm³,Air reference density,General,Gorter relative density
 contract_mr,900,psig,Contract minimum at MR,Pipeline,"Contract criterion, MR only"
 rs_study,800,psig,Proposed RS study floor,Pipeline,Rev.03: not operating approval
-rg1_dp,50,psi,RG1 differential (model),Pipeline,"Assumption, not verified"
-rg1_set,950,psig,RG1 normal outlet cap,Pipeline,"Prior assumption; cap only, not measured"
-jda_loss,0,bar,JDA additional loss,Pipeline,Legacy fixed additional loss; excludes computed pipe friction; 0 = excluded
-ptt_loss,0,bar,PTT additional loss,Pipeline,Legacy fixed additional loss; excludes computed pipe friction; 0 = excluded
+rg1_dp,50,psi,RG1 differential (model),Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+rg1_set,950,psig,RG1 normal outlet cap,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+jda_loss,0,bar,JDA additional loss,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+ptt_loss,0,bar,PTT additional loss,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
 jda_id,32,inch,JDA pipe internal diameter,Pipeline,"Assumed ID, nominal 34 inch"
 jda_length,270,km,JDA pipe length,Pipeline,Rev.03
 ptt_id,18,inch,PTT pipe internal diameter,Pipeline,"Assumed ID, nominal 20 inch"
-ptt_length,7,km,PTT pipe length,Pipeline,Rev.03
-jda_rough_mm,0.045,mm,JDA absolute roughness,Pipeline,Assumed commercial steel; actual internal roughness unverified
-ptt_rough_mm,0.045,mm,PTT absolute roughness,Pipeline,Assumed commercial steel; actual internal roughness unverified
-gas_mu,0.000011,Pa·s,Gas dynamic viscosity,Pipeline,"Illustrative natural gas viscosity; verify actual composition, pressure and temperature"
-jda_other_flow,0,MMSCFD,JDA additional gas demand,Pipeline,Additional non-CHN flow over modeled JDA segment; 0 = excluded
-ptt_other_flow,0,MMSCFD,PTT additional gas demand,Pipeline,Additional non-CHN flow over modeled PTT segment; 0 = excluded
+ptt_length,7.8,km,PTT pipe length,Pipeline,Reference image: MR to CHN 7.8 km; used for linepack inventory only
+jda_rough_mm,0.045,mm,JDA absolute roughness,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+ptt_rough_mm,0.045,mm,PTT absolute roughness,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+gas_mu,0.000011,Pa·s,Gas dynamic viscosity,Pipeline,Legacy Darcy model parameter; not applied to source-table steady-state simulation
+jda_other_flow,200,MMSCFD,TTM / other offshore withdrawal,Pipeline,"Reference image: TTM 200 MMSCFD; adjustable, not measured"
+ptt_other_flow,0,MMSCFD,Additional downstream demand,Pipeline,Reference case zero; additional flow through all three downstream segments if entered
+grf_x_bar,,bar,GRF station pressure drop X,Pipeline,Unknown in supplied diagram. Blank = symbolic + X; enter only as verified / explicit scenario assumption
 reserve_hours,2,h,Fuel changeover duration,Pipeline,Rev.03
 c1_cg,10100,–,CHN-C1 R100S Cg,CHN-C1,Gorter R100 p.5; verify actual installation
 c1_k,13.94,–,Gorter formula constant,CHN-C1,Rev.03 p.13
