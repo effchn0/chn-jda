@@ -34,6 +34,8 @@ c1_branch,0,bar,RS → TP Client loss,CHN-C1,Unknown; 0 = excluded
 c1_ssv,0,bar,C1 TP → SSV extra loss,CHN-C1,Additional loss only; C1 SSV shares C2 KG and count by user assumption
 c1_min,43,MMSCFD,MinGen flow per GT,CHN-C1,Rev.03
 c1_bl,65.42,MMSCFD,Base Load flow per GT,CHN-C1,Rev.03
+c1_min_mw,200,MW,MinGen MW per GT / half-block,CHN-C1,User-provided operating reference (21 Dec 2026)
+c1_bl_mw,355,MW,Base Load MW per GT / half-block,CHN-C1,User-provided operating reference (21 Dec 2026)
 c1_gt_design,,barg,GT flange design pressure,CHN-C1,Not supplied; leave blank until verified
 c11_loss,,bar,RG → GT11 estimated loss,CHN-C1,Unknown; enter verified value
 c12_loss,,bar,RG → GT12 estimated loss,CHN-C1,Unknown; enter verified value
@@ -48,6 +50,8 @@ c2_branch,0,bar,RS → TP-M1 loss,CHN-C2,Unknown; 0 = excluded
 c2_other,0,bar,TP → SSV extra loss,CHN-C2,Unknown; 0 = excluded
 c2_min,46,MMSCFD,MinGen flow per GT,CHN-C2,Rev.03
 c2_bl,74.74,MMSCFD,Base Load flow per GT,CHN-C2,Rev.03
+c2_min_mw,232,MW,MinGen MW per GT / half-block,CHN-C2,User-provided operating reference (21 Dec 2026)
+c2_bl_mw,383,MW,Base Load MW per GT / half-block,CHN-C2,User-provided operating reference (21 Dec 2026)
 c2_gt_design,35.4,barg,GT flange design pressure,CHN-C2,Siemens p.40; not minimum trip
 c2_gt_target,36,barg,GT flange study target,CHN-C2,Study target; not certified minimum
 c21_loss,4.6,bar,RG → GT21 estimated loss,CHN-C2,"40−35.4 design difference; assumption, not measured"
