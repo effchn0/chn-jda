@@ -38,8 +38,7 @@ c1_bl,65.42,MMSCFD,Base Load flow per GT,CHN-C1,Rev.03
 c1_min_mw,200,MW,MinGen MW per GT / half-block,CHN-C1,User-provided operating reference (21 Dec 2026)
 c1_bl_mw,355,MW,Base Load MW per GT / half-block,CHN-C1,User-provided operating reference (21 Dec 2026)
 c1_gt_design,,barg,GT flange design pressure,CHN-C1,Not supplied; leave blank until verified
-c11_loss,,bar,RG → GT11 estimated loss,CHN-C1,Unknown; enter verified value
-c12_loss,,bar,RG → GT12 estimated loss,CHN-C1,Unknown; enter verified value
+gt_bl_loss,0.26,bar,Pipeline & Preheater ΔP at GT BaseLoad (per GT),CHN-C1 / C2,"User reference 0.26 bar at BaseLoad; estimate ΔP = ΔP_BL × (Q/Q_BL)², constant gas properties"
 c2_kg,7810,m³/(h·bar),CHN-C2 RMG512 KG,CHN-C2,Siemens p.43
 c2_set,40,barg,RG operating outlet setpoint,CHN-C2,Siemens p.43
 c2_standby,38.5,barg,RG standby outlet setpoint,CHN-C2,Siemens p.43
@@ -55,8 +54,6 @@ c2_min_mw,232,MW,MinGen MW per GT / half-block,CHN-C2,User-provided operating re
 c2_bl_mw,383,MW,Base Load MW per GT / half-block,CHN-C2,User-provided operating reference (21 Dec 2026)
 c2_gt_design,35.4,barg,GT flange design pressure,CHN-C2,Siemens p.40; not minimum trip
 c2_gt_target,36,barg,GT flange study target,CHN-C2,Study target; not certified minimum
-c21_loss,4.6,bar,RG → GT21 estimated loss,CHN-C2,"40−35.4 design difference; assumption, not measured"
-c22_loss,4.6,bar,RG → GT22 estimated loss,CHN-C2,"40−35.4 design difference; assumption, not measured"
 c2_opco,44,barg,SSV operating OPCO,Protection,Siemens p.43; sensing point verify
 c2_stby_opco,46,barg,SSV standby OPCO,Protection,O&M p.48
 c2_upco,,barg,SSV operating UPCO,Protection,Unknown; do not infer
