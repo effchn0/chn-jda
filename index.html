@@ -573,7 +573,11 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #pngSave[hidden]{display:none}
 
 #realtime{min-width:0}#realtime .pi-scroll{overflow:auto}#piDiagram .pi-scroll .c2-hmi-svg{display:block;width:100%;min-width:830px;height:auto}
-#piDiagram .pressure-chain{overflow:auto;display:grid;grid-template-columns:repeat(5,minmax(115px,1fr) minmax(68px,.65fr)) minmax(115px,1fr)}
+#piDiagram .pressure-chain{overflow:auto;display:grid;grid-template-columns:repeat(5,minmax(115px,1fr) minmax(68px,.65fr)) minmax(185px,1.35fr)}
+#piDiagram .rs-inlets{font-size:14px;color:#164668;padding:3px 4px}
+#piDiagram .rs-inlets span{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
+#piDiagram .rs-inlets b{font-size:14px;color:#036856}
+#piDiagram .pi-total{display:inline-block;background:#d1faf0;color:#064f47;padding:4px 9px;border-radius:5px;margin:2px 0 2px 14px}
 #piDiagram .pnode{cursor:default}#piDiagram h3{background:#123f60;color:white;padding:7px 12px;border-radius:7px;margin:10px 0 0;font-size:15px}
 #realtime .pi-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
 #piCount{background:#dceff7;color:#164668;padding:6px 12px;border-radius:15px}
@@ -592,7 +596,7 @@ main:has(#realtime:not([hidden])) > .status{display:none}</style></head><body><h
 <input id="piPass" required type="password" autocomplete="current-password" placeholder="รหัสผ่าน EGAT" aria-label="รหัสผ่าน EGAT" maxlength="500">
 <button type="submit" id="piSubmit">Login</button>
 <small>อ่านข้อมูล PI เท่านั้น · สิทธิ์สูงสุด 1 ชั่วโมง</small></form>
-<p>อ่านทุก 30 วินาที · หน่วยตาม PI · เก่า = เกิน 5 นาที · — = ไม่มี Tag หรือไม่มีค่าที่ใช้ได้</p>
+<p>อ่านทุก 30 วินาที · หน่วยตาม PI · <b>*</b> = ค่าล่าสุดที่ PI ระบุว่า Good แต่เวลาวัดเกิน 5 นาที (ค่าอาจเปลี่ยนไม่เกิน Deadband) · — = ไม่มี Tag หรือไม่มีค่าที่ใช้ได้</p>
 <div class="diagram" id="piDiagram"></div><details><summary>PI Tags และเวลาวัด (ประเทศไทย)</summary><div class="pi-scroll"><table><thead><tr><th>จุดวัด</th><th>PI Tag</th><th>ค่า</th><th>Timestamp</th></tr></thead><tbody id="piTable"></tbody></table></div></details></div></section><section id="dashboard"><div class="simulation-heading"><h1>Pressure Simulation</h1><div id="basis" role="group" aria-label="Calculation model"><button id="refMode" aria-pressed="true">Model</button><button id="obsMode" aria-pressed="false">Actual · Excel</button></div></div>
 <div class="panel"><div class="heading"><h2>A18 → GRF → CHANA MR → CHANA RS → GT</h2><small class="muted">Simulation · ไม่ใช่ SCADA / การอนุมัติเดินเครื่อง</small><button type="button" class="pngExport" data-png="diagram" aria-label="Export PNG Diagram" title="Export PNG Diagram"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export PNG</button></div><section id="obsBox" hidden><div><b>Actual • MR → RS</b><select id="obsTime" aria-label="เวลาทดสอบ Excel"></select><button id="obsLoad">ใช้จุดทดสอบนี้</button></div><div id="obsNumbers"></div><small id="obsDetail"></small><small>MW_PTT MR Pressure _ Flow(2).xlsx · 24–25 ธ.ค. 2569 · คำนวณ ΔP จาก MR − RS และรวม Flow รายเครื่องตามเวลาเดียวกัน</small><small>เปลี่ยนเฉพาะ ΔP ช่วง MR → RS • ระหว่างจุดใช้การประมาณเชิงเส้นภายในวันเดียวกัน นอกช่วงใช้ Model เดิม • RG, ESV และ Capacity เป็นค่าจำลอง</small></section><div id="simSticky" class="sim-sticky"><div class="filters quick"><div class="field"><label for="point">เลือกจุดความดัน</label><select id="point"><option value="JDA">JDA–TTM ต้นท่อ</option><option value="RG1">GRF Inlet</option><option value="GRF_OUT">GRF Outlet</option><option value="MR_IN">CHANA MR Inlet</option><option value="MR">CHANA MR Outlet</option><option value="RS" selected>CHANA RS (ก่อน SSV/RG2)</option><option value="TP1">CHN-C1 TP Client</option><option value="TP2">CHN-C2 TP-M1</option><option value="RG_C1">C1 Regulator Inlet</option><option value="RG_C2">C2 Regulator Inlet</option></select></div><div class="field"><label for="pressure">Pressure input</label><div class="pressure-stepper"><button type="button" id="pressureMinus" aria-label="ลดความดัน 1 bar">−1</button><input id="pressure" type="number" min="0" step="1" value="55"><button type="button" id="pressurePlus" aria-label="เพิ่มความดัน 1 bar">+1</button></div></div><div class="field"><label for="unit">หน่วย</label><select id="unit"><option selected>barg</option><option>psig</option></select></div><div class="field"><label>ตัวอย่าง</label><button id="p50">55 barg</button> <button id="p800">800 psig</button></div><div class="field"><label for="grfX">GRF Loss X (bar)</label><input id="grfX" type="number" min="0" step="0.01" placeholder="ยังไม่ทราบ"></div><div class="field"><label>เลือกข้อมูลที่บันทึกไว้</label><button id="useReading">ใช้ค่าที่วัดล่าสุด</button></div></div><div id="obsLive" hidden aria-live="polite"></div><div id="summaryCase" class="summary-case" aria-live="polite"></div><div class="cards" id="kpis"></div></div><div id="diagram" class="diagram"><div id="mainPressureChain" class="pressure-chain"><div id="ttmBranch" class="ttm-branch ttm-zero"><div class="ttm-card"><div class="ttm-symbol" id="ttmSymbol"></div><div class="ttm-control"><label for="ttmFlow">TTM / GSP</label><div class="ttm-field"><input id="ttmFlow" type="number" min="0" step="1" value="0" aria-label="TTM gas flow in MMSCFD"><span>MMSCFD</span></div><small id="ttmBalance">GRF Outlet branch</small></div></div></div></div><div class="receiving-layout"><div class="rs-common"><div id="rsShared"></div><small>จุดเดียวกับ RS ด้านบน</small></div><div class="rs-fork" aria-hidden="true"><i></i></div><div class="branch-stack"><div class="bcard branch-row c2-hmi-row c1-hmi-row" style="--block:#267baa"><h3 id="branchTitle1">CHN-C1</h3><div class="c2-hmi-sub"><b>COMMON 00 · SUPPLY OF GASEOUS FUEL</b><span>Functional diagram · Fuel Gas System R00 · Simulation values</span></div><div class="c2-hmi-scroll"><div class="c2-hmi-flow"><div id="branchPipe1" class="c2-hmi-process"></div><div class="terminal-pair c2-hmi-terminals" id="gtBlock1"></div></div></div><div class="c2-hmi-note">อ้างอิง Fuel Gas System R00 · แสดงเฉพาะสายจ่าย GT ไม่แสดง Metering, Bypass, Auxiliary Boiler และสายประกอบ · SSV ของ C1 ใช้สมมติฐาน KG / จำนวนเท่า C2 ในแบบจำลองเดิม ยังต้องยืนยันข้อมูลจริง · ΔP หลัง RG ใช้ค่าประมาณรวมเดิม · ค่าจาก SIM ไม่ใช่ SCADA</div><div class="bsummary" id="branchNote1"></div></div><div class="bcard branch-row c2-hmi-row" style="--block:#25836d"><h3 id="branchTitle2">CHN-C2</h3><div class="c2-hmi-sub"><b>COMMON 02 · SUPPLY OF GASEOUS FUEL</b><span>Functional diagram · HMI reference · Simulation values</span></div><div class="c2-hmi-scroll"><div class="c2-hmi-flow"><div id="branchPipe2" class="c2-hmi-process"></div><div id="rgChoice" role="group" aria-label="CHN-C2 RG configuration">
 <button data-rg="single">Single<br>Run</button><button data-rg="parallel">Parallel<br>Run</button><button data-rg="custom">Parallel<br>Custom</button><button data-rg="auto">Auto<br>Assist</button>
@@ -1898,6 +1902,7 @@ document.querySelectorAll('.pngExport').forEach(btn=>btn.onclick=async()=>{
 window.CHNModel={required,solve,calcReserve,flowNorm,coef,getSettings:()=>({...S})};
 const piNames = {
  c1:'CHNC1.0EKG10CP001_XG01',c2:'CHNC2.02EKG10CP001XQ01',
+ f1total:'CHNC1.0EKG60.FF001_XQ01',
  m11:'CHNC1.1MKA01.CE001P',m12:'CHNC1.2MKA01.CE001P',
  m21:'CHNC2.21CJA00DE100XQ12',m22:'CHNC2.22CJA00DE100XQ12',
  p11:'CHNC1.1GT11FuelGasInletPressureAVR',p12:'CHNC1.2GT12FuelGasInletPressureAVR',
@@ -1913,21 +1918,22 @@ function piDraw(){
  const read=k=>{
   const r=piRows[piNames[k]],age=Date.now()-Date.parse(r?.timestamp);
   if(!r?.good||typeof r.value!=='number'||!Number.isFinite(r.value)||!Number.isFinite(age)||age< -60000)return '—';
-  if(age>300000)return 'เก่า';
-  return r.value.toLocaleString('en-US',{maximumFractionDigits:2})+' '+piUnit(k);
+  return r.value.toLocaleString('en-US',{maximumFractionDigits:2})+(age>300000?'*':'')+' '+piUnit(k);
  };
- const keys=Object.keys(piNames),count=keys.filter(k=>!['—','เก่า'].includes(read(k))).length;
+ const keys=Object.keys(piNames),count=keys.filter(k=>read(k)!=='—').length;
  const offsets=Array.from($('piDiagram').querySelectorAll('.pi-scroll,.pressure-chain'),x=>x.scrollLeft);
  const chain=['A18 Platform','GRF Inlet','GRF Outlet','CHANA MR Inlet','CHANA MR Outlet','CHANA RS'].map((v,i)=>
   (i?'<div class="pipe-link">'+['','Offshore','GRF PCV','1 km','MR PCV','7.8 km'][i]+equipmentIcon(i===2||i===4?'regulator':'pipe')+'<i></i></div>':'')+
-  '<div class="pnode">'+equipmentIcon(i===0?'offshore':i===3||i===4?'meter':'station')+'<b>'+v+'</b><strong>—</strong></div>').join('');
+  '<div class="pnode">'+equipmentIcon(i===0?'offshore':i===3||i===4?'meter':'station')+'<b>'+v+'</b>'+(i===5?
+   '<div class="rs-inlets"><span>Inlet C1 <b>'+read('c1')+'</b></span><span>Inlet C2 <b>'+read('c2')+'</b></span></div>':
+   '<strong>—</strong>')+'</div>').join('');
  $('piDiagram').innerHTML='<div class="pressure-chain">'+chain+'</div>'+[1,2].map(n=>{
- const trains=[n*10+1,n*10+2].map((g,i)=>'<g transform="translate(930 '+(i?207:79)+')"><rect width="284" height="119" rx="10" fill="#103955"/><text x="14" y="28" style="fill:#97e9dc;font:bold 19px Arial">GT'+g+'</text>'+['m','f','p'].map((a,j)=>'<text x="14" y="'+(52+j*26)+'" style="fill:white;font:17px Arial">'+['Load','FG Flow','NG Press'][j]+'</text><text x="270" text-anchor="end" y="'+(52+j*26)+'" style="fill:white;font:bold 17px Arial">'+read(a+g)+'</text>').join('')+'</g>').join('');
- return '<h3>CHN-C'+n+' · '+(n===1?'Upstream PTT':'Upstream inlet isolation valve')+' &nbsp; '+read('c'+n)+'</h3><div class="pi-scroll">'+plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n).replace('</svg>',trains+'</svg>')+'</div>'
+ const trains=[n*10+1,n*10+2].map((g,i)=>'<g transform="translate(930 '+(i?207:79)+')"><rect width="284" height="119" rx="10" fill="#103955"/><text x="14" y="28" style="fill:#97e9dc;font:bold 19px Arial">GT'+g+'</text>'+['m','f','p'].map((a,j)=>'<text x="14" y="'+(52+j*26)+'" style="fill:white;font:17px Arial">'+['Load','FG Flow','NG Press'][j]+'</text><text x="270" text-anchor="end" y="'+(52+j*26)+'" style="fill:white;font:bold '+(read(a+g).length>15?14:17)+'px Arial">'+read(a+g)+'</text>').join('')+'</g>').join('');
+ return '<h3>CHN-C'+n+' · '+(n===1?'Upstream PTT':'Upstream inlet isolation valve')+' &nbsp; '+read('c'+n)+(n===1?'<span class="pi-total">Total Gas Flow &nbsp; '+read('f1total')+'</span>':'')+'</h3><div class="pi-scroll">'+plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n).replace('</svg>',trains+'</svg>')+'</div>'
  }).join('');
  $('piDiagram').querySelectorAll('.pi-scroll,.pressure-chain').forEach((x,i)=>x.scrollLeft=offsets[i]||0);
- $('piCount').textContent=count+' / 14 จุด';
- $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1)+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
+ $('piCount').textContent=count+' / '+keys.length+' จุด';
+ $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
 }
 
