@@ -1683,7 +1683,19 @@ function rgDisplay(){
  $('studyRG').textContent=' · C2 RG '+rgMode+' · '+ratio;
  $('rgNote').textContent='รอข้อมูล Flow';
 }
+// C1 R100S: infer effective Cg fraction using existing single-run C1 model.
+function c1OpeningEstimate(b){
+ if(b.pending||!Number.isFinite(b.f)||b.f<0)return ['—','—'];
+ if(b.f===0)return ['0%','0%'];
+ const pin=b.rg,p=b.outEstimate,dp=pin-p,pa=p+S.atm_bar;
+ if(!Number.isFinite(pin)||!Number.isFinite(p)||p<=0||dp<S.c1_min_dp-1e-8||pa/(pin+S.atm_bar)<=.5)return ['—','—'];
+ const full=S.c1_k*S.c1_cg*Math.sqrt(dp*pa/((S.rho/S.air_rho)*(S.pipe_t+273.15)));
+ const pct=100*flowNorm(b.f)/full;
+ if(!Number.isFinite(pct)||pct<0||pct>100.00001)return ['—','—'];
+ return [pct<.05?'<0.1%':fmt(Math.min(pct,100),1)+'%','0%'];
+}
 function openingEstimate(b){
+ if(b.b===1)return c1OpeningEstimate(b);
  if(b.pending)return ['—','—'];
  if(b.shortfall?.fullOpen)return ['100%','100%'];
  const {a,z,p}=distribution(b.f);
@@ -2054,7 +2066,7 @@ function compactPlantDiagram(b,minPath,selected,n){
  const pressure=(title,p,id,selectable=true)=>{const body=`<span>${esc(title)}</span><strong>${Number.isFinite(p)?fmt(p,2)+' barg':'—'}</strong><small>${Number.isFinite(p)?fmt(p*S.psi_per_bar,0)+' psig':'ไม่ยืนยัน'}</small>${minPressureMarkup(minPath,id,selectable?'Min':'Set')}`;return selectable?`<button type="button" class="hmi-mini-pressure${selected===id?' selected':''}" data-pressure-point="${id}" data-barg="${Number.isFinite(p)?p:''}" aria-pressed="${selected===id}">${body}</button>`:`<div class="hmi-mini-pressure">${body}</div>`};
  const split=(body)=>'<div class="hmi-mini-parallel">'+[0,1].map(i=>{
  const idx=body.lastIndexOf('<div class="hmi-mini-eq">');
- const lane=!c1&&idx>=0&&body.includes('RMG 512')?body.slice(0,idx)+body.slice(idx).replace('>','>'+compactMeter(b,i)):body;
+ const lane=idx>=0&&(body.includes('RMG 512')||body.includes('R100S'))?body.slice(0,idx)+body.slice(idx).replace('>','>'+compactMeter(c1?{...b,b:1}:b,i)):body;
  return '<div class="hmi-mini-lane">'+lane+'</div>'
  }).join('')+'</div>';
  const connect='<span class="hmi-mini-down" aria-hidden="true"></span>';
@@ -2108,9 +2120,9 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  ${vessel(173,140)}${vessel(173,270)}
  ${heater(304,140)}${heater(304,270)}
  ${valve(379,140)}${valve(421,140)}${valve(517,140,'RG')}
- ${valve(379,270)}${valve(421,270)}${valve(517,270,'RG')}${!b.live&&!c1?openingBadge(b,0)+openingBadge(b,1):''}
+ ${valve(379,270)}${valve(421,270)}${valve(517,270,'RG')}${(!b.live||c1)?openingBadge(c1?{...b,b:1}:b,0)+openingBadge(c1?{...b,b:1}:b,1):''}
  ${t(304,176,'Hot-water heater','c2-eq-text')}${t(400,176,c1?'SSV / isolation':'SSV × 2','c2-eq-text')}${t(517,176,c1?'R100S':'RMG 512','c2-eq-text')}
- ${t(174,298,'2 parallel filters','c2-eq-text')}${t(427,298,b.live?'Line 1 ↑   /   Line 2 ↓':'Line 1 ↑   /   Line 2 ↓   ·   '+rgMode,'c2-eq-text')}
+ ${t(174,298,'2 parallel filters','c2-eq-text')}${t(427,298,c1?'C1 · Cg EST · assumed RG1 single run':b.live?'Line 1 ↑   /   Line 2 ↓':'Line 1 ↑   /   Line 2 ↓   ·   '+rgMode,'c2-eq-text')}
  ${c1?'':heater(684,140)}${vessel(c1?735:790,140,true)}${valve(861,140,c1?'MOV':'SSV')}${c1?'':heater(684,270)}${vessel(c1?735:790,270,true)}${valve(861,270,c1?'MOV':'SSV')}
  ${c1?'':t(684,176,'Gas Preheater × 2','c2-eq-text')}${t(c1?735:790,176,'Final Filter','c2-eq-text')}${t(861,b.live&&c1?171:176,c1?'MOV':'ESV','c2-eq-text')}
  ${[0,1].map(i=>gtGaugeSvg(gtGaugeData(n,i,b,flows),i)).join('')}
@@ -2138,7 +2150,7 @@ function diagram(d,flows){simPiLast={d,flows:[...flows]};showRuns(d.q2,d.bdata[1
  $('branchTitle'+n).closest('.branch-row').dataset.capacity=b.f===0?'off':b.ok?'pass':'fail';
  $('branchTitle'+n).innerHTML='CHN-C'+n+' <span class="branch-total">'+fmt(b.f,2)+' MMSCFD <span class="mw-inline">'+fmt(n===1?mw.c1:mw.c2,1)+' MW est.</span> '+(n===1?'<span class="sim-c1-gross">Gross '+fmt(c1GrossEstimate(flows).total,1)+' MW est.</span> ':'')+status+'</span>';
  $('branchPipe'+n).innerHTML=plantHmiDiagram(b,flows,minPath,selected,n)+compactPlantDiagram(b,minPath,selected,n);
- $('branchNote'+n).textContent='OEM receiving pressure: '+(b.f===0?'—':b.design?'ถึงเกณฑ์ตัวเลข':'ต่ำกว่า Design')+(b.f>0&&!b.ok?' · RG/GT แดง: Conditional EST ที่ Flow demand เดิม '+(b.outEstimate===null?'· ไม่มีคำตอบในช่วงสมการ':'· Outlet '+fmt(b.outEstimate,2)+' barg')+' · '+(b.shortfall?.reason||''):'')+(net.extrapolated?' · Pipeline ΔP linear continuation 500–550 MMSCFD (EST)':'')+' · ไม่ใช่การอนุมัติเดินเครื่อง';
+ $('branchNote'+n).textContent='OEM receiving pressure: '+(b.f===0?'—':b.design?'ถึงเกณฑ์ตัวเลข':'ต่ำกว่า Design')+(b.f>0&&!b.ok?' · RG/GT แดง: Conditional EST ที่ Flow demand เดิม '+(b.outEstimate===null?'· ไม่มีคำตอบในช่วงสมการ':'· Outlet '+fmt(b.outEstimate,2)+' barg')+' · '+(b.shortfall?.reason||''):'')+(net.extrapolated?' · Pipeline ΔP linear continuation 500–550 MMSCFD (EST)':'')+ (n===1?' · %RG: Cg / full Cg, สมมติ RG1 Single Run; ไม่ใช่ Feedback':'')+' · ไม่ใช่การอนุมัติเดินเครื่อง';
  }
 }
 function renderPipeLoss(d){
@@ -3068,8 +3080,11 @@ function piDraw(){
     ${trainValue(read('f'+g),39)}${trainValue(read('f'+g,true),53)}${tagLine('f'+g,64)}
    </g>`;
  }).join('');
- const svg=plantHmiDiagram({live:true,tp:pressure(inletKey(n)).value,reading:livePressureText(inletKey(n)),inletKks:kks(inletKey(n)),borrowed:first&&fromC2,rg:liveModel?.bdata?.[n-1]?.rg??null,out:first?(liveModel?.bdata?.[0]?.outEstimate??null):pressure('rgOut2').value,outlet:livePressureText('rgOut2'),outletKks:kks('rgOut2'),gtPressure:[n*10+1,n*10+2].map(g=>({value:livePressureText('p'+g),pressure:pressure('p'+g).value,kks:kks('p'+g)}))},[],liveMin,'',n);
- const ccPanel=first?'':`<div style="padding:8px;background:#edf5f7;color:#123b50;font-size:14px"><b>C2 · Inlet T ${value('tin')}</b> <button class="pi-btn" onclick="document.querySelector('[data-tab=ccrg]').click()">CC / RG · ประมาณ % เปิด</button>
+ const c1Pi=pressure('c1'),c1Flow=snap.q1;
+ const c1Pin=!c1Pi.stale&&!snap.stale&&!snap.skew&&Number.isFinite(c1Pi.value)&&Number.isFinite(c1Flow)&&c1Flow>=0?ssvForward(Math.max(0,c1Pi.value-S.c1_ssv),c1Flow):null;
+ const c1Rg={b:1,f:Number.isFinite(c1Pin)?c1Flow:null,rg:c1Pin,outEstimate:S.c1_set};
+ const svg=plantHmiDiagram({live:true,tp:pressure(inletKey(n)).value,reading:livePressureText(inletKey(n)),inletKks:kks(inletKey(n)),borrowed:first&&fromC2,rg:liveModel?.bdata?.[n-1]?.rg??null,out:first?(liveModel?.bdata?.[0]?.outEstimate??null):pressure('rgOut2').value,outlet:livePressureText('rgOut2'),outletKks:kks('rgOut2'),...(first?c1Rg:{}),gtPressure:[n*10+1,n*10+2].map(g=>({value:livePressureText('p'+g),pressure:pressure('p'+g).value,kks:kks('p'+g)}))},[],liveMin,'',n);
+ const ccPanel=first?'<div style="padding:5px 8px;font-size:12px;color:#36576b">C1 %RG · Estimated Cg / full Cg · PI C1 inlet &amp; flow; RG outlet setpoint and RG1 single run assumed · not valve feedback · — if data unavailable / outside model</div>':`<div style="padding:8px;background:#edf5f7;color:#123b50;font-size:14px"><b>C2 · Inlet T ${value('tin')}</b> <button class="pi-btn" onclick="document.querySelector('[data-tab=ccrg]').click()">CC / RG · ประมาณ % เปิด</button>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px">${[11,12].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>RG${n} Outlet</b><br>${value(n===11?'rgOut2':'rg12')} ${value('tr'+n)}${simPressureMeter(pressure(n===11?'rgOut2':'rg12').value,'OUT2')}</div>`).join('')}</div>
  <div style="text-align:center">↓ Common header ↓</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${[21,22].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>C${n} · Active ${value('ap'+n)}</b><br>Meter ${value('pm'+n)} ${value('tm'+n)}${simPressureMeter(pressure('pm'+n).value,'OUT2')}<br>Final ΔP ${value('dp'+n)}<br>After I-V ${value('iv'+n)}${simPressureMeter(pressure('iv'+n).value,'OUT2')}</div>`).join('')}</div></div>`;
  const wide=svg.replaceAll('H923','H930').replace('</svg>',trains+steam+'</svg>');
