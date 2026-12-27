@@ -575,14 +575,12 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #realtime{min-width:0}#realtime .pi-scroll{overflow:auto}#piDiagram{container-type:inline-size;width:100%;min-width:0;overflow:visible}
 #piDiagram .pi-block{width:100%;min-width:0;border:1px solid #aec8d9;background:#f3f8fc;border-radius:10px;margin:10px 0;box-sizing:border-box}
 #piDiagram .pi-block :is(h3,.pi-combined){margin:0;border-radius:9px 9px 0 0;overflow-wrap:anywhere}
+#piDiagram .pi-block .c2-zone-title{font-size:13px}#piDiagram .pi-block .c2-eq-text{font-size:11px}
 #piDiagram .pi-block svg.c2-hmi-svg{display:block;width:100%;min-width:0;max-width:100%;height:auto;overflow:hidden}
-#piDiagram .pi-block .pi-stack{display:none}
 #piDiagram .pressure-chain{overflow:visible;display:grid;grid-template-columns:repeat(5,minmax(0,1fr) minmax(0,.55fr)) minmax(165px,1.5fr);gap:3px}
 #piDiagram .pressure-chain>*{min-width:0;overflow-wrap:anywhere}
 #piDiagram .pressure-chain .eq-icon{min-width:0;max-width:100%}
 @container (max-width:950px){
- #piDiagram .pi-block .pi-wide{display:none}
- #piDiagram .pi-block .pi-stack{display:block}
  #piDiagram .pressure-chain{grid-template-columns:repeat(3,minmax(0,1fr))}
  #piDiagram .pressure-chain .pipe-link{display:none}
  #piDiagram .pressure-chain .pnode{padding:4px 2px}
@@ -1478,7 +1476,7 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  <rect x="105" y="90" width="138" height="213" rx="8" class="c2-zone"/>
  <rect x="255" y="90" width="345" height="213" rx="8" class="c2-zone"/>
  <rect x="620" y="90" width="604" height="213" rx="8" class="c2-zone"/>
- ${t(174,107,'FILTER / SEPARATOR','c2-zone-title')}${t(!c1?361:427,107,'HEATING & PRESSURE REDUCTION','c2-zone-title')}${t(915,107,'TRAIN DISTRIBUTION · GT CONTROL','c2-zone-title')}
+ ${t(174,107,'FILTER / SEPARATOR','c2-zone-title')}${t(!c1?361:427,107,'HEATING & PRESSURE REDUCTION','c2-zone-title')}${t(b.live?772:915,107,b.live?'GT SUPPLY':'TRAIN DISTRIBUTION · GT CONTROL','c2-zone-title')}
  ${gas('M22 205H113M113 205V140H231V270H113V205M231 205H264M264 205V140H592V270H264V205M592 205H624M624 205V140H923M624 205V270H923')}
  ${arrow(42,205)}${valve(92,205)}${t(92,237,c1?'Inlet valve':'ESD','c2-eq-text')}${arrow(222,140)}${arrow(222,270)}${arrow(574,140)}${arrow(574,270)}${arrow(914,140)}${arrow(914,270)}
  ${vessel(173,140)}${vessel(173,270)}
@@ -1490,8 +1488,8 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  ${c1?'':heater(684,140)}${vessel(c1?735:790,140,true)}${valve(861,140,c1?'MOV':'SSV')}${c1?'':heater(684,270)}${vessel(c1?735:790,270,true)}${valve(861,270,c1?'MOV':'SSV')}
  ${c1?'':t(684,176,'Gas Preheater × 2','c2-eq-text')}${t(c1?735:790,176,'Final Filter','c2-eq-text')}${t(861,176,c1?'MOV':'ESV','c2-eq-text')}
  ${badge(13,12,119,'C'+n+' INLET',b.tp,'TP'+n,'TP'+n)}
- ${badge(c1?(b.compact?360:410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
- ${badge(b.compact?490:543,12,120,'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
+ ${badge(c1?(410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
+ ${badge(543,12,120,'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
  <path d="M73 74V205${c1?'M470 74V140':'M252 74V205'}M603 74V205" class="c2-sense"/>
  <circle cx="73" cy="205" r="3" class="c2-tap"/><circle cx="${c1?470:252}" cy="${c1?140:205}" r="3" class="c2-tap"/><circle cx="603" cy="205" r="3" class="c2-tap"/>
  <path d="M22 341H48" class="c2-gas"/>${t(54,345,'Gas flow','c2-eq-text','start')}${t(1214,345,'Functional layout · not P&ID / SCADA','c2-eq-text','end')}
@@ -2002,9 +2000,7 @@ function piDraw(){
  // Both blocks share the same scale. The GT and HRSG centerlines are y=140 and y=270.
  svg=svg.replace('width="1224" height="344"','width="1492" height="344"').replaceAll('H923','H930');
  const wide=svg.replace('0 0 1240 360','0 0 1508 360').replace('</svg>',trains+steam+'</svg>');
- const supply=plantHmiDiagram({live:true,compact:true,reading:read('c'+n)},[],null,'',n).replace('0 0 1240 360','0 0 620 360').replace('x="1214" y="345"','x="610" y="345"');
- const output=wide.replace('0 0 1508 360','618 76 890 258');
- return '<div class="pi-block">'+(combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>')+'<div class="pi-wide">'+wide+'</div><div class="pi-stack">'+supply+output+'</div></div>';
+ return '<div class="pi-block">'+(combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>') +wide+'</div>' ;
 
  }).join('');
  $('piCount').textContent=count+' / '+keys.length+' จุด';
