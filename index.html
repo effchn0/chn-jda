@@ -577,12 +577,21 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #piDiagram .pnode{cursor:default}#piDiagram h3{background:#123f60;color:white;padding:7px 12px;border-radius:7px;margin:10px 0 0;font-size:15px}
 #realtime .pi-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
 #piCount{background:#dceff7;color:#164668;padding:6px 12px;border-radius:15px}
-#piHelp{padding:10px;background:#fff2d4;color:#774817}
+#piLogin:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#eaf5fb;color:#103955;padding:14px;border-radius:10px}
+#piLogin input{width:185px;max-width:100%;font-size:16px;background:white;border:1px solid #93b6d0;padding:9px;border-radius:6px}
+#piSubmit{background:#07577e;color:white;padding:10px 24px;border-radius:7px}
+#realtime [hidden]{display:none!important}
+@media(max-width:620px){#piLogin>*{width:100%!important}}
 #realtime summary{cursor:pointer;font-weight:bold;padding:10px 0}
 #realtime table{white-space:nowrap;width:100%}
-</style></head><body><header><div class="brand-group"><button id="sidebarToggle" type="button" aria-label="ย่อเมนูด้านซ้าย" aria-expanded="true" aria-controls="sidebarNav" title="ย่อ / ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-12-3 4 3 4"/></svg></button><div class="brand-name"><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout" id="appLayout"><aside id="sidebarNav"><nav aria-label="เมนู"><small class="nav-caption">PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard" aria-label="Pipeline Dashboard" title="Pipeline Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-copy">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></span></button><button data-tab="realtime" aria-label="Real Time" title="Real Time"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span class="nav-copy">Real Time<span>PI Server · Live</span></span></button><small class="nav-caption study-caption">ENGINEERING STUDY · RS55</small><button data-tab="study1" class="study-group-btn" title="ระบบจ่ายก๊าซ" aria-label="ระบบจ่ายก๊าซ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h6m6 0h6M9 7l6 5-6 5V7z"/><circle cx="5" cy="12" r="2"/></svg><span class="nav-copy">ระบบจ่ายก๊าซ<span>Overview & Gas Supply</span></span></button><button data-tab="study2" class="study-group-btn" title="อุปกรณ์และ Protection" aria-label="อุปกรณ์และ Protection"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3z"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-copy">อุปกรณ์และ Protection<span>Design & Protection</span></span></button><button data-tab="study3" class="study-group-btn" title="Linepack" aria-label="Linepack"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM1 10h3m16 0h3M1 14h3m16 0h3"/><path d="M8 7v10m8-10v10"/></svg><span class="nav-copy">Linepack<span>Gas Reserve & Fuel Changeover</span></span></button><button data-tab="study4" class="study-group-btn" title="Capacity C1 / C2" aria-label="Capacity C1 / C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 16V9h4v7m3 0V5h4v11m3 0v-5h2v5"/></svg><span class="nav-copy">Capacity C1 / C2<span>Regulator & Operating Cases</span></span></button><button data-tab="study5" class="study-group-btn" title="RS 55 barg" aria-label="RS 55 barg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0H3zM12 17l5-7M5 12l2 1m5-5v2m7 2-2 1"/></svg><span class="nav-copy">RS 55 barg<span>Sensitivity & Summary</span></span></button><button data-tab="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.5" fill="white"/><circle cx="16" cy="12" r="2.5" fill="white"/><circle cx="10" cy="18" r="2.5" fill="white"/></svg><span class="nav-copy">Settings<span>Parameters &amp; Google Sheets</span></span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
-<section id="realtime" hidden><div class="pi-head"><h1>Real Time</h1><b id="piCount"></b><span id="piStatus" role="status"></span><button id="piRefresh" type="button">↻ Refresh</button></div>
-<div class="panel"><div id="piHelp" hidden>หากเข้า PI โดยตรงไม่ได้ ให้เปิด <a target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec">Fuel Oil</a> แล้ว Login → PI Tag → CHN-JDA Real Time</div>
+main:has(#realtime:not([hidden])) > .status{display:none}</style></head><body><header><div class="brand-group"><button id="sidebarToggle" type="button" aria-label="ย่อเมนูด้านซ้าย" aria-expanded="true" aria-controls="sidebarNav" title="ย่อ / ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-12-3 4 3 4"/></svg></button><div class="brand-name"><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout" id="appLayout"><aside id="sidebarNav"><nav aria-label="เมนู"><small class="nav-caption">PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard" aria-label="Pipeline Dashboard" title="Pipeline Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-copy">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></span></button><button data-tab="realtime" aria-label="Real Time" title="Real Time"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span class="nav-copy">Real Time<span>PI Server · Live</span></span></button><small class="nav-caption study-caption">ENGINEERING STUDY · RS55</small><button data-tab="study1" class="study-group-btn" title="ระบบจ่ายก๊าซ" aria-label="ระบบจ่ายก๊าซ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h6m6 0h6M9 7l6 5-6 5V7z"/><circle cx="5" cy="12" r="2"/></svg><span class="nav-copy">ระบบจ่ายก๊าซ<span>Overview & Gas Supply</span></span></button><button data-tab="study2" class="study-group-btn" title="อุปกรณ์และ Protection" aria-label="อุปกรณ์และ Protection"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3z"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-copy">อุปกรณ์และ Protection<span>Design & Protection</span></span></button><button data-tab="study3" class="study-group-btn" title="Linepack" aria-label="Linepack"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM1 10h3m16 0h3M1 14h3m16 0h3"/><path d="M8 7v10m8-10v10"/></svg><span class="nav-copy">Linepack<span>Gas Reserve & Fuel Changeover</span></span></button><button data-tab="study4" class="study-group-btn" title="Capacity C1 / C2" aria-label="Capacity C1 / C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 16V9h4v7m3 0V5h4v11m3 0v-5h2v5"/></svg><span class="nav-copy">Capacity C1 / C2<span>Regulator & Operating Cases</span></span></button><button data-tab="study5" class="study-group-btn" title="RS 55 barg" aria-label="RS 55 barg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0H3zM12 17l5-7M5 12l2 1m5-5v2m7 2-2 1"/></svg><span class="nav-copy">RS 55 barg<span>Sensitivity & Summary</span></span></button><button data-tab="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.5" fill="white"/><circle cx="16" cy="12" r="2.5" fill="white"/><circle cx="10" cy="18" r="2.5" fill="white"/></svg><span class="nav-copy">Settings<span>Parameters &amp; Google Sheets</span></span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
+<section id="realtime" hidden><div class="pi-head"><h1>Real Time</h1><b id="piCount"></b><span id="piStatus" role="status"></span><button type="button" hidden id="piLogout">Logout</button><button hidden id="piRefresh" type="button">↻ Refresh</button></div>
+<div class="panel"><form id="piLogin" method="post" action="about:blank" hidden>
+<strong>EGAT Login · PI Server</strong>
+<input id="piUser" required autocomplete="username" placeholder="รหัสพนักงาน EGAT" aria-label="รหัสพนักงาน EGAT" maxlength="200">
+<input id="piPass" required type="password" autocomplete="current-password" placeholder="รหัสผ่าน EGAT" aria-label="รหัสผ่าน EGAT" maxlength="500">
+<button type="submit" id="piSubmit">Login</button>
+<small>อ่านข้อมูล PI เท่านั้น · สิทธิ์สูงสุด 1 ชั่วโมง</small></form>
 <p>อ่านทุก 30 วินาที · หน่วยตาม PI · เก่า = เกิน 5 นาที · — = ไม่มี Tag หรือไม่มีค่าที่ใช้ได้</p>
 <div class="diagram" id="piDiagram"></div><details><summary>PI Tags และเวลาวัด (ประเทศไทย)</summary><div class="pi-scroll"><table><thead><tr><th>จุดวัด</th><th>PI Tag</th><th>ค่า</th><th>Timestamp</th></tr></thead><tbody id="piTable"></tbody></table></div></details></div></section><section id="dashboard"><div class="simulation-heading"><h1>Pressure Simulation</h1><div id="basis" role="group" aria-label="Calculation model"><button id="refMode" aria-pressed="true">Model</button><button id="obsMode" aria-pressed="false">Actual · Excel</button></div></div>
 <div class="panel"><div class="heading"><h2>A18 → GRF → CHANA MR → CHANA RS → GT</h2><small class="muted">Simulation · ไม่ใช่ SCADA / การอนุมัติเดินเครื่อง</small><button type="button" class="pngExport" data-png="diagram" aria-label="Export PNG Diagram" title="Export PNG Diagram"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export PNG</button></div><section id="obsBox" hidden><div><b>Actual • MR → RS</b><select id="obsTime" aria-label="เวลาทดสอบ Excel"></select><button id="obsLoad">ใช้จุดทดสอบนี้</button></div><div id="obsNumbers"></div><small id="obsDetail"></small><small>MW_PTT MR Pressure _ Flow(2).xlsx · 24–25 ธ.ค. 2569 · คำนวณ ΔP จาก MR − RS และรวม Flow รายเครื่องตามเวลาเดียวกัน</small><small>เปลี่ยนเฉพาะ ΔP ช่วง MR → RS • ระหว่างจุดใช้การประมาณเชิงเส้นภายในวันเดียวกัน นอกช่วงใช้ Model เดิม • RG, ESV และ Capacity เป็นค่าจำลอง</small></section><div id="simSticky" class="sim-sticky"><div class="filters quick"><div class="field"><label for="point">เลือกจุดความดัน</label><select id="point"><option value="JDA">JDA–TTM ต้นท่อ</option><option value="RG1">GRF Inlet</option><option value="GRF_OUT">GRF Outlet</option><option value="MR_IN">CHANA MR Inlet</option><option value="MR">CHANA MR Outlet</option><option value="RS" selected>CHANA RS (ก่อน SSV/RG2)</option><option value="TP1">CHN-C1 TP Client</option><option value="TP2">CHN-C2 TP-M1</option><option value="RG_C1">C1 Regulator Inlet</option><option value="RG_C2">C2 Regulator Inlet</option></select></div><div class="field"><label for="pressure">Pressure input</label><div class="pressure-stepper"><button type="button" id="pressureMinus" aria-label="ลดความดัน 1 bar">−1</button><input id="pressure" type="number" min="0" step="1" value="55"><button type="button" id="pressurePlus" aria-label="เพิ่มความดัน 1 bar">+1</button></div></div><div class="field"><label for="unit">หน่วย</label><select id="unit"><option selected>barg</option><option>psig</option></select></div><div class="field"><label>ตัวอย่าง</label><button id="p50">55 barg</button> <button id="p800">800 psig</button></div><div class="field"><label for="grfX">GRF Loss X (bar)</label><input id="grfX" type="number" min="0" step="0.01" placeholder="ยังไม่ทราบ"></div><div class="field"><label>เลือกข้อมูลที่บันทึกไว้</label><button id="useReading">ใช้ค่าที่วัดล่าสุด</button></div></div><div id="obsLive" hidden aria-live="polite"></div><div id="summaryCase" class="summary-case" aria-live="polite"></div><div class="cards" id="kpis"></div></div><div id="diagram" class="diagram"><div id="mainPressureChain" class="pressure-chain"><div id="ttmBranch" class="ttm-branch ttm-zero"><div class="ttm-card"><div class="ttm-symbol" id="ttmSymbol"></div><div class="ttm-control"><label for="ttmFlow">TTM / GSP</label><div class="ttm-field"><input id="ttmFlow" type="number" min="0" step="1" value="0" aria-label="TTM gas flow in MMSCFD"><span>MMSCFD</span></div><small id="ttmBalance">GRF Outlet branch</small></div></div></div></div><div class="receiving-layout"><div class="rs-common"><div id="rsShared"></div><small>จุดเดียวกับ RS ด้านบน</small></div><div class="rs-fork" aria-hidden="true"><i></i></div><div class="branch-stack"><div class="bcard branch-row c2-hmi-row c1-hmi-row" style="--block:#267baa"><h3 id="branchTitle1">CHN-C1</h3><div class="c2-hmi-sub"><b>COMMON 00 · SUPPLY OF GASEOUS FUEL</b><span>Functional diagram · Fuel Gas System R00 · Simulation values</span></div><div class="c2-hmi-scroll"><div class="c2-hmi-flow"><div id="branchPipe1" class="c2-hmi-process"></div><div class="terminal-pair c2-hmi-terminals" id="gtBlock1"></div></div></div><div class="c2-hmi-note">อ้างอิง Fuel Gas System R00 · แสดงเฉพาะสายจ่าย GT ไม่แสดง Metering, Bypass, Auxiliary Boiler และสายประกอบ · SSV ของ C1 ใช้สมมติฐาน KG / จำนวนเท่า C2 ในแบบจำลองเดิม ยังต้องยืนยันข้อมูลจริง · ΔP หลัง RG ใช้ค่าประมาณรวมเดิม · ค่าจาก SIM ไม่ใช่ SCADA</div><div class="bsummary" id="branchNote1"></div></div><div class="bcard branch-row c2-hmi-row" style="--block:#25836d"><h3 id="branchTitle2">CHN-C2</h3><div class="c2-hmi-sub"><b>COMMON 02 · SUPPLY OF GASEOUS FUEL</b><span>Functional diagram · HMI reference · Simulation values</span></div><div class="c2-hmi-scroll"><div class="c2-hmi-flow"><div id="branchPipe2" class="c2-hmi-process"></div><div id="rgChoice" role="group" aria-label="CHN-C2 RG configuration">
@@ -1921,51 +1930,70 @@ function piDraw(){
  $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1)+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
 }
-const piIds=new Map();
-async function piDirect(signal){
- async function get(path){
- const r=await fetch('https://piwebapi.egat.co.th/piwebapi/'+path,{credentials:'include',cache:'no-store',signal,redirect:'error'});
- if(!r.ok)throw Error('HTTP '+r.status);
- return r.json()
- }
- return Promise.all(Object.values(piNames).map(async name=>{
- try{
- if(!piIds.has(name)){
- const pt=await get('points?path='+encodeURIComponent('\\\\EGAT-PIServer\\'+name));
- if(!pt.WebId)return {name};
- piIds.set(name,pt.WebId);
- }
- const v=await get('streams/'+encodeURIComponent(piIds.get(name))+'/value');
- return {name,good:v.Good===true&&!v.Questionable,value:v.Value,timestamp:v.Timestamp};
- }catch{return {name}}
- }))
+
+let piKey='';
+async function piPost(action,fields,signal){
+ const res=await fetch('https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,...fields}),signal});
+ if(!res.ok)throw Error();
+ return res.json()
 }
+function piAccess(){
+ $('piLogin').hidden=piFrame||!!piKey;
+ $('piLogout').hidden=piFrame||!piKey;
+ $('piRefresh').hidden=!piFrame&&!piKey;
+ if(!piFrame&&!piKey)$('piStatus').textContent='กรุณา Login ด้วยบัญชี EGAT';
+}
+$('piLogin').onsubmit=async e=>{
+ e.preventDefault();
+ const b=$('piSubmit');if(b.disabled)return;
+ b.disabled=true;$('piStatus').textContent='กำลังตรวจสอบสิทธิ์ EGAT…';
+ try{
+ const pending=piPost('jdaLogin',{username:$('piUser').value.trim(),password:$('piPass').value},AbortSignal.timeout(45000));
+ $('piPass').value='';
+ const r=await pending;
+ if(!r.ok||!r.key){$('piStatus').textContent=r.limited?'ลองใหม่ใน 10 นาที':'Login ไม่สำเร็จ กรุณาตรวจสอบบัญชี EGAT และสิทธิ์ PI';return}
+ piKey=r.key;piAccess();piRefresh();
+ }catch{$('piStatus').textContent='เชื่อมต่อระบบ Login ไม่สำเร็จ กรุณาลองใหม่'}
+ finally{b.disabled=false}
+};
+$('piLogout').onclick=()=>{
+ const key=piKey;piKey='';piStop();piAccess();$('piLogin').reset();
+ piPost('jdaLogout',{key},AbortSignal.timeout(15000)).catch(()=>{$('piStatus').textContent='ออกจากหน้านี้แล้ว แต่ยืนยันการยกเลิกสิทธิ์ฝั่งเซิร์ฟเวอร์ไม่ได้'});
+};
+async function piRead(signal){
+ const key=piKey,r=await piPost('jdaRead',{key},signal);
+ if(key!==piKey)return [];
+ if(r.expired){piKey='';piStop();piAccess();$('piStatus').textContent='สิทธิ์หมดอายุ กรุณา Login อีกครั้ง';return []}
+ if(!r.ok)throw Error();
+ return r.values;
+}
+piAccess();
 function piActive(){return !$('realtime').hidden&&!document.hidden}
 function piStop(){
  clearTimeout(piTimer);piJob?.abort();piJob=null;piReply=null;piRows={};piDraw();$('piRefresh').disabled=false
 }
 async function piRefresh(){
- if(!piActive()||piJob)return;
+ if((!piFrame&&!piKey)||!piActive()||piJob)return;
  clearTimeout(piTimer);
  const job=piJob=new AbortController(),id=crypto.randomUUID();
  $('piRefresh').disabled=true;
  $('piStatus').textContent='กำลังอ่าน PI…';
- const timeout=setTimeout(()=>job.abort(),piFrame?46000:15000);
+ const timeout=setTimeout(()=>job.abort(),46000);
  try{
  const rows=piFrame?await new Promise((resolve,reject)=>{
  job.signal.onabort=()=>reject(Error());
  piReply=d=>{if(d.id===id)resolve(d.values||[])};
  piPort?.postMessage({id});
- }):await piDirect(job.signal);
+ }):await piRead(job.signal);
  if(job!==piJob)return;
  piRows=Object.fromEntries(rows.map(r=>[r.name,r]));
  const count=piDraw();
  $('piStatus').textContent=(piFrame?'Fuel Oil · ':'PI Web API · ')+(count?'อ่านล่าสุด ':'ไม่มีค่าที่ใช้ได้ · ')+piTime(Date.now())+' น.';
- $('piHelp').hidden=!!count||piFrame;
- }catch{if(job===piJob){piRows={};piDraw();$('piStatus').textContent='อ่าน PI ไม่สำเร็จ · ตรวจสอบสิทธิ์เชื่อมต่อ';$('piHelp').hidden=piFrame}}
+
+ }catch{if(job===piJob){piRows={};piDraw();$('piStatus').textContent='อ่าน PI ไม่สำเร็จ · ตรวจสอบสิทธิ์เชื่อมต่อ'}}
  finally{clearTimeout(timeout);if(job===piJob){piJob=null;piReply=null;$('piRefresh').disabled=false;if(piActive())piTimer=setTimeout(piRefresh,30000)}}
 }
-function piChange(){if(piActive())piRefresh();else piStop()}
+function piChange(){if(piActive()){piAccess();piRefresh()}else piStop()}
 document.addEventListener('visibilitychange',piChange);
 $('piRefresh').onclick=piRefresh;
 piDraw();
