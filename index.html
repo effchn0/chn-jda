@@ -668,7 +668,7 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
 }
 #piBases{font-size:13px;line-height:1.6;padding:4px 10px;background:#f0f7fb;border-radius:8px}
 #piBases summary{cursor:pointer;font-weight:bold}
-</style></head><body><header><div class="brand-group"><button id="sidebarToggle" type="button" aria-label="ย่อเมนูด้านซ้าย" aria-expanded="true" aria-controls="sidebarNav" title="ย่อ / ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-12-3 4 3 4"/></svg></button><div class="brand-name"><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout" id="appLayout"><aside id="sidebarNav"><nav aria-label="เมนู"><small class="nav-caption">PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard" aria-label="Pipeline Dashboard" title="Pipeline Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-copy">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></span></button><button data-tab="realtime" aria-label="Real Time" title="Real Time"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span class="nav-copy">Real Time<span>PI Server · Live</span></span></button><button data-tab="pitag" aria-label="PI Tag" title="PI Tag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="nav-copy">PI Tag<span>ค้นหา Tag / KKS</span></span></button><small class="nav-caption study-caption">ENGINEERING STUDY · RS55</small><button data-tab="study1" class="study-group-btn" title="ระบบจ่ายก๊าซ" aria-label="ระบบจ่ายก๊าซ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h6m6 0h6M9 7l6 5-6 5V7z"/><circle cx="5" cy="12" r="2"/></svg><span class="nav-copy">ระบบจ่ายก๊าซ<span>Overview & Gas Supply</span></span></button><button data-tab="study2" class="study-group-btn" title="อุปกรณ์และ Protection" aria-label="อุปกรณ์และ Protection"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3z"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-copy">อุปกรณ์และ Protection<span>Design & Protection</span></span></button><button data-tab="study3" class="study-group-btn" title="Linepack" aria-label="Linepack"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM1 10h3m16 0h3M1 14h3m16 0h3"/><path d="M8 7v10m8-10v10"/></svg><span class="nav-copy">Linepack<span>Gas Reserve & Fuel Changeover</span></span></button><button data-tab="study4" class="study-group-btn" title="Capacity C1 / C2" aria-label="Capacity C1 / C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 16V9h4v7m3 0V5h4v11m3 0v-5h2v5"/></svg><span class="nav-copy">Capacity C1 / C2<span>Regulator & Operating Cases</span></span></button><button data-tab="study5" class="study-group-btn" title="RS 55 barg" aria-label="RS 55 barg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0H3zM12 17l5-7M5 12l2 1m5-5v2m7 2-2 1"/></svg><span class="nav-copy">RS 55 barg<span>Sensitivity & Summary</span></span></button><button data-tab="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.5" fill="white"/><circle cx="16" cy="12" r="2.5" fill="white"/><circle cx="10" cy="18" r="2.5" fill="white"/></svg><span class="nav-copy">Settings<span>Parameters &amp; Google Sheets</span></span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
+main:has(#ccrg:not([hidden])) > .status{display:none}</style></head><body><header><div class="brand-group"><button id="sidebarToggle" type="button" aria-label="ย่อเมนูด้านซ้าย" aria-expanded="true" aria-controls="sidebarNav" title="ย่อ / ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-12-3 4 3 4"/></svg></button><div class="brand-name"><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout" id="appLayout"><aside id="sidebarNav"><nav aria-label="เมนู"><small class="nav-caption">PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard" aria-label="Pipeline Dashboard" title="Pipeline Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-copy">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></span></button><button data-tab="realtime" aria-label="Real Time" title="Real Time"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span class="nav-copy">Real Time<span>PI Server · Live</span></span></button><button data-tab="ccrg" aria-label="CC / RG" title="CC / RG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V4M3 20H22M6 16L11 10L15 12L21 4"/></svg><span class="nav-copy">CC / RG<span>C2 · Opening EST</span></span></button><button data-tab="pitag" aria-label="PI Tag" title="PI Tag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="nav-copy">PI Tag<span>ค้นหา Tag / KKS</span></span></button><small class="nav-caption study-caption">ENGINEERING STUDY · RS55</small><button data-tab="study1" class="study-group-btn" title="ระบบจ่ายก๊าซ" aria-label="ระบบจ่ายก๊าซ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h6m6 0h6M9 7l6 5-6 5V7z"/><circle cx="5" cy="12" r="2"/></svg><span class="nav-copy">ระบบจ่ายก๊าซ<span>Overview & Gas Supply</span></span></button><button data-tab="study2" class="study-group-btn" title="อุปกรณ์และ Protection" aria-label="อุปกรณ์และ Protection"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3z"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-copy">อุปกรณ์และ Protection<span>Design & Protection</span></span></button><button data-tab="study3" class="study-group-btn" title="Linepack" aria-label="Linepack"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM1 10h3m16 0h3M1 14h3m16 0h3"/><path d="M8 7v10m8-10v10"/></svg><span class="nav-copy">Linepack<span>Gas Reserve & Fuel Changeover</span></span></button><button data-tab="study4" class="study-group-btn" title="Capacity C1 / C2" aria-label="Capacity C1 / C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 16V9h4v7m3 0V5h4v11m3 0v-5h2v5"/></svg><span class="nav-copy">Capacity C1 / C2<span>Regulator & Operating Cases</span></span></button><button data-tab="study5" class="study-group-btn" title="RS 55 barg" aria-label="RS 55 barg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0H3zM12 17l5-7M5 12l2 1m5-5v2m7 2-2 1"/></svg><span class="nav-copy">RS 55 barg<span>Sensitivity & Summary</span></span></button><button data-tab="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.5" fill="white"/><circle cx="16" cy="12" r="2.5" fill="white"/><circle cx="10" cy="18" r="2.5" fill="white"/></svg><span class="nav-copy">Settings<span>Parameters &amp; Google Sheets</span></span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
 <section id="pitag" hidden>
 <div id="tagHead" class="pi-head"><h1>PI Tag Explorer</h1></div>
 <div class="panel" id="tagPanel"><div id="tagExplorer" hidden>
@@ -684,7 +684,95 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
   </div>
   <div class="pi-pagination"><button type="button" id="piTagPrev" class="pi-btn">← Previous</button><span id="piTagPager">1 / 1</span><button type="button" id="piTagNext" class="pi-btn">Next →</button><span class="pi-muted">100 Tags / page · Refresh automatically every 60 seconds while open</span></div>
 </div></div></section>
-<section id="realtime" hidden><div id="liveHead" class="pi-head"><h1>Real Time</h1><b id="piCount"></b><span id="piStatus" role="status"></span><small id="piDeadline"></small><button type="button" hidden id="piLogout">Logout</button><button hidden id="piRefresh" type="button">↻ Refresh</button></div>
+<section id="ccrg" hidden style="min-width:0"><iframe title="CHN-C2 CC RG" style="border:0;width:100%;height:82vh;height:82dvh" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=th&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;CHN-C2 | RG study&lt;/title&gt;
+&lt;style&gt;
+body{background:#eef4f6;color:#14364a;font:15px/1.6 system-ui;margin:auto;max-width:960px;padding:12px}section,header{padding:16px;background:white;border-radius:14px;margin-bottom:12px}header{background:#10364b;color:white}h1,h2,p{margin:5px 0}h2{font-size:18px}small{color:#16726c;font-weight:bold}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px;border-bottom:1px solid #dbe7ea}th{background:#eaf3f4}td:first-child,th:first-child{text-align:left}strong{color:#006960;font-size:20px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grid div,output{background:#e9f6f4;padding:10px;border-radius:8px;display:block}input,select{box-sizing:border-box;width:90%;font:inherit;color:#005663}output{margin-top:10px}em{color:#99430b;font-style:normal}code{overflow-wrap:anywhere}center{font-weight:bold;padding:5px} @media(max-width:600px){table{font-size:12px}td,th{padding:4px}section{padding:10px}body{padding:6px;font-size:14px}}
+&lt;/style&gt;
+&lt;header&gt;CHANA • FUEL GAS / 02 EKD&lt;h1&gt;CHN-C2 ประมาณตำแหน่ง RG&lt;/h1&gt;ศึกษาจากภาพ DCS 3 จุด • ไม่มีการเชื่อม PI สด • ห้ามใช้แทน Feedback หรือสั่งเดินเครื่อง&lt;/header&gt;
+&lt;section&gt;&lt;small&gt;01 / ข้อมูลต้นทาง • C21 / C22&lt;/small&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;วันที่&lt;/th&gt;&lt;th&gt;CC Train&lt;br&gt;MW&lt;/th&gt;&lt;th&gt;Active&lt;br&gt;MW&lt;/th&gt;&lt;th&gt;Flow&lt;br&gt;kNm³/h&lt;/th&gt;&lt;th&gt;RG11/12&lt;br&gt;%&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;08/09/17&lt;/td&gt;&lt;td&gt;397/396&lt;/td&gt;&lt;td&gt;239/239&lt;/td&gt;&lt;td&gt;48.1/48.6&lt;/td&gt;&lt;td&gt;57/—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;17/09/20&lt;/td&gt;&lt;td&gt;401/405&lt;/td&gt;&lt;td&gt;393/244&lt;/td&gt;&lt;td&gt;74/48.7&lt;/td&gt;&lt;td&gt;61/2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;10/10/23&lt;/td&gt;&lt;td&gt;395/397&lt;/td&gt;&lt;td&gt;387/397&lt;/td&gt;&lt;td&gt;74.6/76.6&lt;/td&gt;&lt;td&gt;—/74&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;ทั้ง 3 ปีเดิน Combined Cycle ตามข้อมูลโรงไฟฟ้า • ใช้ Active Power ราย Train จับคู่กับ Flow • 1E9 แสดงเป็น —&lt;/p&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;ปี&lt;/th&gt;&lt;th&gt;Inlet เฉลี่ย / Out&lt;br&gt;bar&lt;/th&gt;&lt;th&gt;รวม MMSCFD&lt;/th&gt;&lt;th&gt;ผลย้อนหา&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;64.50 / 36.0&lt;/td&gt;&lt;td&gt;86.63&lt;/td&gt;&lt;td&gt;&lt;em&gt;RG12 ไม่มีคำตอบ&lt;/em&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2020&lt;/td&gt;&lt;td&gt;63.75 / 36.0&lt;/td&gt;&lt;td&gt;109.92&lt;/td&gt;&lt;td&gt;RG12 2% จุดปรับ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2023&lt;/td&gt;&lt;td&gt;63.60 / 36.1&lt;/td&gt;&lt;td&gt;135.45&lt;/td&gt;&lt;td&gt;RG11 ≈ 4.1%&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;ปี 2017 RG11 ตัวเดียวคำนวณได้ 112.57 เทียบกับยอดวัด 96.70 kNm³/h จึงเหลือ −15.87 ให้ RG12 แบบจำลองไม่ผ่านจุดนี้&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;small&gt;02 / ทดลองที่ความดันใกล้ภาพจริง&lt;/small&gt;&lt;h2&gt;ประเมินจากวาล์วที่อ่านได้หนึ่งตัว&lt;/h2&gt;
+&lt;div class=grid&gt;
+&lt;label&gt;C21 MW &lt;input type=number id=a min=239 max=393 value=387&gt;&lt;/label&gt;
+&lt;label&gt;C22 MW &lt;input type=number id=b min=239 max=397 value=397&gt;&lt;/label&gt;
+&lt;label&gt;Inlet 63–65 bar&lt;input id=p type=number min=63 max=65 step=.01 value=63.6&gt;&lt;/label&gt;
+&lt;label&gt;Outlet 36–36.1 bar&lt;input id=o type=number min=36 max=36.1 step=.1 value=36.1&gt;&lt;/label&gt;
+&lt;label&gt;ฝั่งที่อ่านได้&lt;select id=line&gt;&lt;option&gt;RG12&lt;/option&gt;&lt;option&gt;RG11&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;ตำแหน่งที่อ่านได้ %&lt;input id=x type=number min=0 max=100 value=74 step=.1&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;label&gt;Flow รวมที่วัดได้ (kNm³/h) • เว้นว่างเพื่อใช้ MW&lt;input type=number min=0 step=any id=meas placeholder=&quot;ใช้เส้นประมาณ CC&quot;&gt;&lt;/label&gt;
+&lt;button id=sample style=&quot;padding:9px;background:#105567;color:white;border:0;border-radius:8px&quot;&gt;ใช้ค่าจริงปี 2023&lt;/button&gt;
+&lt;label&gt;สมมติความสามารถในการไหลเปลี่ยน &lt;span id=delta&gt;&lt;/span&gt;&lt;input type=range min=-5 max=5 value=0 id=g&gt;&lt;/label&gt;&lt;output id=result&gt;&lt;/output&gt;
+&lt;p&gt;เมื่อใช้ Flow วัดจริง 151.2 kNm³/h ปี 2023 (แยกจากผลเส้นประมาณด้านบน) เมื่อเปลี่ยนตัวคูณ ±5% ผล RG11 อยู่ที่ 0.4–8.1% เป็นการทดสอบความไว ไม่มีข้อมูลพอสร้างช่วงความเชื่อมั่น&lt;/p&gt;
+&lt;h2&gt;โหลดเท่ากันทั้งสองเครื่อง&lt;/h2&gt;ใช้ความดันและตัวคูณด้านบน แต่ละคอลัมน์สุดท้ายเป็นคนละสมมติฐาน
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;MW/เครื่อง&lt;/th&gt;&lt;th&gt;รวม&lt;br&gt;MMSCFD&lt;/th&gt;&lt;th&gt;RG11 ถ้า&lt;br&gt;RG12 = 2%&lt;/th&gt;&lt;th&gt;RG11 ถ้า&lt;br&gt;RG12 = 74%&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=rows&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;em&gt;— หมายถึงสมมติฐานไม่สอดคล้องกับ Flow ห้ามตีความเป็น 0% หรือใช้เป็นค่าเป้าหมาย&lt;/em&gt;&lt;/section&gt;
+&lt;section&gt;&lt;small&gt;03 / ตำแหน่ง PI ที่เสนอ • ภาพ 10 ต.ค. 2023&lt;/small&gt;
+&lt;center&gt;Inlet 63.5 / 63.7 bar • 18.9 °C ↓&lt;/center&gt;
+&lt;div class=grid&gt;&lt;div&gt;Filter A • ΔP 0.17 bar&lt;/div&gt;&lt;div&gt;Filter B • ΔP 0.18 bar&lt;/div&gt;&lt;/div&gt;
+&lt;center&gt;↓ ท่อร่วม • เพิ่ม P ก่อน RG ↓&lt;/center&gt;
+&lt;div class=grid&gt;&lt;div&gt;RG11 • &lt;em&gt;Feedback เสีย&lt;/em&gt;&lt;br&gt;EST ≈ 4.1%&lt;br&gt;ออก 36.1 bar • 23.2 °C&lt;/div&gt;&lt;div&gt;RG12 • วัดได้ 74%&lt;br&gt;ออก 36.1 bar • 31.3 °C&lt;/div&gt;&lt;/div&gt;
+&lt;center&gt;↓ Common header • รวม 151.2 kNm³/h ↓&lt;/center&gt;
+&lt;div class=grid&gt;&lt;div&gt;C21 • 74.6 kNm³/h&lt;br&gt;Meter 36.3 bar_A&lt;br&gt;Final ΔP 0.3 bar&lt;br&gt;หลัง I-V 34.1 bar&lt;br&gt;Active 387 MW&lt;/div&gt;&lt;div&gt;C22 • 76.6 kNm³/h&lt;br&gt;Meter 36.6 bar_A&lt;br&gt;Final ΔP 0.3 bar&lt;br&gt;หลัง I-V 34.0 bar&lt;br&gt;Active 397 MW&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ท่อรวมก่อนแยกไปแต่ละ Train จึงจับคู่ RG11 กับ C21 หรือ RG12 กับ C22 โดยตรงไม่ได้&lt;/p&gt;
+&lt;h2&gt;รายการค้น PI&lt;/h2&gt;เติม CHNC2. ด้านหน้าและ XQ01 ด้านท้าย • 11/12 และ 21/22 หมายถึงแยกสอง Tag
+&lt;ul&gt;&lt;li&gt;ก่อน Inlet I-V • &lt;code&gt;02EKG10CP001&lt;/code&gt; และ &lt;code&gt;02EKG10CT001&lt;/code&gt; ตรวจ CP002 เพิ่ม&lt;/li&gt;
+&lt;li&gt;Filter ΔP • ตรวจ &lt;code&gt;02EKE21/22CP001&lt;/code&gt; จาก HMI เพิ่ม&lt;/li&gt;
+&lt;li&gt;ออกจาก RG แต่ละสาย • &lt;code&gt;02EKD11/12CP001&lt;/code&gt; และ &lt;code&gt;02EKD11/12CT001&lt;/code&gt; แยกจาก P ท่อรวม&lt;/li&gt;
+&lt;li&gt;ตรงวาล์ว • หา Travel Feedback, Quality และ Flow รายสายเพิ่ม ยังไม่ยืนยันรหัสตำแหน่ง ห้ามใช้ CT002 แทน&lt;/li&gt;
+&lt;li&gt;Meter • &lt;code&gt;21/22EKG60FF001&lt;/code&gt; Corr Flow และ CP001, CT001 ในกลุ่มเดียวกัน&lt;/li&gt;
+&lt;li&gt;Final Filter • &lt;code&gt;21/22EKE30CP001&lt;/code&gt; และหลัง I-V &lt;code&gt;21/22EKG70CP001&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;กำลังจริง • เทียบ &lt;code&gt;21/22MBY10CE901XQ01&lt;/code&gt; กับ &lt;code&gt;21/22MBY10CE901MXQ01&lt;/code&gt; (แสดง suffix แล้ว) ช่วง S/D และเดินเต็มโหลด แยกจาก Grid, CC Train Load และเพิ่มสถานะ ST coupled&lt;/li&gt;&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;วิธีคำนวณและข้อจำกัด&lt;/h2&gt;
+&lt;p&gt;Excel Sheet1 O42 และ S42 ใช้ 37.326 scf/Nm³ ดังนั้น kNm³/h × 0.895824 เป็น MMSCFD ไม่ใช้เส้น MW ของ GT only และไม่มีข้อมูล %RG สำหรับปรับเส้นวาล์ว C2 ในช่วงทดสอบนั้น&lt;/p&gt;
+&lt;p&gt;ถดถอยเชิงเส้นแยก Train จากข้อมูล CC ทั้ง 6 จุดในตาราง จุดละน้ำหนักเท่ากัน โดย Q เป็น kNm³/h และ P เป็น Active Power (MW) • Q21 = 0.17318644 P21 + 6.74101 และ Q22 = 0.17961899 P22 + 5.27843 ข้อมูลกระจุกที่โหลดต่ำและสูง ช่วงกลางเป็นค่าประมาณ&lt;/p&gt;
+&lt;p&gt;ใช้สมการช่วง subcritical ของโครงการ สมมติ bar บนภาพเป็น barg บวก 1.01325 ทั้งสองด้านก่อนคำนวณ ต้องตรวจฐานความดันจริงเพราะ PI Inlet ระบุ bara ใช้ค่าเฉลี่ยสองช่องแทนแรงดันต้นทาง ไม่แยกการสูญเสียใน Filter และ Heater&lt;/p&gt;
+&lt;p&gt;Q (kNm³/h) = 7.81 × k × (%เปิด/100) × √[0.83/1.0528 × Pout × (Pu − Pout)] โดยหัก ΔP ของ SSV ทีละตัว 2 ตัวด้วย (Q/43)² × 1.0528/(0.83 × P) แล้ววนซ้ำหา Pu สมมติวาล์วเหมือนกันและความสามารถไหลแปรตามระยะเปิด ปรับ k = 0.88096 จากปี 2020 จุดเดียว&lt;/p&gt;
+&lt;p&gt;หา Q อีกสายจากยอดรวมลบ Q สายที่ทราบ แล้วแก้สมการย้อนกลับ ผลเป็น % เปิดเทียบเท่า ต้องมีกราฟ KG ตามระยะเปิดและประวัติ Feedback ทั้งคู่หลายโหลดเพื่อยืนยัน ไม่ใช้ทำนายที่แรงดันต่ำหรือกำหนดลำดับการเปิด&lt;/p&gt;&lt;/section&gt;
+&lt;script&gt;
+function capacity(p,o,x){
+ p+=1.01325;o+=1.01325
+ let f=0
+ for(let i=0;i&lt;12;i++){
+ let u=p
+ for(let j=0;j&lt;2;j++)u-=(f/43)**2*1.0528/.83/u
+ f=7.81*Math.sqrt(.83/1.0528*o*(u-o))*x/100
+ }
+ return f
+}
+let k=1
+for(let i=0;i&lt;12;i++)k*=122.7/(capacity(63.75,36,61*k)+capacity(63.75,36,2*k))
+function solve(p,o,Q,x,g=k){
+ let r=Q-capacity(p,o,x*g),a=0,b=100
+ if(r&lt;0||r&gt;capacity(p,o,100*g))return [r,null]
+ for(let i=0;i&lt;40;i++){let m=(a+b)/2;if(capacity(p,o,m*g)&lt;r)a=m;else b=m}
+ return [r,b]
+}
+function flow(a,b){return .17318644*a+6.74100666+.17961899*b+5.27842886}
+const el=id=&gt;document.getElementById(id),pct=v=&gt;v===null?&#x27;—&#x27;:v.toFixed(1)+&#x27;%&#x27;
+function update(){
+ let [a,b,p,o,x,g]=[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;p&#x27;,&#x27;o&#x27;,&#x27;x&#x27;,&#x27;g&#x27;].map(id=&gt;el(id).valueAsNumber)
+ el(&#x27;delta&#x27;).textContent=g+&#x27;%&#x27;
+ el(&#x27;rows&#x27;).innerHTML=&#x27;&#x27;
+ if([...document.querySelectorAll(&#x27;input&#x27;)].some(t=&gt;(!t.value&amp;&amp;t.id!==&quot;meas&quot;)||!t.validity.valid)){el(&#x27;result&#x27;).textContent=&#x27;ตรวจช่วง C21 239–393 MW และ C22 239–397 MW รวมถึงความดันและ % เปิด&#x27;;return}
+ let Q=el(&quot;meas&quot;).value?el(&quot;meas&quot;).valueAsNumber:flow(a,b),gain=k*(1+g/100),[r,v]=solve(p,o,Q,x,gain)
+ el(&#x27;result&#x27;).innerHTML=(el(&#x27;meas&#x27;).value?&#x27;จาก Flow ที่กรอก &#x27;:&#x27;จากเส้นประมาณ CC รวม &#x27;)+Q.toFixed(2)+&#x27; kNm³/h • &#x27;+(Q*.895824).toFixed(2)+&#x27; MMSCFD&lt;br&gt;Flow อีกสาย &#x27;+r.toFixed(2)+&#x27; kNm³/h&lt;br&gt;&lt;strong&gt;&#x27;+(el(&#x27;line&#x27;).value===&#x27;RG12&#x27;?&#x27;RG11&#x27;:&#x27;RG12&#x27;)+&#x27; EST &#x27;+(v===null?&#x27;ไม่มีคำตอบที่เป็นไปได้&#x27;:pct(v))+&#x27;&lt;/strong&gt;&#x27;
+ for(let m of [239,244,250,275,300,325,350,375,383,387,393]){
+ let q=flow(m,m)
+ el(&#x27;rows&#x27;).innerHTML+=&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+m+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(q*.895824).toFixed(2)+&#x27;&lt;/td&gt;&#x27;+[2,74].map(z=&gt;&#x27;&lt;td&gt;&#x27;+pct(solve(p,o,q,z,gain)[1])+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;
+ }
+}
+el(&#x27;sample&#x27;).onclick=()=&gt;{for(const [id,v] of Object.entries({a:387,b:397,p:63.6,o:36.1,x:74,g:0,line:&#x27;RG12&#x27;,meas:151.2}))el(id).value=v;update()}
+document.addEventListener(&#x27;input&#x27;,e=&gt;{if([&#x27;a&#x27;,&#x27;b&#x27;].includes(e.target.id))el(&#x27;meas&#x27;).value=&#x27;&#x27;;update()});el(&#x27;sample&#x27;).click()
+&lt;/script&gt;&lt;/html&gt;"></iframe></section><section id="realtime" hidden><div id="liveHead" class="pi-head"><h1>Real Time</h1><b id="piCount"></b><span id="piStatus" role="status"></span><small id="piDeadline"></small><button type="button" hidden id="piLogout">Logout</button><button hidden id="piRefresh" type="button">↻ Refresh</button></div>
 <div class="panel" id="livePanel"><form id="piLogin" method="post" action="about:blank" hidden>
 <strong>EGAT Login · PI Server</strong>
 <input id="piUser" required autocomplete="username" placeholder="รหัสพนักงาน EGAT" aria-label="รหัสพนักงาน EGAT" maxlength="200">
@@ -1565,7 +1653,7 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  ${c1?'':t(684,176,'Gas Preheater × 2','c2-eq-text')}${t(c1?735:790,176,'Final Filter','c2-eq-text')}${t(861,b.live&&c1?171:176,c1?'MOV':'ESV','c2-eq-text')}
  ${badge(13,12,119,'C'+n+' INLET',b.tp,'TP'+n,'TP'+n)}
  ${badge(c1?(410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
- ${badge(543,12,120,'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
+ ${badge(543,12,120,b.live&&n===2?'RG11 OUTLET':'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
  <path d="M73 74V205${c1?'M470 74V140':'M252 74V205'}M603 74V205" class="c2-sense"/>
  <circle cx="73" cy="205" r="3" class="c2-tap"/><circle cx="${c1?470:252}" cy="${c1?140:205}" r="3" class="c2-tap"/><circle cx="603" cy="205" r="3" class="c2-tap"/>
  <path d="M22 341H48" class="c2-gas"/>${t(54,345,'Gas flow','c2-eq-text','start')}${t(1214,345,'Functional layout · not P&ID / SCADA','c2-eq-text','end')}
@@ -1908,7 +1996,7 @@ function createNativeStudy(){
  }
  function selectPage(n){const g=studyGroups[group],f=g.pages.find(x=>x[0]===n);if(!f)return;page=n;selections[group]=n;request++;$('studyPageTitle').textContent=f[1];$('studyPageCount').textContent='TOPIC '+String(n).padStart(2,'0')+' / 24';$('studyPrev').disabled=n===1;$('studyNext').disabled=n===24;$('studySourceDetails').open=false;$('studyText').textContent='';$('studyNav').querySelectorAll('[data-study-page]').forEach(b=>{const on=Number(b.dataset.studyPage)===n;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});v.search='';v.picked=null;if(n===17){v.q1=2*S.c1_bl;v.q2=2*S.c2_bl;v.picked={a:2,b:2,mode:'base'}}if(n===13)v.q1=2*S.c1_bl;if([7,8,11].includes(n))v.q2=120;if([16,18,19,21].includes(n))v.q2=2*S.c2_bl;if(n===14&&v.mode==='all')v.mode='base';controls();refresh()}
  function selectGroup(i){group=i;const g=studyGroups[i];$('studyGroupTitle').textContent=g.label;$('studyGroupSub').textContent=g.sub+' · '+g.pages.length+' หัวข้อ';$('studyNav').innerHTML=g.pages.map(([n,l])=>`<button type="button" role="tab" data-study-page="${n}" aria-selected="false"><small>${String(n).padStart(2,'0')}</small>${esc(l)}</button>`).join('');$('studyNav').querySelectorAll('[data-study-page]').forEach(b=>b.onclick=()=>selectPage(Number(b.dataset.studyPage)));selectPage(selections[i])}
- function switchTab(t){if(t==='study')t='study1';const m=/^study([1-5])$/.exec(t);for(const id of ['dashboard','realtime','pitag','study','settings'])$(id).hidden=id!==(m?'study':t);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));piChange();if(m)selectGroup(Number(m[1])-1);if(t==='dashboard'&&useObs)render();window.scrollTo(0,0)}
+ function switchTab(t){if(t==='study')t='study1';const m=/^study([1-5])$/.exec(t);for(const id of ['dashboard','realtime','ccrg','pitag','study','settings'])$(id).hidden=id!==(m?'study':t);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));piChange();if(m)selectGroup(Number(m[1])-1);if(t==='dashboard'&&useObs)render();window.scrollTo(0,0)}
  function move(d){const n=page+d;if(n<1||n>24)return;const i=studyGroups.findIndex(g=>g.pages.some(p=>p[0]===n));selections[i]=n;i===group?selectPage(n):switchTab('study'+(i+1))}
  async function source(){const n=page,id=++request;if(!$('studySourceDetails').open)return;$('studyText').textContent='กำลังโหลดข้อมูลอ้างอิง…';try{let d=cache.get(n);if(!d){const res=await fetch('study/rs55/page-'+String(n).padStart(2,'0')+'.json');if(!res.ok)throw Error('HTTP '+res.status);const raw=await res.json();d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.textBase64),c=>c.charCodeAt(0))));cache.set(n,d)}if(id!==request||n!==page)return;$('studyText').replaceChildren(...(d.texts||[]).map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}catch(e){if(id===request)$('studyText').textContent='เปิดข้อมูลอ้างอิงไม่สำเร็จ: '+e.message}}
  function init(){document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('studyPrev').onclick=()=>move(-1);$('studyNext').onclick=()=>move(1);$('studyPrint').onclick=()=>window.print();$('studySourceDetails').addEventListener('toggle',()=>{if($('studySourceDetails').open)source()})}
@@ -2006,7 +2094,9 @@ window.CHNModel={required,solve,calcReserve,flowNorm,coef,getSettings:()=>({...S
 const mwBase={11:230,12:230,10:240,21:383,22:383};
 // Test workbook Sheet1 F33, F22, F86, F75 (MMSCFD).
 const flowBase={11:60.96,12:65.52,21:67.9930416,22:67.1868};
-const piNames = {
+const ccPoints={"rg12": ["02EKD12CP001", "RG12 Outlet", "bar"], "tin": ["02EKG10CT001", "Inlet T", "\u00b0C"], "tr11": ["02EKD11CT001", "RG11 T", "\u00b0C"], "tr12": ["02EKD12CT001", "RG12 T", "\u00b0C"], "ap21": ["21MBY10CE901M", "C21 Active Power", "MW"], "pm21": ["21EKG60CP001", "C21 Meter P", "bar_A"], "tm21": ["21EKG60CT001", "C21 Meter T", "\u00b0C"], "dp21": ["21EKE30CP001", "C21 Final \u0394P", "bar"], "iv21": ["21EKG70CP001", "C21 After I-V", "bar"], "ap22": ["22MBY10CE901M", "C22 Active Power", "MW"], "pm22": ["22EKG60CP001", "C22 Meter P", "bar_A"], "tm22": ["22EKG60CT001", "C22 Meter T", "\u00b0C"], "dp22": ["22EKE30CP001", "C22 Final \u0394P", "bar"], "iv22": ["22EKG70CP001", "C22 After I-V", "bar"]};
+const ccTags=Object.fromEntries(Object.entries(ccPoints).map(([k,v])=>[k,"CHNC2."+v[0]+"XQ01"]));
+const piNames = {...ccTags,
  c1:'CHNC1.0EKG10CP001_XG01',c2:'CHNC2.02EKG10CP001XQ01',
  f1total:'CHNC1.0EKG60.FF001_XQ01',
  m11:'CHNC1.1MKA01.CE001P',m12:'CHNC1.2MKA01.CE001P',
@@ -2021,7 +2111,7 @@ const piNames = {
 const piFrame=parent!==window&&location.hash==='#fuel-pi';
 let piTimer,piJob,piRows={},piPort,piReply;
 const piTime=d=>new Date(d).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'});
-const piUnit=k=>k==='c2'?'bara':k[0]==='m'?'MW':k[0]==='f'?(k[1]==='1'?'Nm³/h':'kNm³/h'):'bar';
+const piUnit=k=>ccPoints[k]?.[2]|| (k==='c2'?'bara':k[0]==='m'?'MW':k[0]==='f'?(k[1]==='1'?'Nm³/h':'kNm³/h'):'bar');
 const piMaxAge=4*60*60*1000;
 let piAgeTimer;
 function piDraw(){
@@ -2036,7 +2126,7 @@ function piDraw(){
  if(Number.isFinite(next))piAgeTimer=setTimeout(piDraw,next);
  const read=(k,daily=false,r=piRows[piNames[k]])=>{
   const age=now-Date.parse(r?.timestamp);
-  if(!r?.good||typeof r.value!=='number'||!Number.isFinite(r.value)||!Number.isFinite(age)||age< -60000)return '—';
+  if(Math.abs(r?.value)>=1e9||!r?.good||typeof r.value!=='number'||!Number.isFinite(r.value)||!Number.isFinite(age)||age< -60000)return '—';
   // Sheet1 O42 (scf/Nm³) and S42 (MMSCFD per kNm³/h)
   const value=daily?r.value*37.326*24/(piUnit(k)==='kNm³/h'?1000:1000000):r.value;
   if(!Number.isFinite(value))return '—';
@@ -2110,12 +2200,15 @@ function piDraw(){
    }).join('')+'</g>';
  }).join('');
  const svg=plantHmiDiagram({live:true,reading:read('c'+n),outlet:read('rgOut2')},[],null,'',n);
+ const ccPanel=first?'':`<div style="padding:8px;background:#edf5f7;color:#123b50;font-size:14px"><b>C2 · Inlet T ${read('tin')}</b> <button class="pi-btn" onclick="document.querySelector('[data-tab=ccrg]').click()">CC / RG · ประมาณ % เปิด</button>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px">${[11,12].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>RG${n} Outlet</b><br>${read(n===11?'rgOut2':'rg12')} · ${read('tr'+n)}</div>`).join('')}</div>
+ <div style="text-align:center">↓ Common header ↓</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${[21,22].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>C${n} · Active ${read('ap'+n)}</b><br>Meter ${read('pm'+n)} · ${read('tm'+n)}<br>Final ΔP ${read('dp'+n)}<br>After I-V ${read('iv'+n)}</div>`).join('')}</div></div>`;
  const wide=svg.replaceAll('H923','H930').replace('</svg>',trains+steam+'</svg>');
- return '<div class="pi-block">'+header+(!first?'<div style="font-size:13px;padding:3px 8px;color:#15455c">C21 / C22 · Net Generation'+(warnings.length?'<strong style="color:#97460a"> · '+warnings.join(' / ')+' · ดู PI Tags และเวลาวัด</strong>':'')+'</div>':'')+wide+'</div>';
+ return '<div class="pi-block">'+header+(!first?'<div style="font-size:13px;padding:3px 8px;color:#15455c">C21 / C22 · Net Generation'+(warnings.length?'<strong style="color:#97460a"> · '+warnings.join(' / ')+' · ดู PI Tags และเวลาวัด</strong>':'')+'</div>':'')+wide+ccPanel+'</div>';
 
  }).join('');
  $('piCount').textContent=count+' / '+keys.length+' จุด';
- $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='rgOut2'?'C2 RG Outlet':k.startsWith('mTrain')?'CC Train Load '+k.slice(-2):k.startsWith('mNet')?'Net Generation S'+k.slice(-2):k.startsWith('mGross2')?'Gross ETAPRO '+k.slice(-2):k==='mGrid'?'CHN-C1 Grid Load':k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
+ $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(ccPoints[k]?ccPoints[k][1]:k==='rgOut2'?'RG11 Outlet':k.startsWith('mTrain')?'CC Train Load '+k.slice(-2):k.startsWith('mNet')?'Net Generation S'+k.slice(-2):k.startsWith('mGross2')?'Gross ETAPRO '+k.slice(-2):k==='mGrid'?'CHN-C1 Grid Load':k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
 }
 
@@ -2286,7 +2379,9 @@ $('piLogout').onclick=()=>{
  piPost('jdaLogout',{key},AbortSignal.timeout(15000)).catch(()=>{$('piStatus').textContent='ออกจากหน้านี้แล้ว แต่ยืนยันการยกเลิกสิทธิ์ฝั่งเซิร์ฟเวอร์ไม่ได้'});
 };
 async function piRead(signal){
- const key=piKey,r=await piPost('jdaRead',{key},signal);
+ const key=piKey;
+ const [r,extra]=await Promise.all([piPost('jdaRead',{key},signal),piPost('jdaTagValues',{key,names:Object.values(ccTags)},signal).catch(()=>null)]);
+ if(r.ok&&extra?.ok&&Array.isArray(extra.values))r.values.push(...extra.values.filter(row=>Object.values(ccTags).includes(row.name)));
  if(key!==piKey)return [];
  if(r.expired){piClear();$('piStatus').textContent='สิทธิ์หมดอายุ กรุณา Login อีกครั้ง';return []}
  if(!r.ok)throw Error();
@@ -2336,6 +2431,6 @@ if(piFrame){
  switchTab('realtime');
  });
  $('pitag').hidden=true;document.querySelector('[data-tab=pitag]').hidden=true;
-}else if(location.hash==='#pitag')switchTab('pitag');else if(location.hash==='#realtime')switchTab('realtime');
+}else if(location.hash==='#ccrg')switchTab('ccrg');else if(location.hash==='#pitag')switchTab('pitag');else if(location.hash==='#realtime')switchTab('realtime');
 setInterval(()=>{if(piActive()&&Object.keys(piRows).length)piDraw()},15000);
 </script></body></html>
