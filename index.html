@@ -1490,8 +1490,8 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  ${c1?'':heater(684,140)}${vessel(c1?735:790,140,true)}${valve(861,140,c1?'MOV':'SSV')}${c1?'':heater(684,270)}${vessel(c1?735:790,270,true)}${valve(861,270,c1?'MOV':'SSV')}
  ${c1?'':t(684,176,'Gas Preheater × 2','c2-eq-text')}${t(c1?735:790,176,'Final Filter','c2-eq-text')}${t(861,176,c1?'MOV':'ESV','c2-eq-text')}
  ${badge(13,12,119,'C'+n+' INLET',b.tp,'TP'+n,'TP'+n)}
- ${badge(c1?410:192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
- ${badge(543,12,120,'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
+ ${badge(c1?(b.compact?360:410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
+ ${badge(b.compact?490:543,12,120,'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
  <path d="M73 74V205${c1?'M470 74V140':'M252 74V205'}M603 74V205" class="c2-sense"/>
  <circle cx="73" cy="205" r="3" class="c2-tap"/><circle cx="${c1?470:252}" cy="${c1?140:205}" r="3" class="c2-tap"/><circle cx="603" cy="205" r="3" class="c2-tap"/>
  <path d="M22 341H48" class="c2-gas"/>${t(54,345,'Gas flow','c2-eq-text','start')}${t(1214,345,'Functional layout · not P&ID / SCADA','c2-eq-text','end')}
@@ -1981,9 +1981,9 @@ function piDraw(){
  const steam=n===1?`<g aria-label="HRSG11 and HRSG12 supply common ST10" font-family="Arial" text-anchor="middle">
   <rect x="1240" y="8" width="260" height="344" rx="10" fill="#edf6fb" stroke="#b3d0df"/>
   <text x="1370" y="36" style="font:bold 16px Arial;fill:#164668">STEAM CYCLE</text>
-  <path d="M1214 136H1252 M1214 266H1252" stroke="#a5662e" stroke-width="4"/>
-  <path d="M1350 136H1420V266H1350" fill="none" stroke="#2085a1" stroke-width="5"/>
-  ${[11,12].map((id,i)=>`<g transform="translate(1252 ${i?242:112})"><rect width="98" height="48" rx="7" fill="#fff4dd" stroke="#c98631"/><text x="49" y="30" style="font:bold 17px Arial;fill:#86490c">HRSG${id}</text></g>`).join('')}
+  <path d="M1214 140H1252 M1214 270H1252" stroke="#a5662e" stroke-width="4"/>
+  <path d="M1350 140H1420V270H1350" fill="none" stroke="#2085a1" stroke-width="5"/>
+  ${[11,12].map((id,i)=>`<g transform="translate(1252 ${i?246:116})"><rect width="98" height="48" rx="7" fill="#fff4dd" stroke="#c98631"/><text x="49" y="30" style="font:bold 17px Arial;fill:#86490c">HRSG${id}</text></g>`).join('')}
   <path d="M1412 146h16l-8 10zM1412 255h16l-8-10z" fill="#2085a1"/>
   <rect x="1345" y="158" width="147" height="86" rx="10" fill="#075b71"/>
   <text x="1418" y="183" style="font:bold 20px Arial;fill:white">ST10</text>
@@ -1992,18 +1992,18 @@ function piDraw(){
  </g>`:'';
  const trains=[n*10+1,n*10+2].map((g,i)=>{
   const data=[['Load',read('m'+g)],['FG Flow',read('f'+g)],['FG Flow',read('f'+g,true)],['NG Press',read('p'+g)]];
-  return '<g transform="translate(930 '+(i?207:79)+')"><rect width="284" height="119" rx="10" fill="#103955"/><text x="14" y="22" style="fill:#97e9dc;font:bold 18px Arial">GT'+g+'</text>'+
+  return '<g transform="translate(930 '+(i?210:80)+')"><rect width="284" height="120" rx="10" fill="#103955"/><text x="14" y="22" style="fill:#97e9dc;font:bold 18px Arial">GT'+g+'</text>'+
    data.map(([label,v],j)=>{
     const y=44+j*22,color=j===2?'#97e9dc':'white';
     return '<text x="14" y="'+y+'" style="fill:'+color+';font:16px Arial">'+label+'</text><text x="270" text-anchor="end" y="'+y+'" style="fill:'+color+';font:bold '+(v.length>15?14:16)+'px Arial">'+v+'</text>';
    }).join('')+'</g>';
  }).join('');
  let svg=plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n);
- const width=n===1?1508:1240;
- if(n===1)svg=svg.replace('width="1224" height="344"','width="1492" height="344"');
- const wide=svg.replace('0 0 1240 360','0 0 '+width+' 360').replace('</svg>',trains+steam+'</svg>');
- const supply=svg.replace('0 0 1240 360','0 0 925 360').replace('x="915" y="107"','x="770" y="107"').replace('x="1214" y="345"','x="915" y="345"').replace('TRAIN DISTRIBUTION · GT CONTROL','GT SUPPLY');
- const output='<svg style="max-width:'+(n===1?680:390)+'px;margin:auto" class="c2-hmi-svg" viewBox="'+(n===1?'920 0 588 360':'920 70 304 266')+'" role="img" aria-label="CHN-C'+n+' generation">'+trains+steam+'</svg>';
+ // Both blocks share the same scale. The GT and HRSG centerlines are y=140 and y=270.
+ svg=svg.replace('width="1224" height="344"','width="1492" height="344"').replaceAll('H923','H930');
+ const wide=svg.replace('0 0 1240 360','0 0 1508 360').replace('</svg>',trains+steam+'</svg>');
+ const supply=plantHmiDiagram({live:true,compact:true,reading:read('c'+n)},[],null,'',n).replace('0 0 1240 360','0 0 620 360').replace('x="1214" y="345"','x="610" y="345"');
+ const output=wide.replace('0 0 1508 360','618 76 890 258');
  return '<div class="pi-block">'+(combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>')+'<div class="pi-wide">'+wide+'</div><div class="pi-stack">'+supply+output+'</div></div>';
 
  }).join('');
