@@ -692,7 +692,7 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
 <small>จำการเข้าสู่ระบบบนอุปกรณ์นี้ 1 ชั่วโมง · หากใช้เครื่องร่วมกัน กรุณา Logout เมื่อใช้งานเสร็จ</small></form>
 <p>อ่านทุก 30 วินาที · MMSCFD ตาม Excel · Nm³/h × 0.000895824 · kNm³/h × 0.895824 · <b>*</b> = ค่า Good อายุเกิน 5 นาที ถึง 4 ชั่วโมง · — = เกิน 4 ชั่วโมง หรือไม่มีค่าที่ใช้ได้</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:600"><span style="color:#087443">● เดินเครื่อง &gt; 2 MW</span><span style="color:#59636e">● หยุดเครื่อง ≤ 2 MW</span><span style="color:#103955">● ไม่มีข้อมูล MW</span></div><div class="diagram" id="piDiagram"></div><details id="piBases"><summary>ฐาน 100% · MW และ MMSCFD ตามผลทดสอบ</summary>
-<b>MW</b> · C1 710 (GT11 230, GT12 230, ST10 240 รวมรายเครื่อง 700) · C2 766 (CC Train 21 และ 22 เครื่องละ 383)<br>
+<b>MW</b> · C1 710 (GT11 230, GT12 230, ST10 240 รวมรายเครื่อง 700) · C2 766 (Net Generation S21 และ S22 เครื่องละ 383)<br>
 <b>Flow · MMSCFD</b> · GT11 60.96 OC · GT12 65.52 OC · C1 126.00 CC Full Block<br>
 C21 67.99 CC · C22 67.19 OC · C2 135.18 จากผลรวมรายเครื่องต่างโหมด<br>
 C2 Grid ใช้ Net Generation S21 + S22 · Gross ใช้ UNIT GROSS LOAD จาก ETAPRO ทั้งสองเครื่อง<br>
@@ -1539,10 +1539,11 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  const vessel=(x,y,final=false)=>`<g transform="translate(${x} ${y})" class="c2-equipment"><rect x="-17" y="-25" width="34" height="50" rx="14" fill="${final?'#fff2c0':'#fce39a'}"/><path d="M-16 -10H16M-16 9H16M-13 8L3 -9M-5 9L11 -9M3 9L16 -4" stroke="#52677d"/><path d="M-7 25v5M7 25v5"/></g>`;
  const heater=(x,y)=>`<g transform="translate(${x} ${y})" class="c2-equipment"><rect x="-22" y="-19" width="44" height="38" rx="5" fill="#fff6e5"/><path d="M-18 6h5q3 0 3-6v-5q0-7 5-7t5 7v11q0 7 5 7t5-7V-5q0-7 5-7t5 7v6" stroke="#e07c30" stroke-width="2.6"/></g>`;
  const badge=(x,y,w,title,p,minId=null,clickId=null,sub='')=>{
- if(b.live){clickId=null;sub=minId==='TP'+n?'PI · '+(n===1?'PTT':'I-V'):'ไม่มี Tag'}
+ const liveOutlet=b.live&&n===2&&minId==='OUT2';
+ if(b.live){clickId=null;sub=liveOutlet?'PI · EKD11CP001':minId==='TP'+n?'PI · '+(n===1?'PTT':'I-V'):'ไม่มี Tag'}
  const min=minId?minPressureLabel(minPath,minId):'';
  const attrs=clickId?` role="button" tabindex="0" data-pressure-point="${clickId}" data-barg="${Number.isFinite(p)?p:''}" aria-label="${esc(title+' '+fmt(p,2)+' barg')}" aria-pressed="${selected===clickId}"`:'';
- return `<g class="c2-pressure${clickId?' c2-pressure-click':''}${selected===clickId?' c2-pressure-selected':''}"${attrs}><rect x="${x}" y="${y}" width="${w}" height="62" rx="6"/><rect class="c2-pressure-head" x="${x}" y="${y}" width="${w}" height="18" rx="5"/>${t(x+w/2,y+13,title,'c2-badge-title')}${t(x+w/2,y+35,b.live&&minId==='TP'+n?b.reading:Number.isFinite(p)?fmt(p,2)+' barg':'—','c2-badge-value')}${t(x+w/2,y+49,Number.isFinite(p)?fmt(p*S.psi_per_bar,0)+' psig':sub||'ยังไม่ยืนยัน','c2-badge-sub')}${min&&min!=='—'?t(x+w/2,y+59,(minId.startsWith('OUT')?'Set ':'Min ')+min+' barg','c2-badge-min'):''}</g>`;
+ return `<g class="c2-pressure${clickId?' c2-pressure-click':''}${selected===clickId?' c2-pressure-selected':''}"${attrs}><rect x="${x}" y="${y}" width="${w}" height="62" rx="6"/><rect class="c2-pressure-head" x="${x}" y="${y}" width="${w}" height="18" rx="5"/>${t(x+w/2,y+13,title,'c2-badge-title')}${t(x+w/2,y+35,liveOutlet?b.outlet:b.live&&minId==='TP'+n?b.reading:Number.isFinite(p)?fmt(p,2)+' barg':'—','c2-badge-value')}${t(x+w/2,y+49,Number.isFinite(p)?fmt(p*S.psi_per_bar,0)+' psig':sub||'ยังไม่ยืนยัน','c2-badge-sub')}${min&&min!=='—'?t(x+w/2,y+59,(minId.startsWith('OUT')?'Set ':'Min ')+min+' barg','c2-badge-min'):''}</g>`;
  };
  return `<svg class="c2-hmi-svg" viewBox="0 0 1240 360" role="group" aria-label="CHN-C${n} functional gas supply schematic with interactive GT controls">
  <title>CHN-C${n} · Fuel gas supply</title>
@@ -2014,7 +2015,7 @@ const piNames = {
  p21:'CHNC2.21MBP13EU010ZQ01',p22:'CHNC2.22MBP13EU010ZQ01',
  f11:'CHNC1.1EKG60.FF001_XQ01',f12:'CHNC1.2EKG60.FF001_XQ01',
  f21:'CHNC2.21EKG60FF001XQ01',f22:'CHNC2.22EKG60FF001XQ01',
- "mNet21": "CHNC2.21AQA01QB001DXQ01", "mNet22": "CHNC2.22AQA01QB001DXQ01", "mGross21": "CHNC2.21.PMDS.CJZ.PGP.A", "mGross22": "CHNC2.22.PMDS.CJZ.PGP.A", "mTrain21": "CHNC2.21CJA00DE110XQ01", "mTrain22": "CHNC2.22CJA00DE110XQ01"
+ "mNet21": "CHNC2.21AQA01QB001DXQ01", "mNet22": "CHNC2.22AQA01QB001DXQ01", "mGross21": "CHNC2.21.PMDS.CJZ.PGP.A", "mGross22": "CHNC2.22.PMDS.CJZ.PGP.A", "mTrain21": "CHNC2.21CJA00DE110XQ01", "mTrain22": "CHNC2.22CJA00DE110XQ01",rgOut2:"CHNC2.02EKD11CP001XQ01"
 };
 const piFrame=parent!==window&&location.hash==='#fuel-pi';
 let piTimer,piJob,piRows={},piPort,piReply;
@@ -2053,8 +2054,23 @@ function piDraw(){
  }:null;
  const single=k=>read(k)==='—'?null:piRows[piNames[k]];
  const first=n===1,cap=first?710:766,gasCap=first?126:flowBase[21]+flowBase[22];
- const grid=first?single('mGrid'):combine(['mNet21','mNet22']);
- const gross=first?(single('mGross')||combine(['m11','m12','m10'])):combine(['mGross21','mGross22']);
+ const warnings=[],blocked=new Set();
+ const fresh=r=>r&&now-Date.parse(r.timestamp)<=300000;
+ const conflict=(a,b)=>a&&b&&(a.value>2)!==(b.value>2);
+ let grossBlocked=false;
+ if(!first)for(const g of [21,22]){
+  const net=single('mNet'+g),gt=single('m'+g),eta=single('mGross'+g),train=single('mTrain'+g);
+  if(conflict(net,gt)||(net&&net.value>2&&!fresh(net)&&!fresh(gt))){
+   blocked.add(g);
+   warnings.push('C'+g+' · '+(conflict(net,gt)?'Net และ GT Load สถานะไม่ตรงกัน':'ไม่มีค่ายืนยัน MW ล่าสุด'));
+  }
+  if(conflict(eta,net)||conflict(eta,gt)||(eta&&eta.value>2&&!fresh(eta)&&!fresh(net)&&!fresh(gt))){
+   grossBlocked=true;warnings.push('C'+g+' · ตรวจสอบ Gross ETAPRO');
+  }
+  if(conflict(train,net))warnings.push('C'+g+' · CC Train Load สถานะต่างจาก Net');
+ }
+ const grid=first?single('mGrid'):blocked.size?null:combine(['mNet21','mNet22']);
+ const gross=first?(single('mGross')||combine(['m11','m12','m10'])):grossBlocked||blocked.size?null:combine(['mGross21','mGross22']);
  const sumFlow=combine(first?['f11','f12']:['f21','f22']);
  const pct=(r,base,factor=1)=>r?r.value*factor/base*100:null;
  const label=p=>p==null?'—':p.toFixed(1)+'%';
@@ -2078,26 +2094,27 @@ function piDraw(){
   <text x="1200" y="211" text-anchor="end" style="font:bold 18px Arial;fill:white">${read('m10')}</text>
  </g>`:'';
  const trains=[n*10+1,n*10+2].map((g,i)=>{
-  const power=first?'m'+g:'mTrain'+g;
+  const power=first?'m'+g:'mNet'+g;
+  const mw=blocked.has(g)?null:single(power);
   const data=[['FG Flow',read('f'+g)],['FG Flow',read('f'+g,true)],['NG Press',read('p'+g)]];
   return `<g transform="translate(930 ${i?225:95})">
-    <rect width="284" height="90" rx="9" fill="${unitFill(power)}" />
+    <rect width="284" height="90" rx="9" fill="${mw?unitFill(power):'#103955'}" />
     <text x="14" y="21" style="fill:#ffffff;font:bold 18px Arial">${first?'GT':'C'}${g}</text>
-    ${svgMeter(pct(single(power),mwBase[g]),72,18)}
+    ${svgMeter(pct(mw,mwBase[g]),72,18)}
     ${svgMeter(pct(single('f'+g),flowBase[g],first?0.000895824:0.895824),67,59,true)}
-    <text x="270" y="21" text-anchor="end" style="fill:white;font:bold 18px Arial">${read(power)}</text>`+
+    <text x="270" y="21" text-anchor="end" style="fill:white;font:bold 18px Arial">${blocked.has(g)?'ตรวจสอบ MW':read(power)}</text>`+
    data.map(([label,v],j)=>{
     const y=42+j*20,color=j===1?'#ffffff':'white';
     return '<text x="14" y="'+y+'" style="fill:'+color+';font:16px Arial">'+label+'</text><text x="270" text-anchor="end" y="'+y+'" style="fill:'+color+';font:bold '+(v.length>15?14:j===1?15:16)+'px Arial">'+v+'</text>';
    }).join('')+'</g>';
  }).join('');
- const svg=plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n);
+ const svg=plantHmiDiagram({live:true,reading:read('c'+n),outlet:read('rgOut2')},[],null,'',n);
  const wide=svg.replaceAll('H923','H930').replace('</svg>',trains+steam+'</svg>');
- return '<div class="pi-block">'+header+wide+'</div>';
+ return '<div class="pi-block">'+header+(!first?'<div style="font-size:13px;padding:3px 8px;color:#15455c">C21 / C22 · Net Generation'+(warnings.length?'<strong style="color:#97460a"> · '+warnings.join(' / ')+' · ดู PI Tags และเวลาวัด</strong>':'')+'</div>':'')+wide+'</div>';
 
  }).join('');
  $('piCount').textContent=count+' / '+keys.length+' จุด';
- $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k.startsWith('mTrain')?'CC Train Load '+k.slice(-2):k.startsWith('mNet')?'Net Generation S'+k.slice(-2):k.startsWith('mGross2')?'Gross ETAPRO '+k.slice(-2):k==='mGrid'?'CHN-C1 Grid Load':k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
+ $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='rgOut2'?'C2 RG Outlet':k.startsWith('mTrain')?'CC Train Load '+k.slice(-2):k.startsWith('mNet')?'Net Generation S'+k.slice(-2):k.startsWith('mGross2')?'Gross ETAPRO '+k.slice(-2):k==='mGrid'?'CHN-C1 Grid Load':k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
 }
 
