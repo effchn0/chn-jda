@@ -593,6 +593,11 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 @container (max-width:520px){
  #piDiagram .pressure-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+#piDiagram .pi-kks,#piDiagram .block-head small.pi-kks{display:block;font:500 clamp(10px,.83cqw,12px)/1.25 monospace;color:#40647a;white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-transform:none}
+#piDiagram .block-head small.pi-kks{color:#cae5f6}
+#piDiagram .rs-inlets .pi-kks{font-size:10px;text-align:right}
+#piDiagram .pi-copy{display:block;font:600 11px/1.25 system-ui;color:#9a4704}
+#piDiagram .block-head .pi-copy{color:#ffdf8d}
 #piDiagram .rs-inlets{font-size:14px;color:#164668;padding:3px 4px}
 #piDiagram .rs-inlets span{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
 #piDiagram .rs-inlets b{font-size:14px;color:#036856}
@@ -1633,10 +1638,10 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  const heater=(x,y)=>`<g transform="translate(${x} ${y})" class="c2-equipment"><rect x="-22" y="-19" width="44" height="38" rx="5" fill="#fff6e5"/><path d="M-18 6h5q3 0 3-6v-5q0-7 5-7t5 7v11q0 7 5 7t5-7V-5q0-7 5-7t5 7v6" stroke="#e07c30" stroke-width="2.6"/></g>`;
  const badge=(x,y,w,title,p,minId=null,clickId=null,sub='')=>{
  const liveOutlet=b.live&&n===2&&minId==='OUT2';
- if(b.live){clickId=null;sub=liveOutlet?'PI · EKD11CP001':minId==='TP'+n?'PI · '+(n===1?'PTT':'I-V'):'ไม่มี Tag'}
+ if(b.live){clickId=null;sub=liveOutlet?b.outletKks:minId==='TP'+n?b.inletKks:'ไม่มี Tag'}
  const min=minId?minPressureLabel(minPath,minId):'';
  const attrs=clickId?` role="button" tabindex="0" data-pressure-point="${clickId}" data-barg="${Number.isFinite(p)?p:''}" aria-label="${esc(title+' '+fmt(p,2)+' barg')}" aria-pressed="${selected===clickId}"`:'';
- return `<g class="c2-pressure${clickId?' c2-pressure-click':''}${selected===clickId?' c2-pressure-selected':''}"${attrs}><rect x="${x}" y="${y}" width="${w}" height="62" rx="6"/><rect class="c2-pressure-head" x="${x}" y="${y}" width="${w}" height="18" rx="5"/>${t(x+w/2,y+13,title,'c2-badge-title')}${t(x+w/2,y+35,liveOutlet?b.outlet:b.live&&minId==='TP'+n?b.reading:Number.isFinite(p)?fmt(p,2)+' barg':'—','c2-badge-value')}${t(x+w/2,y+49,Number.isFinite(p)?fmt(p*S.psi_per_bar,0)+' psig':sub||'ยังไม่ยืนยัน','c2-badge-sub')}${min&&min!=='—'?t(x+w/2,y+59,(minId.startsWith('OUT')?'Set ':'Min ')+min+' barg','c2-badge-min'):''}</g>`;
+ return `<g class="c2-pressure${clickId?' c2-pressure-click':''}${selected===clickId?' c2-pressure-selected':''}"${attrs}><rect x="${x}" y="${y}" width="${w}" height="62" rx="6"/><rect class="c2-pressure-head" x="${x}" y="${y}" width="${w}" height="18" rx="5"/>${t(x+w/2,y+13,title,'c2-badge-title')}${t(x+w/2,y+35,liveOutlet?b.outlet:b.live&&minId==='TP'+n?b.reading:Number.isFinite(p)?fmt(p,2)+' barg':'—','c2-badge-value')}${t(x+w/2,y+49,Number.isFinite(p)?fmt(p*S.psi_per_bar,0)+' psig':sub||'ยังไม่ยืนยัน','c2-badge-sub')}${b.borrowed&&minId==='TP1'?t(x+w/2,y+59,'ใช้ค่าจาก C2','c2-badge-min'):min&&min!=='—'?t(x+w/2,y+59,(minId.startsWith('OUT')?'Set ':'Min ')+min+' barg','c2-badge-min'):''}</g>`;
  };
  return `<svg class="c2-hmi-svg" viewBox="0 0 1240 360" role="group" aria-label="CHN-C${n} functional gas supply schematic with interactive GT controls">
  <title>CHN-C${n} · Fuel gas supply</title>
@@ -1656,10 +1661,10 @@ function plantHmiDiagram(b,flows,minPath,selected,n){
  ${c1?'':heater(684,140)}${vessel(c1?735:790,140,true)}${valve(861,140,c1?'MOV':'SSV')}${c1?'':heater(684,270)}${vessel(c1?735:790,270,true)}${valve(861,270,c1?'MOV':'SSV')}
  ${c1?'':t(684,176,'Gas Preheater × 2','c2-eq-text')}${t(c1?735:790,176,'Final Filter','c2-eq-text')}${t(861,b.live&&c1?171:176,c1?'MOV':'ESV','c2-eq-text')}
  ${badge(13,12,119,'C'+n+' INLET',b.tp,'TP'+n,'TP'+n)}
- ${badge(c1?(410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
+ ${b.live?'':badge(c1?(410):192,12,120,'RG INLET',b.rg,'RG_C'+n,'RG_C'+n)}
  ${badge(543,12,120,b.live&&n===2?'RG11 OUTLET':'RG OUTLET / HEADER',b.out,'OUT'+n,null,'Setpoint ไม่ยืนยัน')}
- <path d="M73 74V205${c1?'M470 74V140':'M252 74V205'}M603 74V205" class="c2-sense"/>
- <circle cx="73" cy="205" r="3" class="c2-tap"/><circle cx="${c1?470:252}" cy="${c1?140:205}" r="3" class="c2-tap"/><circle cx="603" cy="205" r="3" class="c2-tap"/>
+ <path d="M73 74V205${b.live?'':c1?'M470 74V140':'M252 74V205'}M603 74V205" class="c2-sense"/>
+ <circle cx="73" cy="205" r="3" class="c2-tap"/>${b.live?'':'<circle cx="'+(c1?470:252)+'" cy="'+(c1?140:205)+'" r="3" class="c2-tap"/>'}<circle cx="603" cy="205" r="3" class="c2-tap"/>
  <path d="M22 341H48" class="c2-gas"/>${t(54,345,'Gas flow','c2-eq-text','start')}${t(1214,345,'Functional layout · not P&ID / SCADA','c2-eq-text','end')}
  </svg>`;
 }
@@ -2187,11 +2192,17 @@ function piDraw(){
   if(!Number.isFinite(value))return '—';
   return value.toLocaleString('en-US',{minimumFractionDigits:daily?2:0,maximumFractionDigits:2})+(age>300000?'*':'')+' '+(daily?'MMSCFD':piUnit(k));
  };
+ const kks=k=>piNames[k].split('.').slice(1).join('.');
+ const source=(...ks)=>`<small class="pi-kks" title="${ks.map(k=>piNames[k]).join(' + ')}">${ks.map(kks).join(' + ')}</small>`;
+ const value=k=>read(k)+source(k);
+ const fromC2=read('c1')==='—'&&read('c2')!=='—';
+ const inletKey=n=>n===1&&fromC2?'c2':'c'+n;
+ const inlet=n=>value(inletKey(n))+`<em class="pi-copy">${n===1&&fromC2?'ใช้ค่าจาก C2':''}</em>`;
  const keys=Object.keys(piNames),count=keys.filter(k=>read(k)!=='—').length;
  const chain=['A18 Platform','GRF Inlet','GRF Outlet','CHANA MR Inlet','CHANA MR Outlet','CHANA RS'].map((v,i)=>
   (i?'<div class="pipe-link">'+['','Offshore','GRF PCV','1 km','MR PCV','7.8 km'][i]+equipmentIcon(i===2||i===4?'regulator':'pipe')+'<i></i></div>':'')+
   '<div class="pnode">'+equipmentIcon(i===0?'offshore':i===3||i===4?'meter':'station')+'<b>'+v+'</b>'+(i===5?
-   '<div class="rs-inlets"><span>Inlet C1 <b>'+read('c1')+'</b></span><span>Inlet C2 <b>'+read('c2')+'</b></span></div>':
+   '<div class="rs-inlets"><span>Inlet C1 <b>'+inlet(1)+'</b></span><span>Inlet C2 <b>'+inlet(2)+'</b></span></div>':
    '<strong>—</strong>')+'</div>').join('');
  const diagramMarkup='<div class="pressure-chain">'+chain+'</div>'+[1,2].map(n=>{
  const combine=ks=>ks.every(k=>read(k)!=='—')?{
@@ -2222,14 +2233,14 @@ function piDraw(){
  const label=p=>p==null?'—':p.toFixed(1)+'%';
  const width=p=>Math.min(100,Math.max(0,p||0));
  const meter=(p,gas=false)=>`<span style="visibility:${p==null?'hidden':'visible'}" class="load-meter${gas?' gas':''}${p>100?' over':''}"><i><b style="width:${width(p)}%"></b></i>${label(p)}</span>`;
- const flowCard=(title,r)=>`<div class="flow"><small>${title}</small>${read(first?'f11':'f21',true,r)}<small>${read(first?'f11':'f21',false,r)}</small>${meter(pct(r,gasCap,first?0.000895824:0.895824),true)}</div>`;
+ const flowCard=(title,r,...ks)=>`<div class="flow"><small>${title}</small>${read(first?'f11':'f21',true,r)}<small>${read(first?'f11':'f21',false,r)}</small>${meter(pct(r,gasCap,first?0.000895824:0.895824),true)}${source(...ks)}</div>`;
  const header=`<div class="block-head ${first?'':'second'}">
    <b>CHN-C${n}</b>
-   <div><small>Inlet · ${first?'PTT':'I-V'}</small>${read('c'+n)}</div>
-   <div class="grid-load"><small>${first?'Grid Load':'Grid · Σ Net'}</small>${read('mGrid',false,grid)}${meter(pct(grid,cap))}</div>
-   <div><small>${first?(single('mGross')?'Gross Load':'Gross · คำนวณ'):'Gross · Σ ETAPRO'}</small>${read('mGross',false,gross)}${meter(pct(gross,cap))}</div>
-   ${flowCard(first?'GT11 + GT12':'C21 + C22',sumFlow)}
-   ${first?flowCard('C1 Total · PI Tag',single('f1total')):''}
+   <div><small>Inlet · ${first?'PTT':'I-V'}</small>${inlet(n)}</div>
+   <div class="grid-load"><small>${first?'Grid Load':'Grid · Σ Net'}</small>${read('mGrid',false,grid)}${meter(pct(grid,cap))}${first?source('mGrid'):source('mNet21','mNet22')}</div>
+   <div><small>${first?(single('mGross')?'Gross Load':'Gross · คำนวณ'):'Gross · Σ ETAPRO'}</small>${read('mGross',false,gross)}${meter(pct(gross,cap))}${first?(single('mGross')||!gross?source('mGross'):source('m11','m12','m10')):source('mGross21','mGross22')}</div>
+   ${flowCard(first?'GT11 + GT12':'C2 Total · Σ C21 + C22',sumFlow,'f'+(10*n+1),'f'+(10*n+2))}
+   ${first?flowCard('C1 Total · PI Tag',single('f1total'),'f1total'):''}
  </div>`;
  const svgMeter=(p,x,y,gas=false)=>`<g visibility="${p==null?'hidden':'visible'}" transform="translate(${x} ${y})"><rect width="56" height="6" rx="3" fill="#092839" opacity=".65"/><rect width="${width(p)*.56}" height="6" rx="3" fill="${p>100?'#ffd079':gas?'#8fe8ff':'#a8ffcd'}"/><text x="28" y="-2" text-anchor="middle" style="fill:white;font:bold 12px Arial">${label(p)}</text></g>`;
  const unitFill=k=>read(k)==='—'?'#103955':piRows[piNames[k]].value>2?'#087443':'#59636e';
@@ -2237,27 +2248,30 @@ function piDraw(){
   <rect x="930" y="189" width="284" height="32" rx="7" fill="${unitFill('m10')}" />
   ${svgMeter(pct(single('m10'),mwBase[10]),1002,208)}
   <text x="944" y="211"  style="font:bold 18px Arial;fill:white">ST10</text>
-  <text x="1200" y="211" text-anchor="end" style="font:bold 18px Arial;fill:white">${read('m10')}</text>
+  <text x="1200" y="204" text-anchor="end" style="font:bold 15px Arial;fill:white">${read('m10')}</text>
+  <text x="1200" y="217" text-anchor="end" style="font:11px monospace;fill:#e1f4ff">${kks('m10')}</text>
  </g>`:'';
  const trains=[n*10+1,n*10+2].map((g,i)=>{
   const power=first?'m'+g:'mNet'+g;
   const mw=blocked.has(g)?null:single(power);
-  const data=[['FG Flow',read('f'+g)],['FG Flow',read('f'+g,true)],['NG Press',read('p'+g)]];
+  const tagLine=(k,y)=>`<text x="273" y="${y}" text-anchor="end" style="font:11px monospace;fill:#d7efff">${kks(k)}</text>`;
+  const trainValue=(v,y)=>`<text x="273" y="${y}" text-anchor="end" style="fill:white;font:bold 14px Arial">${v}</text>`;
   return `<g transform="translate(930 ${i?225:95})">
     <rect width="284" height="90" rx="9" fill="${mw?unitFill(power):'#103955'}" />
-    <text x="14" y="21" style="fill:#ffffff;font:bold 18px Arial">${first?'GT':'C'}${g}</text>
-    ${svgMeter(pct(mw,mwBase[g]),72,18)}
-    ${svgMeter(pct(single('f'+g),flowBase[g],first?0.000895824:0.895824),67,59,true)}
-    <text x="270" y="21" text-anchor="end" style="fill:white;font:bold 18px Arial">${blocked.has(g)?'ตรวจสอบ MW':read(power)}</text>`+
-   data.map(([label,v],j)=>{
-    const y=42+j*20,color=j===1?'#ffffff':'white';
-    return '<text x="14" y="'+y+'" style="fill:'+color+';font:16px Arial">'+label+'</text><text x="270" text-anchor="end" y="'+y+'" style="fill:'+color+';font:bold '+(v.length>15?14:j===1?15:16)+'px Arial">'+v+'</text>';
-   }).join('')+'</g>';
+    <text x="10" y="21" style="fill:#ffffff;font:bold 17px Arial">${first?'GT':'C'}${g}</text>
+    ${svgMeter(pct(mw,mwBase[g]),66,18)}
+    ${trainValue(blocked.has(g)?'ตรวจสอบ MW':read(power),15)}${tagLine(power,26)}
+    <text x="10" y="48" style="fill:white;font:14px Arial">FG Flow</text>
+    ${svgMeter(pct(single('f'+g),flowBase[g],first?0.000895824:0.895824),69,48,true)}
+    ${trainValue(read('f'+g),39)}${trainValue(read('f'+g,true),53)}${tagLine('f'+g,64)}
+    <text x="10" y="78" style="fill:white;font:14px Arial">NG Press</text>
+    ${trainValue(read('p'+g),77)}${tagLine('p'+g,88)}
+   </g>`;
  }).join('');
- const svg=plantHmiDiagram({live:true,reading:read('c'+n),outlet:read('rgOut2')},[],null,'',n);
- const ccPanel=first?'':`<div style="padding:8px;background:#edf5f7;color:#123b50;font-size:14px"><b>C2 · Inlet T ${read('tin')}</b> <button class="pi-btn" onclick="document.querySelector('[data-tab=ccrg]').click()">CC / RG · ประมาณ % เปิด</button>
- <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px">${[11,12].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>RG${n} Outlet</b><br>${read(n===11?'rgOut2':'rg12')} · ${read('tr'+n)}</div>`).join('')}</div>
- <div style="text-align:center">↓ Common header ↓</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${[21,22].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>C${n} · Active ${read('ap'+n)}</b><br>Meter ${read('pm'+n)} · ${read('tm'+n)}<br>Final ΔP ${read('dp'+n)}<br>After I-V ${read('iv'+n)}</div>`).join('')}</div></div>`;
+ const svg=plantHmiDiagram({live:true,reading:read(inletKey(n)),inletKks:kks(inletKey(n)),borrowed:first&&fromC2,outlet:read('rgOut2'),outletKks:kks('rgOut2')},[],null,'',n);
+ const ccPanel=first?'':`<div style="padding:8px;background:#edf5f7;color:#123b50;font-size:14px"><b>C2 · Inlet T ${value('tin')}</b> <button class="pi-btn" onclick="document.querySelector('[data-tab=ccrg]').click()">CC / RG · ประมาณ % เปิด</button>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px">${[11,12].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>RG${n} Outlet</b><br>${value(n===11?'rgOut2':'rg12')} ${value('tr'+n)}</div>`).join('')}</div>
+ <div style="text-align:center">↓ Common header ↓</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${[21,22].map(n=>`<div style="background:white;border-radius:7px;padding:8px"><b>C${n} · Active ${value('ap'+n)}</b><br>Meter ${value('pm'+n)} ${value('tm'+n)}<br>Final ΔP ${value('dp'+n)}<br>After I-V ${value('iv'+n)}</div>`).join('')}</div></div>`;
  const wide=svg.replaceAll('H923','H930').replace('</svg>',trains+steam+'</svg>');
  return '<div class="pi-block">'+header+(!first?'<div style="font-size:13px;padding:3px 8px;color:#15455c">C21 / C22 · Net Generation'+(warnings.length?'<strong style="color:#97460a"> · '+warnings.join(' / ')+' · ดู PI Tags และเวลาวัด</strong>':'')+'</div>':'')+wide+ccPanel+'</div>';
 
