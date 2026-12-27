@@ -572,8 +572,29 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #pngSave{margin-left:auto;padding:7px 12px;background:#11664f;color:white;text-decoration:none;border-radius:7px}
 #pngSave[hidden]{display:none}
 
-#realtime{min-width:0}#realtime .pi-scroll{overflow:auto}#piDiagram .pi-scroll .c2-hmi-svg{display:block;width:100%;min-width:830px;height:auto}
-#piDiagram .pressure-chain{overflow:auto;display:grid;grid-template-columns:repeat(5,minmax(115px,1fr) minmax(68px,.65fr)) minmax(185px,1.35fr)}
+#realtime{min-width:0}#realtime .pi-scroll{overflow:auto}#piDiagram{container-type:inline-size;width:100%;min-width:0;overflow:visible}
+#piDiagram .pi-block{width:100%;min-width:0;border:1px solid #aec8d9;background:#f3f8fc;border-radius:10px;margin:10px 0;box-sizing:border-box}
+#piDiagram .pi-block :is(h3,.pi-combined){margin:0;border-radius:9px 9px 0 0;overflow-wrap:anywhere}
+#piDiagram .pi-block svg.c2-hmi-svg{display:block;width:100%;min-width:0;max-width:100%;height:auto;overflow:hidden}
+#piDiagram .pi-block .pi-stack{display:none}
+#piDiagram .pressure-chain{overflow:visible;display:grid;grid-template-columns:repeat(5,minmax(0,1fr) minmax(0,.55fr)) minmax(165px,1.5fr);gap:3px}
+#piDiagram .pressure-chain>*{min-width:0;overflow-wrap:anywhere}
+#piDiagram .pressure-chain .eq-icon{max-width:100%}
+@container (max-width:950px){
+ #piDiagram .pi-block .pi-wide{display:none}
+ #piDiagram .pi-block .pi-stack{display:block}
+ #piDiagram .pressure-chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #piDiagram .pressure-chain .pipe-link{display:none}
+ #piDiagram .pressure-chain .pnode{padding:4px 2px}
+ #piDiagram .rs-inlets span{flex-wrap:wrap;justify-content:center;gap:0 5px;white-space:normal}
+ #piDiagram .pi-block .pi-combined{grid-template-columns:1fr 1fr;font-size:13px}
+ #piDiagram .pi-block .pi-combined div{grid-column:1/-1;grid-row:1}
+}
+@container (max-width:520px){
+ #piDiagram .pressure-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #piDiagram .pi-block .pi-combined{padding:8px;gap:5px}
+ #piDiagram .pi-block .pi-combined span{font-size:12px}
+}
 #piDiagram .rs-inlets{font-size:14px;color:#164668;padding:3px 4px}
 #piDiagram .rs-inlets span{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
 #piDiagram .rs-inlets b{font-size:14px;color:#036856}
@@ -583,7 +604,7 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #piDiagram .pi-combined strong{display:block;color:#97e9dc;font-size:28px}
 #piDiagram .pi-combined small{color:#ceedff;font-size:12px}
 #piDiagram .pi-combined span:last-child{text-align:right}
-#piDiagram .pi-combined+.pi-scroll .c2-hmi-svg{min-width:1040px}
+
 @media(max-width:760px){#piDiagram .pi-combined{grid-template-columns:1fr 1fr;font-size:13px}#piDiagram .pi-combined div{grid-column:1/-1;grid-row:1}}
 #piDiagram .pnode{cursor:default}#piDiagram h3{background:#123f60;color:white;padding:7px 12px;border-radius:7px;margin:10px 0 0;font-size:15px}
 #realtime .pi-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
@@ -594,7 +615,7 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #realtime [hidden]{display:none!important}
 @media(max-width:620px){#piLogin>*{width:100%!important}}
 #realtime summary{cursor:pointer;font-weight:bold;padding:10px 0}
-#realtime table{white-space:nowrap;width:100%}
+#realtime table{white-space:normal;width:100%;min-width:0;table-layout:fixed}#realtime table :is(td,th){white-space:normal;overflow-wrap:anywhere;padding:5px 3px}
 main:has(#realtime:not([hidden])) > .status{display:none}</style></head><body><header><div class="brand-group"><button id="sidebarToggle" type="button" aria-label="ย่อเมนูด้านซ้าย" aria-expanded="true" aria-controls="sidebarNav" title="ย่อ / ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-12-3 4 3 4"/></svg></button><div class="brand-name"><small>GAS PIPELINE · REGULATOR · LINEPACK</small><strong>JDA Gas Insight • CHN</strong></div></div><div class="actions"><button id="sourceBtn">Google Sheets</button><button id="syncBtn">รีเฟรชข้อมูล</button></div></header><div class="layout" id="appLayout"><aside id="sidebarNav"><nav aria-label="เมนู"><small class="nav-caption">PIPELINE ANALYSIS</small><button class="active" data-tab="dashboard" aria-label="Pipeline Dashboard" title="Pipeline Dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-copy">Pipeline Dashboard<span>Pressure simulation &amp; GT</span></span></button><button data-tab="realtime" aria-label="Real Time" title="Real Time"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span class="nav-copy">Real Time<span>PI Server · Live</span></span></button><small class="nav-caption study-caption">ENGINEERING STUDY · RS55</small><button data-tab="study1" class="study-group-btn" title="ระบบจ่ายก๊าซ" aria-label="ระบบจ่ายก๊าซ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h6m6 0h6M9 7l6 5-6 5V7z"/><circle cx="5" cy="12" r="2"/></svg><span class="nav-copy">ระบบจ่ายก๊าซ<span>Overview & Gas Supply</span></span></button><button data-tab="study2" class="study-group-btn" title="อุปกรณ์และ Protection" aria-label="อุปกรณ์และ Protection"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3z"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-copy">อุปกรณ์และ Protection<span>Design & Protection</span></span></button><button data-tab="study3" class="study-group-btn" title="Linepack" aria-label="Linepack"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM1 10h3m16 0h3M1 14h3m16 0h3"/><path d="M8 7v10m8-10v10"/></svg><span class="nav-copy">Linepack<span>Gas Reserve & Fuel Changeover</span></span></button><button data-tab="study4" class="study-group-btn" title="Capacity C1 / C2" aria-label="Capacity C1 / C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 16V9h4v7m3 0V5h4v11m3 0v-5h2v5"/></svg><span class="nav-copy">Capacity C1 / C2<span>Regulator & Operating Cases</span></span></button><button data-tab="study5" class="study-group-btn" title="RS 55 barg" aria-label="RS 55 barg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0H3zM12 17l5-7M5 12l2 1m5-5v2m7 2-2 1"/></svg><span class="nav-copy">RS 55 barg<span>Sensitivity & Summary</span></span></button><button data-tab="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.5" fill="white"/><circle cx="16" cy="12" r="2.5" fill="white"/><circle cx="10" cy="18" r="2.5" fill="white"/></svg><span class="nav-copy">Settings<span>Parameters &amp; Google Sheets</span></span></button></nav></aside><main><div class="status"><span id="connection">Simulation · Rev.03 baseline (offline)</span><span id="stamp"></span></div>
 <section id="realtime" hidden><div class="pi-head"><h1>Real Time</h1><b id="piCount"></b><span id="piStatus" role="status"></span><small id="piDeadline"></small><button type="button" hidden id="piLogout">Logout</button><button hidden id="piRefresh" type="button">↻ Refresh</button></div>
 <div class="panel"><form id="piLogin" method="post" action="about:blank" hidden>
@@ -1943,7 +1964,6 @@ function piDraw(){
   return value.toLocaleString('en-US',{minimumFractionDigits:daily?2:0,maximumFractionDigits:2})+(age>300000?'*':'')+' '+(daily?'MMSCFD':piUnit(k));
  };
  const keys=Object.keys(piNames),count=keys.filter(k=>read(k)!=='—').length;
- const offsets=Array.from($('piDiagram').querySelectorAll('.pi-scroll,.pressure-chain'),x=>x.scrollLeft);
  const chain=['A18 Platform','GRF Inlet','GRF Outlet','CHANA MR Inlet','CHANA MR Outlet','CHANA RS'].map((v,i)=>
   (i?'<div class="pipe-link">'+['','Offshore','GRF PCV','1 km','MR PCV','7.8 km'][i]+equipmentIcon(i===2||i===4?'regulator':'pipe')+'<i></i></div>':'')+
   '<div class="pnode">'+equipmentIcon(i===0?'offshore':i===3||i===4?'meter':'station')+'<b>'+v+'</b>'+(i===5?
@@ -1979,10 +1999,14 @@ function piDraw(){
    }).join('')+'</g>';
  }).join('');
  let svg=plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n);
- if(n===1)svg=svg.replace('0 0 1240 360','0 0 1508 360');
- return (combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>')+'<div class="pi-scroll">'+svg.replace('</svg>',trains+steam+'</svg>')+'</div>' 
+ const width=n===1?1508:1240;
+ if(n===1)svg=svg.replace('width="1224" height="344"','width="1492" height="344"');
+ const wide=svg.replace('0 0 1240 360','0 0 '+width+' 360').replace('</svg>',trains+steam+'</svg>');
+ const supply=svg.replace('0 0 1240 360','0 0 925 360').replace('x="915" y="107"','x="770" y="107"').replace('x="1214" y="345"','x="915" y="345"').replace('TRAIN DISTRIBUTION · GT CONTROL','GT SUPPLY');
+ const output='<svg style="max-width:'+(n===1?680:390)+'px;margin:auto" class="c2-hmi-svg" viewBox="'+(n===1?'920 0 588 360':'920 70 304 266')+'" role="img" aria-label="CHN-C'+n+' generation">'+trains+steam+'</svg>';
+ return '<div class="pi-block">'+(combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>')+'<div class="pi-wide">'+wide+'</div><div class="pi-stack">'+supply+output+'</div></div>';
+
  }).join('');
- $('piDiagram').querySelectorAll('.pi-scroll,.pressure-chain').forEach((x,i)=>x.scrollLeft=offsets[i]||0);
  $('piCount').textContent=count+' / '+keys.length+' จุด';
  $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
