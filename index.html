@@ -625,6 +625,7 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
 .pi-tag-table .pi-value{font-size:14px;font-weight:850;color:#1f6d62;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pi-tag-table .pi-bad{color:#b84a4a}
 .pi-tag-table .pi-stale{color:#a66d15}
+#pitag .pi-tag-table td.pi-aged{color:#636971;background:#f1f2f4}
 .pi-tag-table .pi-quality{font-size:10px;white-space:nowrap}
 .pi-tag-table .pi-unit{font-size:11px;font-weight:800;color:#436d81}
 .pi-tag-table .pi-kks{font-size:11px;font-weight:700;color:#4f7b99;white-space:nowrap}
@@ -671,7 +672,7 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
 <section id="pitag" hidden>
 <div id="tagHead" class="pi-head"><h1>PI Tag Explorer</h1></div>
 <div class="panel" id="tagPanel"><div id="tagExplorer" hidden>
-<div class="tag-actions"><span>CHN · PI Web API &nbsp; · &nbsp; * อายุเกิน 5 นาที &nbsp; · &nbsp; ซ่อนค่าเกิน 4 ชั่วโมง</span><button class="pi-btn pi-primary" id="piTagRefresh">↻ Refresh Values</button></div>
+<div class="tag-actions"><span>CHN · PI Web API &nbsp; · &nbsp; * อายุเกิน 5 นาที &nbsp; · &nbsp; สีเทา = อายุเกิน 4 ชั่วโมง</span><button class="pi-btn pi-primary" id="piTagRefresh">↻ Refresh Values</button></div>
   <div class="pi-filters">
     <label>ค้นหา Tag, Description, KKS <input type="search" id="piTagSearch" placeholder="เช่น 21MBA26, turbine, temperature" autocomplete="off"></label>
     <label>Unit <select id="piTagUnit"><option value="all">All Units</option><option value="C1">C1</option><option value="C21">C21</option><option value="C22">C22</option><option value="C2 Shared">C2 Shared</option></select></label>
@@ -679,7 +680,7 @@ main:has(#realtime:not([hidden]),#pitag:not([hidden])) > .status{display:none}.p
   </div>
   <div class="pi-toolbar"><div><strong id="piTagCount">— Tags</strong> <span id="piTagUpdated" class="pi-muted"></span></div><div id="piTagStatus" class="pi-muted" role="status">กำลังตรวจ Catalog…</div></div>
   <div id="tagScroll" class="pi-table-scroll">
-    <table class="pi-tag-table" aria-label="รายการ PI Tags"><thead><tr><th>#</th><th>Unit / KKS</th><th>PI Tag Name</th><th>Description</th><th>Value (Live)</th><th>Unit</th><th>Quality / Time</th></tr></thead><tbody id="piTagTableBody"><tr><td colspan="7">กำลังโหลด…</td></tr></tbody></table>
+    <table class="pi-tag-table" aria-label="รายการ PI Tags"><thead><tr><th>#</th><th>Unit / KKS</th><th>PI Tag Name</th><th>Description</th><th>ค่าล่าสุด</th><th>Unit</th><th>Quality / Time</th></tr></thead><tbody id="piTagTableBody"><tr><td colspan="7">กำลังโหลด…</td></tr></tbody></table>
   </div>
   <div class="pi-pagination"><button type="button" id="piTagPrev" class="pi-btn">← Previous</button><span id="piTagPager">1 / 1</span><button type="button" id="piTagNext" class="pi-btn">Next →</button><span class="pi-muted">100 Tags / page · Refresh automatically every 60 seconds while open</span></div>
 </div></div></section>
@@ -2183,18 +2184,21 @@ function tagAuth(){
  if(piKey)$('piStatus').textContent=active?'EGAT · PI Web API':'';
  if(!piKey){tagStop();$('piTagSearch').value='';$('piTagUnit').value='all';$('piTagKks').replaceChildren(new Option('All Systems','all'));explorer.page=1}
 }
+function tagUsable(v,age){
+ return v?.good&&v.value!=null&&Number.isFinite(age)&&age>=-60000;
+}
 function tagPaint(){
  const now=Date.now();
  $('piTagTableBody').replaceChildren(...explorer.rows.map((r,i)=>{
  const row=document.createElement('tr'),v=explorer.values.get(r.name),stamp=Date.parse(v?.timestamp),age=now-stamp;
- const good=v?.good&&v.value!=null&&Number.isFinite(age)&&age>=-60000&&age<=piMaxAge;
+ const good=tagUsable(v,age),aged=good&&age>piMaxAge;
  const old=good&&age>300000;
- const quality=!v?'…':!v.good?'Bad / ไม่พบค่า':age>piMaxAge?'เกิน 4 ชม.':good?'Good':'ไม่มีข้อมูล';
+ const quality=!v?'…':!v.good?'Bad / ไม่พบค่า':aged?'Good · เกิน 4 ชม.':good?'Good':'ไม่มีข้อมูล';
  const val=good?(typeof v.value==='number'?v.value.toLocaleString('en-US',{maximumFractionDigits:5}):String(v.value))+(old?'*':''):'—';
  const cells=[(explorer.page-1)*100+i+1,r.unit+' / '+r.kks,r.name,r.description,val,r.units,quality+(good?' · '+new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'')];
  cells.forEach((value,j)=>{
  const cell=row.insertCell();cell.className=['','pi-kks','pi-tag-name','pi-desc','pi-value','pi-unit','pi-quality'][j];
- if(j===6||j===4)cell.className+=old?' pi-stale':!good?' pi-bad':'';
+ if(j===6||j===4)cell.className+=aged?' pi-aged':old?' pi-stale':!good?' pi-bad':'';
  cell.textContent=value??'';if(j===2)cell.title=r.instrumenttag||r.name;
  });return row;
  }));
@@ -2239,7 +2243,7 @@ async function tagFetch(reload=true){
  }catch{if(!valid())return;errors++;for(const name of names)explorer.values.set(name,{good:false})}
  tagPaint();
  }
- const count=[...explorer.values.values()].filter(v=>v.good&&Date.now()-Date.parse(v.timestamp)<=piMaxAge).length;
+ const count=[...explorer.values.values()].filter(v=>tagUsable(v,Date.now()-Date.parse(v.timestamp))).length;
  $('piTagStatus').textContent=errors?'อ่านไม่สำเร็จบางรายการ · ลอง Refresh':'Good '+count+' / '+rows.length;
  $('piTagUpdated').textContent='ตรวจล่าสุด '+piTime(Date.now())+' น.';
  }catch{if(valid())$('piTagStatus').textContent='โหลดรายการไม่ได้ กรุณาลอง Refresh'}
