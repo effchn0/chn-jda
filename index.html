@@ -578,6 +578,13 @@ header{flex-wrap:wrap}header .actions{min-width:0}
 #piDiagram .rs-inlets span{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
 #piDiagram .rs-inlets b{font-size:14px;color:#036856}
 #piDiagram .pi-total{display:inline-block;background:#d1faf0;color:#064f47;padding:4px 9px;border-radius:5px;margin:2px 0 2px 14px}
+#piDiagram .pi-combined{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 15px;background:#103955;color:white;font-size:15px;font-weight:bold;line-height:1.5;border-radius:9px;margin-top:10px}
+#piDiagram .pi-combined div{text-align:center;line-height:1.2}
+#piDiagram .pi-combined strong{display:block;color:#97e9dc;font-size:28px}
+#piDiagram .pi-combined small{color:#ceedff;font-size:12px}
+#piDiagram .pi-combined span:last-child{text-align:right}
+#piDiagram .pi-combined+.pi-scroll .c2-hmi-svg{min-width:1040px}
+@media(max-width:760px){#piDiagram .pi-combined{grid-template-columns:1fr 1fr;font-size:13px}#piDiagram .pi-combined div{grid-column:1/-1;grid-row:1}}
 #piDiagram .pnode{cursor:default}#piDiagram h3{background:#123f60;color:white;padding:7px 12px;border-radius:7px;margin:10px 0 0;font-size:15px}
 #realtime .pi-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
 #piCount{background:#dceff7;color:#164668;padding:6px 12px;border-radius:15px}
@@ -1904,6 +1911,7 @@ const piNames = {
  c1:'CHNC1.0EKG10CP001_XG01',c2:'CHNC2.02EKG10CP001XQ01',
  f1total:'CHNC1.0EKG60.FF001_XQ01',
  m11:'CHNC1.1MKA01.CE001P',m12:'CHNC1.2MKA01.CE001P',
+ m10:'CHNC1.3MKA01.CE001P',mGross:'CHNC1.0CJA00DE100_XQ20',
  m21:'CHNC2.21CJA00DE100XQ12',m22:'CHNC2.22CJA00DE100XQ12',
  p11:'CHNC1.1GT11FuelGasInletPressureAVR',p12:'CHNC1.2GT12FuelGasInletPressureAVR',
  p21:'CHNC2.21MBP13EU010ZQ01',p22:'CHNC2.22MBP13EU010ZQ01',
@@ -1942,6 +1950,26 @@ function piDraw(){
    '<div class="rs-inlets"><span>Inlet C1 <b>'+read('c1')+'</b></span><span>Inlet C2 <b>'+read('c2')+'</b></span></div>':
    '<strong>—</strong>')+'</div>').join('');
  $('piDiagram').innerHTML='<div class="pressure-chain">'+chain+'</div>'+[1,2].map(n=>{
+ const parts=['m11','m12','m10'];
+ const calculated=read('mGross')==='—'&&parts.every(k=>read(k)!=='—');
+ const gross=calculated?parts.reduce((sum,k)=>sum+piRows[piNames[k]].value,0).toLocaleString('en-US',{maximumFractionDigits:2})+(parts.some(k=>read(k).includes('*'))?'*':'')+' MW':read('mGross');
+ const combined=n===1?`<div class="pi-combined">
+  <span>CHN-C1 · Combined Cycle<br>Upstream PTT &nbsp; ${read('c1')}</span>
+  <div><small>CHN-C1 · GROSS LOAD</small><strong>${gross}</strong><small>${calculated?'คำนวณจาก GT11 + GT12 + ST10':'PI · Total Active Power'}</small></div>
+  <span>Total Gas Flow<br>${read('f1total')} &nbsp; · &nbsp; ${read('f1total',true)}</span>
+ </div>`:'';
+ const steam=n===1?`<g aria-label="HRSG11 and HRSG12 supply common ST10" font-family="Arial" text-anchor="middle">
+  <rect x="1240" y="8" width="260" height="344" rx="10" fill="#edf6fb" stroke="#b3d0df"/>
+  <text x="1370" y="36" style="font:bold 16px Arial;fill:#164668">STEAM CYCLE</text>
+  <path d="M1214 136H1252 M1214 266H1252" stroke="#a5662e" stroke-width="4"/>
+  <path d="M1350 136H1420V266H1350" fill="none" stroke="#2085a1" stroke-width="5"/>
+  ${[11,12].map((id,i)=>`<g transform="translate(1252 ${i?242:112})"><rect width="98" height="48" rx="7" fill="#fff4dd" stroke="#c98631"/><text x="49" y="30" style="font:bold 17px Arial;fill:#86490c">HRSG${id}</text></g>`).join('')}
+  <path d="M1412 146h16l-8 10zM1412 255h16l-8-10z" fill="#2085a1"/>
+  <rect x="1345" y="158" width="147" height="86" rx="10" fill="#075b71"/>
+  <text x="1418" y="183" style="font:bold 20px Arial;fill:white">ST10</text>
+  <text x="1418" y="201" style="font:13px Arial;fill:#caf4ff">COMMON</text>
+  <text x="1418" y="228" style="font:bold 19px Arial;fill:#a6ffde">${read('m10')}</text>
+ </g>`:'';
  const trains=[n*10+1,n*10+2].map((g,i)=>{
   const data=[['Load',read('m'+g)],['FG Flow',read('f'+g)],['FG Flow',read('f'+g,true)],['NG Press',read('p'+g)]];
   return '<g transform="translate(930 '+(i?207:79)+')"><rect width="284" height="119" rx="10" fill="#103955"/><text x="14" y="22" style="fill:#97e9dc;font:bold 18px Arial">GT'+g+'</text>'+
@@ -1950,11 +1978,13 @@ function piDraw(){
     return '<text x="14" y="'+y+'" style="fill:'+color+';font:16px Arial">'+label+'</text><text x="270" text-anchor="end" y="'+y+'" style="fill:'+color+';font:bold '+(v.length>15?14:16)+'px Arial">'+v+'</text>';
    }).join('')+'</g>';
  }).join('');
- return '<h3>CHN-C'+n+' · '+(n===1?'Upstream PTT':'Upstream inlet isolation valve')+' &nbsp; '+read('c'+n)+(n===1?'<span class="pi-total">Total Gas Flow &nbsp; '+read('f1total')+'</span><span class="pi-total">'+read('f1total',true)+'</span>':'')+'</h3><div class="pi-scroll">'+plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n).replace('</svg>',trains+'</svg>')+'</div>'
+ let svg=plantHmiDiagram({live:true,reading:read('c'+n)},[],null,'',n);
+ if(n===1)svg=svg.replace('0 0 1240 360','0 0 1508 360');
+ return (combined||'<h3>CHN-C2 · Upstream inlet isolation valve &nbsp; '+read('c2')+'</h3>')+'<div class="pi-scroll">'+svg.replace('</svg>',trains+steam+'</svg>')+'</div>' 
  }).join('');
  $('piDiagram').querySelectorAll('.pi-scroll,.pressure-chain').forEach((x,i)=>x.scrollLeft=offsets[i]||0);
  $('piCount').textContent=count+' / '+keys.length+' จุด';
- $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
+ $('piTable').innerHTML=keys.map(k=>{const r=piRows[piNames[k]],stamp=Date.parse(r?.timestamp);return '<tr><td>'+(k==='m10'?'ST10 Gross MW':k==='mGross'?'CHN-C1 Gross MW':k==='f1total'?'CHN-C1 Total Gas Flow':({c:'C',m:'GT MW ',f:'GT Flow ',p:'GT Pressure '})[k[0]]+k.slice(1))+'</td><td>'+piNames[k]+'</td><td>'+read(k)+'</td><td>'+(k.startsWith('f')?read(k,true):'')+'</td><td>'+(Number.isFinite(stamp)?new Date(stamp).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—')+'</td></tr>'}).join('');
  return count;
 }
 
